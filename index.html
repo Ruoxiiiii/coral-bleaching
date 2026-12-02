@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algae Language</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a night dive: hushed, close, grieving, then hopeful.
+   IDEA: a reef at night seen by torchlight; the torch is a lens into the living coral, where you can watch the algae leave and return.
+   PICTURE: a side view of a reef of glowing algae points with fish, an anemone and its clownfish, parrotfish and a passing turtle; inside the torch circle, polyps with waving tentacles and tiny fish.
+   COLOUR and TYPE: night water #01050a–#04202c; algae in reef colours; bleach white #eef4f2; seaweed olive #6b6a2e. One typeface for everything, chosen by the artist.
+   LAYOUT: the reef fills the screen; small year top right; words in the water; a soft line of guidance at the bottom when needed. */
+:root{color-scheme:dark;--ink:#e9f1ef;--wf:"Space Mono",monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#01050a;color:var(--ink);font:400 18px/1.3 var(--wf);overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='9' fill='none' stroke='white' stroke-opacity='.9' stroke-width='1.6'/%3E%3Ccircle cx='14' cy='14' r='1.8' fill='white'/%3E%3C/svg%3E") 14 14, crosshair}
+#year{position:fixed;top:14px;right:20px;z-index:2;font-size:42px;line-height:1;color:rgba(233,241,239,.7);pointer-events:none;font-variant-numeric:tabular-nums}
+#whisper{position:fixed;left:50%;top:7%;transform:translateX(-50%);z-index:2;width:min(780px,92vw);text-align:center;pointer-events:none;font-size:clamp(24px,3vw,38px);line-height:1.1;opacity:0;transition:opacity 1.6s;font-style:italic;text-shadow:0 0 16px #01050a}
+#whisper small{display:block;font-size:.55em;opacity:.75;margin-top:6px;font-style:normal}
+#guide{position:fixed;left:50%;bottom:98px;transform:translateX(-50%);z-index:2;pointer-events:none;font-size:18px;opacity:0;transition:opacity 1.2s;font-style:italic;color:rgba(233,241,239,.75);text-align:center;width:min(640px,92vw)}
+.over{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:rgba(1,5,10,.9);padding:24px;text-align:center;overflow:auto;cursor:auto}
+.over>div{max-width:600px}
+.over h1{margin:0;font-weight:400;font-size:clamp(54px,9vw,96px);line-height:.9;font-style:italic}
+.over p{font-size:21px;opacity:.85}
+button{font:400 22px var(--wf);background:none;color:var(--ink);border:1px solid rgba(233,241,239,.6);border-radius:999px;padding:8px 28px;min-height:44px;cursor:pointer;margin:6px}
+button:hover{background:rgba(233,241,239,.08)}
+button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.quiet{border:none;text-decoration:underline;font-size:17px;opacity:.7}
+#ctl{position:fixed;left:14px;top:14px;z-index:3;display:flex;gap:6px}
+#bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 20px);padding:6px 10px;border-radius:14px;background:rgba(2,8,14,.62);border:1px solid rgba(233,241,239,.14);opacity:.35;transition:opacity .4s}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{font-size:13px;padding:2px 10px;min-height:30px;margin:0;border-color:rgba(233,241,239,.35)}
+#bar button[aria-pressed="true"]{background:rgba(233,241,239,.16);border-color:rgba(233,241,239,.8)}
+#bar input{width:150px;accent-color:#e9f1ef}
+#bar output{font-size:13px;min-width:3.2em;text-align:left;opacity:.8}
+#reel{position:fixed;left:0;right:0;bottom:58px;z-index:2;height:28px;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1s;border-top:1px solid rgba(233,241,239,.14);border-bottom:1px solid rgba(233,241,239,.14);background:rgba(2,8,14,.5)}
+#reel div{position:absolute;top:0;white-space:nowrap;line-height:28px;font-size:14px;color:rgba(233,241,239,.82);will-change:transform}
+#reel b{font-weight:400;color:#fff}
+#bar .sep{width:1px;height:20px;background:rgba(233,241,239,.2);margin:0 2px}
+#ctl button{font-size:16px;padding:2px 14px;min-height:34px;opacity:.6;cursor:pointer}
+#ctl button:hover{opacity:1}
+.notes{font:13px/1.5 system-ui,sans-serif;opacity:.82;text-align:left}
+.notes li{margin:5px 0}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="sea" aria-label="A reef at night; the torch shows the living coral up close"></canvas>
+<div id="year"></div>
+<div id="whisper" aria-live="polite"></div>
+<div id="guide"></div>
+<div id="reel" aria-live="off"><div id="reelT"></div></div>
+<div id="ctl"><button id="snd">sound on</button><button data-about>about</button></div>
+<div id="bar" class="hide" role="toolbar" aria-label="playback">
+<button id="pp" aria-label="pause">❚❚</button><span class="sep"></span>
+<button data-ch="0">reef</button><button data-ev="0">1998</button><button data-ev="1">2010</button><button data-ev="2">2014–17</button><button data-ev="3">2023–25</button><button data-ch="2">white reef</button><button data-ch="3">actions</button><button data-ch="4">colour back</button><span class="sep"></span>
+<button data-sp="1" aria-pressed="true">1×</button><button data-sp="2">2×</button><button data-sp="4">4×</button>
+</div>
+
+<section class="over" id="intro"><div>
+<h1>algae language</h1>
+<p>a night dive on a reef.<br>a coral's colour is the algae living inside it.<br>your light shows them up close.</p>
+<p style="font-size:17px;opacity:.65">move close to a word to hear it · hold to catch its algae · sound on</p>
+<button id="start">dive</button>
+<p><button class="quiet" data-about>about the data</button></p>
+</div></section>
+
+<section class="over hide" id="about"><div>
+<h1 style="font-size:54px">about</h1>
+<ul class="notes">
+<li><b>The coral.</b> Reef-building corals live with microscopic algae (zooxanthellae) that feed them and give most of their colour. In bleaching the coral expels them and its white skeleton shows. A bleached coral is alive but starving; if the algae do not return in time, it dies. Here each colony has its own heat tolerance and bleaches its own way (all at once, from the sunlit top, from the base, or in patches), paling before it turns white. The reef and polyps are drawn, not measured.</li>
+<li><b>Threat words → white algae.</b> The threats the IUCN Red List (2024 assessments) lists for the 275 Critically Endangered and Endangered reef-building corals; each word's size and the white it brings follow how many of the 275 species it is listed for (heat: 275). They arrive most heavily in the four global bleaching events (1998, 2010, 2014–17, 2023–25; NOAA Coral Reef Watch), otherwise in a lighter stream scaled by the yearly share of bleaching reports at moderate or worse (Virgen-Urcelay &amp; Donner 2023, Bleaching Database V2, PLOS ONE).</li>
+<li><b>Action words → coloured algae.</b> The conservation actions IUCN lists for the same species, weighted by species count, plus: every tenth of a degree (IPCC SR1.5; IUCN), clean water, less runoff from the land, let the fish come back (Gove et al. 2023, Nature), each weighted by the species listing the threat it answers. Shielding and releasing words are the artwork, not a claim that a gesture heals a reef.</li>
+<li><b>Creatures.</b> Fish leave as the reef bleaches; degraded reefs attract far fewer young fish (Gordon et al. 2018). Anemones also host algae and bleach. Seaweed spreads over bleached and dead coral; parrotfish and other grazers keep it down so new coral can settle (NOAA; Australian Research Council). The turtle is a witness, not data.</li>
+<li><b>Sound.</b> Synthesised: sea swell, snapping shrimp, fish calls and a chord for the coral. As colour is lost the living sounds fall by up to 15 dB, as recorded on degraded reefs of the Great Barrier Reef (Gordon et al. 2018, Nature Communications).</li>
+</ul>
+<button data-close>close</button>
+</div></section>
+
+<script>
+{
+const WF="\"Space Mono\",monospace", WS="700";
+const THREATS = [["heat", 275], ["industry on the coast", 257], ["shipping", 257], ["coastal housing", 257], ["sewage & urban runoff", 257], ["storms", 256], ["recreation", 255], ["disease & predators", 255], ["industrial pollution", 255], ["tourism development", 255], ["invasive species", 255], ["air pollution", 254], ["farm runoff & sediment", 254], ["fishing & harvesting", 247], ["disease", 6], ["other climate impacts", 2]];
+const ACTIONS = [["every tenth of a degree", 275, "IPCC \u00b7 IUCN \u00b7 answers heat, listed for 275 of 275"], ["site management", 259, "IUCN action for 259 of 275 species"], ["clean water", 257, "Gove et al. 2023 \u00b7 answers sewage, 257 species"], ["protected areas", 259, "IUCN action for 259 of 275 species"], ["less runoff from the land", 254, "Gove et al. 2023 \u00b7 answers farm runoff, 254 species"], ["habitat restoration", 255, "IUCN action for 255 of 275 species"], ["let the fish come back", 247, "Gove et al. 2023 \u00b7 answers fishing, 247 species"], ["species recovery", 255, "IUCN action for 255 of 275 species"], ["gene bank", 255, "IUCN action for 255 of 275 species"], ["captive breeding", 254, "IUCN action for 254 of 275 species"], ["international agreements", 8, "IUCN action for 8 of 275 species"], ["policies & regulations", 4, "IUCN action for 4 of 275 species"], ["resource & habitat protection", 2, "IUCN action for 2 of 275 species"], ["formal education", 1, "IUCN action for 1 of 275 species"], ["awareness & communications", 1, "IUCN action for 1 of 275 species"], ["national level", 1, "IUCN action for 1 of 275 species"], ["training", 1, "IUCN action for 1 of 275 species"], ["trade management", 1, "IUCN action for 1 of 275 species"]];
+const YEARS = [[1980, 1.0, 1], [1981, 0.0, 2], [1982, 1.0, 8], [1983, 1.0, 31], [1985, 1.0, 1], [1986, 1.0, 6], [1987, 0.629, 35], [1988, 0.724, 29], [1989, 0.0, 2], [1990, 0.5, 8], [1991, 0.692, 13], [1992, 0.125, 32], [1993, 0.5, 12], [1994, 0.209, 91], [1995, 0.7, 20], [1996, 0.9, 40], [1997, 0.855, 55], [1998, 0.594, 1559], [1999, 0.425, 275], [2000, 0.595, 153], [2001, 0.396, 149], [2002, 0.362, 932], [2003, 0.157, 625], [2004, 0.168, 708], [2005, 0.58, 2476], [2006, 0.303, 1333], [2007, 0.216, 870], [2008, 0.113, 949], [2009, 0.236, 969], [2010, 0.378, 1464], [2011, 0.269, 888], [2012, 0.105, 798], [2013, 0.142, 830], [2014, 0.334, 4224], [2015, 0.41, 3535], [2016, 0.499, 6335], [2017, 0.332, 3195]];
+const REELS = [["severe bleaching, as reported", "AUSTRALIA \u00b7 Torres Strait & Great Barrier Reef \u00b7 severe bleaching \u00b7 Apr 1998", "PHILIPPINES \u00b7 Palawan area \u00b7 severe bleaching \u00b7 Aug 1998", "ECUADOR \u00b7 Gal\u00e1pagos \u00b7 severe bleaching \u00b7 May 1998", "MALDIVES \u00b7 South Male \u00b7 severe bleaching \u00b7 Aug 1998", "PALAU \u00b7 Big Drop Off \u00b7 severe bleaching \u00b7 1998", "BELIZE \u00b7 Ranguana Cay \u00b7 severe bleaching \u00b7 Sep 1998", "JAPAN \u00b7 Okinawa \u00b7 severe bleaching \u00b7 Sep 1998", "SEYCHELLES \u00b7 St \u00b7 severe bleaching \u00b7 Apr 1998", "INDIA \u00b7 Lakshadweep Islands \u00b7 severe bleaching \u00b7 1998", "SRI LANKA \u00b7 Bar Reef Marine Sanctuary \u00b7 severe bleaching \u00b7 1998", "TANZANIA \u00b7 Chole Bay \u00b7 severe bleaching \u00b7 May 1998", "INDONESIA \u00b7 Lombok Island \u00b7 severe bleaching \u00b7 May 1998", "MEXICO \u00b7 Bahia Banderas \u00b7 severe bleaching \u00b7 Jun 1998", "BAHAMAS \u00b7 San Salvador \u00b7 severe bleaching \u00b7 Aug 1998", "MOZAMBIQUE \u00b7 Pemba Bay \u00b7 severe bleaching \u00b7 1998", "PANAMA \u00b7 Chiriqui Gulf (Golfo de Chiriqui) \u00b7 severe bleaching \u00b7 Apr 1998", "BAHRAIN \u00b7 Fasht al Adhom (Fasht Adhm) \u00b7 severe bleaching \u00b7 Aug 1998", "BRITISH INDIAN OCEAN TERRITORY \u00b7 Egmont \u00b7 severe bleaching \u00b7 1998", "CAMBODIA \u00b7 Koh Rong Samlem \u00b7 severe bleaching \u00b7 1998", "KENYA \u00b7 Mombasa \u00b7 severe bleaching \u00b7 May 1998", "MALAYSIA \u00b7 Pulau Payar \u00b7 severe bleaching \u00b7 Dec 1998", "THAILAND \u00b7 Narathiwat \u00b7 severe bleaching \u00b7 Apr 1998", "UNITED STATES \u00b7 Florida \u00b7 severe bleaching \u00b7 Aug 1998", "COMOROS \u00b7 Mayotte Island \u00b7 severe bleaching \u00b7 May 1998", "COSTA RICA \u00b7 Reef 2 \u00b7 severe bleaching \u00b7 May 1998", "UNITED ARAB EMIRATES \u00b7 Ras Hasyan \u00b7 severe bleaching \u00b7 Aug 1998", "VIETNAM \u00b7 Nha Trang \u00b7 severe bleaching \u00b7 Jul 1998", "BRAZIL \u00b7 Bahia \u00b7 severe bleaching \u00b7 Apr 1998", "U.S. PACIFIC ISLANDS \u00b7 Kingman Island \u00b7 severe bleaching \u00b7 1998", "BRITISH WEST INDIES \u00b7 Cayman Islands \u00b7 severe bleaching \u00b7 Sep 1998", "FRANCE (WEST INDIES) \u00b7 Guadeloupe \u00b7 severe bleaching \u00b7 1998", "OMAN \u00b7 Mirbat Peninsula \u00b7 severe bleaching \u00b7 May 1998", "QATAR \u00b7 Arabian Gulf \u00b7 severe bleaching \u00b7 1998", "SAUDI ARABIA \u00b7 Saudi Arabia \u00b7 severe bleaching \u00b7 Aug 1998", "CUBA \u00b7 Varadero \u00b7 severe bleaching \u00b7 Aug 1998", "MADAGASCAR \u00b7 Mananara Marine \u00b7 severe bleaching \u00b7 1998", "PUERTO RICO \u00b7 Culebra Island \u00b7 severe bleaching \u00b7 1998", "SINGAPORE \u00b7 Singapore \u00b7 severe bleaching \u00b7 Jun 1998", "ST. LUCIA \u00b7 Soufriere \u00b7 severe bleaching \u00b7 1998", "TAIWAN \u00b7 Posunotao \u00b7 severe bleaching \u00b7 1998", "U.S. VIRGIN ISLANDS \u00b7 Virgin Islands \u00b7 severe bleaching \u00b7 Sep 1998", "YEMEN \u00b7 Yemen \u00b7 severe bleaching \u00b7 1998", "ERITREA \u00b7 Eritrea \u00b7 severe bleaching \u00b7 Sep 1998", "HAITI \u00b7 Haiti \u00b7 severe bleaching \u00b7 Sep 1998", "ISRAEL \u00b7 Mediterranean Coast of Israel \u00b7 severe bleaching \u00b7 Jul 1998", "JAMAICA \u00b7 Discovery Bay \u00b7 severe bleaching \u00b7 Sep 1998", "PAPUA NEW GUINEA \u00b7 Normanby (Duau) \u00b7 severe bleaching \u00b7 Mar 1998", "SAMOA \u00b7 Palolo Deep \u00b7 severe bleaching \u00b7 Mar 1998"], ["severe bleaching, as reported", "CAMBODIA \u00b7 Koh Rong \u00b7 severe bleaching \u00b7 Jul 2010", "THAILAND \u00b7 Trad Province \u00b7 severe bleaching \u00b7 Feb 2010", "INDIA \u00b7 Tamilnadu \u00b7 severe bleaching \u00b7 May 2010", "INDONESIA \u00b7 Riau Islands \u00b7 severe bleaching \u00b7 May 2010", "CUBA \u00b7 Bahia de Ovando \u00b7 severe bleaching \u00b7 Oct 2010", "MALAYSIA \u00b7 Pulau Tioman \u00b7 severe bleaching \u00b7 Mar 2010", "PALAU \u00b7 patch reef \u00b7 severe bleaching \u00b7 Jul 2010", "KENYA \u00b7 Sii island corner \u00b7 severe bleaching \u00b7 Apr 2010", "UNITED STATES \u00b7 Florida Keys \u00b7 severe bleaching \u00b7 Sep 2010", "PUERTO RICO \u00b7 Southwest Puerto Rico \u00b7 severe bleaching \u00b7 Oct 2010", "BRAZIL \u00b7 Ilha da Barra \u00b7 severe bleaching \u00b7 May 2010", "COLOMBIA \u00b7 PNN Tayrona \u00b7 severe bleaching \u00b7 Nov 2010", "SINGAPORE \u00b7 Pulau Satumu \u00b7 severe bleaching \u00b7 May 2010", "U.S. PACIFIC ISLANDS \u00b7 Baker and Howland Islands \u00b7 severe bleaching \u00b7 Feb 2010", "VENEZUELA \u00b7 Sucra State \u00b7 severe bleaching \u00b7 Nov 2010", "BAHAMAS \u00b7 San Salvador \u00b7 severe bleaching \u00b7 Jun 2010", "PHILIPPINES \u00b7 Anilao \u00b7 severe bleaching \u00b7 May 2010", "QATAR \u00b7 Fasht el Hurabi \u00b7 severe bleaching \u00b7 Aug 2010", "SAUDI ARABIA \u00b7 Thuwal \u00b7 severe bleaching \u00b7 Sep 2010", "SRI LANKA \u00b7 Pigeon Island National Park \u00b7 severe bleaching \u00b7 May 2010"], ["severe bleaching, as reported", "UNITED STATES \u00b7 Kaneohe Bay \u00b7 severe bleaching \u00b7 Oct 2014", "AUSTRALIA \u00b7 Great Barrier Reef \u00b7 severe bleaching \u00b7 Apr 2016", "JAPAN \u00b7 Iriomote Island \u00b7 severe bleaching \u00b7 Nov 2015", "FRANCE (INDIAN OCEAN) \u00b7 Saint-Leu \u00b7 severe bleaching \u00b7 Apr 2016", "INDIA \u00b7 Gulf of Mannar \u00b7 severe bleaching \u00b7 May 2016", "GUAM \u00b7 Merizo \u00b7 severe bleaching \u00b7 Oct 2016", "PHILIPPINES \u00b7 Panoan Island \u00b7 severe bleaching \u00b7 Feb 2015", "SEYCHELLES \u00b7 Cousin Island Special Reserve \u00b7 severe bleaching \u00b7 Apr 2016", "KIRIBATI \u00b7 Kiritimati \u00b7 severe bleaching \u00b7 Apr 2015", "MEXICO \u00b7 Puerto Morelos \u00b7 severe bleaching \u00b7 Oct 2017", "TANZANIA \u00b7 Tanzania mainland \u00b7 severe bleaching \u00b7 Apr 2016", "MALDIVES \u00b7 Central \u00b7 severe bleaching \u00b7 May 2016", "MADAGASCAR \u00b7 Est_Madagascar_ \u00b7 severe bleaching \u00b7 May 2016", "MAURITIUS \u00b7 Mauritius Island \u00b7 severe bleaching \u00b7 Apr 2016", "COMOROS \u00b7 Ouest Mayotte \u00b7 severe bleaching \u00b7 Apr 2016", "NORTHERN MARIANA ISLANDS \u00b7 Pagan \u00b7 severe bleaching \u00b7 Jul 2014", "TAIWAN \u00b7 Dongsha Atoll \u00b7 severe bleaching \u00b7 Jul 2016", "FRENCH POLYNESIA \u00b7 Moorea \u00b7 severe bleaching \u00b7 May 2016", "INDONESIA \u00b7 West Nusa Tenggara \u00b7 severe bleaching \u00b7 Apr 2016", "THAILAND \u00b7 Western Gulf of Thailand \u00b7 severe bleaching \u00b7 Apr 2016", "EL SALVADOR \u00b7 Complejo Los C\u00f3banos Natural Prote \u00b7 severe bleaching \u00b7 Feb 2016", "CUBA \u00b7 Parque Nacional Cienaga de Zapata \u00b7 severe bleaching \u00b7 Sep 2015", "MALAYSIA \u00b7 Tenggol \u00b7 severe bleaching \u00b7 Jun 2016", "SAUDI ARABIA \u00b7 Al Lith \u00b7 severe bleaching \u00b7 Oct 2015", "FIJI \u00b7 Coral Coast \u00b7 severe bleaching \u00b7 Feb 2015", "BRAZIL \u00b7 Abrolhos Reefs \u00b7 severe bleaching \u00b7 Jun 2016", "SINGAPORE \u00b7 Sultan Shoal \u00b7 severe bleaching \u00b7 Jun 2016", "UNITED ARAB EMIRATES \u00b7 Southern Persian Gulf \u00b7 severe bleaching \u00b7 Aug 2017", "IRAN \u00b7 Persian Gulf \u00b7 severe bleaching \u00b7 Oct 2017", "PANAMA \u00b7 Canal de Afuera Island \u00b7 severe bleaching \u00b7 Aug 2015", "U.S. PACIFIC ISLANDS \u00b7 Jarvis Island National Wildlife Re \u00b7 severe bleaching \u00b7 Nov 2015", "NEW CALEDONIA \u00b7 Touho \u00b7 severe bleaching \u00b7 Mar 2016", "TURKS AND CAICOS ISLANDS \u00b7 South Caicos \u00b7 severe bleaching \u00b7 Oct 2015", "KENYA \u00b7 Mombasa \u00b7 severe bleaching \u00b7 Apr 2016", "MOZAMBIQUE \u00b7 Vamizi_Island \u00b7 severe bleaching \u00b7 Apr 2016", "SRI LANKA \u00b7 Kayankerni \u00b7 severe bleaching \u00b7 Jun 2016", "AMERICAN SAMOA \u00b7 Tutuila \u00b7 severe bleaching \u00b7 Mar 2017", "NETHERLANDS ANTILLES \u00b7 CIEE Research Station \u00b7 severe bleaching \u00b7 Sep 2017", "OMAN \u00b7 Strait of Hormuz \u00b7 severe bleaching \u00b7 Aug 2017", "VIETNAM \u00b7 Phu Quoc \u00b7 severe bleaching \u00b7 Jun 2016", "DOMINICAN REPUBLIC \u00b7 Saman\u00e1 Bay \u00b7 severe bleaching \u00b7 Sep 2015", "QATAR \u00b7 Southern Persian Gulf \u00b7 severe bleaching \u00b7 Aug 2017", "BAHAMAS \u00b7 Eleuthera \u00b7 severe bleaching \u00b7 Jan 2016", "BAHRAIN \u00b7 Southern Persian Gulf \u00b7 severe bleaching \u00b7 Sep 2017", "CAMBODIA \u00b7 Koh Rong Archipelago \u00b7 severe bleaching \u00b7 Jul 2016", "ISRAEL \u00b7 Mediterranean Sea \u00b7 severe bleaching \u00b7 Oct 2015", "KUWAIT \u00b7 Northern Persian Gulf \u00b7 severe bleaching \u00b7 Aug 2017", "MARSHALL ISLANDS \u00b7 east side of Calalin Pass \u00b7 severe bleaching \u00b7 Dec 2014"], ["no archive yet: the global database ends in 2017", "NOAA CORAL REEF WATCH \u00b7 bleaching-level heat over about 84% of the world's reef area", "the fourth global bleaching event, declared April 2024", "FLORIDA \u00b7 2023 \u00b7 record ocean heat; reefs bleached in July", "GREAT BARRIER REEF \u00b7 2024 \u00b7 another mass bleaching", "and the reef you dived: more white than in 2023"]], SPECIES = ["Acropora cervicornis \u00b7 CRITICALLY ENDANGERED \u00b7 Mexico \u00b7 Florida", "Acropora japonica \u00b7 CRITICALLY ENDANGERED \u00b7 Japan", "Acropora palmata \u00b7 CRITICALLY ENDANGERED \u00b7 Mexico \u00b7 Florida", "Agaricia humilis \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Agaricia lamarcki \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Agaricia tenuifolia \u00b7 CRITICALLY ENDANGERED \u00b7 Mexico \u00b7 Florida", "Alveopora japonica \u00b7 CRITICALLY ENDANGERED \u00b7 Japan", "Colpophyllia breviserialis \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Ctenella chagius \u00b7 CRITICALLY ENDANGERED \u00b7 Maldives \u00b7 Indian Ocean", "Dendrogyra cylindrus \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Diploria labyrinthiformis \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Eusmilia fastigiata \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Helioseris cucullata \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Madracis decactis \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Meandrina brasiliensis \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Brazil", "Meandrina jacksoni \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean", "Meandrina meandrites \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Montipora patula \u00b7 CRITICALLY ENDANGERED \u00b7 Hawai\u02bbi", "Mussismilia braziliensis \u00b7 CRITICALLY ENDANGERED \u00b7 Brazil", "Mussismilia leptophylla \u00b7 CRITICALLY ENDANGERED \u00b7 Brazil", "Mycetophyllia danaana \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Mycetophyllia ferox \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Porites duerdeni \u00b7 CRITICALLY ENDANGERED \u00b7 Hawai\u02bbi", "Porites hadramauti \u00b7 CRITICALLY ENDANGERED \u00b7 range not stated", "Porites sverdrupi \u00b7 CRITICALLY ENDANGERED \u00b7 Mexico", "Pseudodiploria strigosa \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Rhizopsammia wellingtoni \u00b7 CRITICALLY ENDANGERED \u00b7 Gal\u00e1pagos", "Scolymia cubensis \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Scolymia lacera \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Siderastrea siderea \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Tubastraea floreana \u00b7 CRITICALLY ENDANGERED \u00b7 Gal\u00e1pagos", "Acropora abrolhosensis \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Japan", "Acropora abrotanoides \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora aculeus \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Acropora acuminata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora anthocercis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora arabensis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Madagascar", "Acropora aspera \u00b7 ENDANGERED \u00b7 Japan \u00b7 Madagascar", "Acropora austera \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora awi \u00b7 ENDANGERED \u00b7 Japan \u00b7 Indonesia", "Acropora bushyensis \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Australia", "Acropora carduus \u00b7 ENDANGERED \u00b7 Japan \u00b7 Indonesia", "Acropora cerealis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora chesterfieldensis \u00b7 ENDANGERED \u00b7 Australia \u00b7 Indo-Pacific", "Acropora clathrata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora cytherea \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora dendrum \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Acropora derawanensis \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Philippines", "Acropora digitifera \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora divaricata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora donei \u00b7 ENDANGERED \u00b7 Japan \u00b7 Madagascar", "Acropora downingi \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Persian Gulf", "Acropora echinata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Acropora elseyi \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora eurystoma \u00b7 ENDANGERED \u00b7 Red Sea", "Acropora fenneri \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Philippines", "Acropora filiformis \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Philippines", "Acropora florida \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Acropora gemmifera \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora glauca \u00b7 ENDANGERED \u00b7 Japan \u00b7 Indonesia", "Acropora globiceps \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Japan", "Acropora grandis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora halmaherae \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Philippines", "Acropora hemprichii \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora hoeksemai \u00b7 ENDANGERED \u00b7 Philippines \u00b7 Maldives", "Acropora horrida \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora humilis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora hyacinthus \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora indonesia \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Philippines", "Acropora intermedia \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora kimbeensis \u00b7 ENDANGERED \u00b7 Fiji \u00b7 Papua New Guinea", "Acropora kirstyae \u00b7 ENDANGERED \u00b7 Japan \u00b7 Indonesia", "Acropora kosurini \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Maldives", "Acropora latistella \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora listeri \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora loisetteae \u00b7 ENDANGERED \u00b7 Philippines \u00b7 Papua New Guinea", "Acropora lokani \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Fiji", "Acropora longicyathus \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Acropora loripes \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora lovelli \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Australia", "Acropora lutkeni \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora microclados \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora microphthalma \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora millepora \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora monticulosa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora mossambica \u00b7 ENDANGERED \u00b7 Maldives \u00b7 Australia", "Acropora multiacuta \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Papua New Guinea", "Acropora muricata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora nana \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Acropora nasuta \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora palmerae \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Japan", "Acropora paniculata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora papillare \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Madagascar", "Acropora pharaonis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Fiji", "Acropora plumosa \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Philippines", "Acropora polystoma \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora proximalis \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Papua New Guinea", "Acropora pruinosa \u00b7 ENDANGERED \u00b7 Japan \u00b7 Philippines", "Acropora pulchra \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Acropora retusa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Indian Ocean", "Acropora robusta \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora rongelapensis \u00b7 ENDANGERED \u00b7 Indonesia", "Acropora rudis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Indonesia", "Acropora samoensis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora sarmentosa \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Acropora secale \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora selago \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora solitaryensis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora sordiensis \u00b7 ENDANGERED \u00b7 Madagascar \u00b7 Indian Ocean", "Acropora spathulata \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Fiji", "Acropora spicifera \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Maldives", "Acropora squarrosa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Madagascar", "Acropora stoddarti \u00b7 ENDANGERED \u00b7 Japan \u00b7 Maldives", "Acropora striata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Great Barrier Reef", "Acropora subglabra \u00b7 ENDANGERED \u00b7 Japan \u00b7 Maldives", "Acropora subulata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora suharsonoi \u00b7 ENDANGERED \u00b7 Indonesia", "Acropora sukarnoi \u00b7 ENDANGERED \u00b7 Philippines \u00b7 Madagascar", "Acropora tenuis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora tortuosa \u00b7 ENDANGERED \u00b7 Australia \u00b7 Indo-Pacific", "Acropora tumida \u00b7 ENDANGERED \u00b7 Japan", "Acropora turaki \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Papua New Guinea", "Acropora valenciennesi \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora valida \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora variolosa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Maldives", "Acropora vaughani \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Acropora verweyi \u00b7 ENDANGERED \u00b7 Japan \u00b7 Philippines", "Acropora walindii \u00b7 ENDANGERED \u00b7 Papua New Guinea \u00b7 Indo-Pacific", "Acropora willisae \u00b7 ENDANGERED \u00b7 Japan \u00b7 Fiji", "Acropora yongei \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Alveopora allingi \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Alveopora catalai \u00b7 ENDANGERED \u00b7 Australia \u00b7 Indian Ocean", "Alveopora daedalea \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Fiji", "Alveopora fenestrata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Australia", "Alveopora gigas \u00b7 ENDANGERED \u00b7 Philippines \u00b7 Fiji", "Alveopora marionensis \u00b7 ENDANGERED \u00b7 Australia \u00b7 Indo-Pacific", "Alveopora minuta \u00b7 ENDANGERED \u00b7 Indo-Pacific \u00b7 Pacific", "Alveopora ocellata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Indo-Pacific", "Alveopora verrilliana \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Anacropora puertogalerae \u00b7 ENDANGERED \u00b7 Japan \u00b7 Philippines", "Anacropora reticulata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Fiji", "Anacropora spinosa \u00b7 ENDANGERED \u00b7 Japan \u00b7 Indo-Pacific", "Anacropora spumosa \u00b7 ENDANGERED \u00b7 Red Sea", "Astreopora acroporina \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Pacific", "Astreopora cenderawasih \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Pacific", "Astreopora cucullata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Fiji", "Astreopora incrustans \u00b7 ENDANGERED \u00b7 Japan \u00b7 Philippines", "Astreopora listeri \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Astreopora macrostoma \u00b7 ENDANGERED \u00b7 Japan \u00b7 Philippines", "Astreopora monteporina \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Pacific", "Astreopora moretonensis \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Philippines", "Astreopora randalli \u00b7 ENDANGERED \u00b7 Papua New Guinea \u00b7 Australia", "Astreopora suggesta \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Great Barrier Reef", "Caulastraea echinulata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Fiji", "Cladocora caespitosa \u00b7 ENDANGERED \u00b7 Mediterranean", "Ctenactis albitentaculata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Danafungia scruposa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Dipsastraea laxa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Dipsastraea lizardensis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Euphyllia baliensis \u00b7 ENDANGERED \u00b7 Indonesia", "Favites valenciennesii \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Goniopora tantillus \u00b7 ENDANGERED \u00b7 range not stated", "Isopora brueggemanni \u00b7 ENDANGERED \u00b7 Japan \u00b7 Fiji", "Isopora crateriformis \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Madagascar", "Isopora cuneata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Indonesia", "Isopora palifera \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Isopora togianensis \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Papua New Guinea", "Lithophyllon concinna \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Great Barrier Reef", "Lithophyllon repanda \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Lobophyllia dentata \u00b7 ENDANGERED \u00b7 Australia \u00b7 Indo-Pacific", "Lobophyllia diminuta \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Philippines", "Lobophyllia hemprichii \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Lobophyllia serrata \u00b7 ENDANGERED \u00b7 Papua New Guinea \u00b7 Australia", "Merulina scabricula \u00b7 ENDANGERED \u00b7 Japan \u00b7 Maldives", "Micromussa lordhowensis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora aequituberculata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora altasepta \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Japan", "Montipora angulata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Papua New Guinea", "Montipora aspergillus \u00b7 ENDANGERED \u00b7 Red Sea", "Montipora australiensis \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Montipora cactus \u00b7 ENDANGERED \u00b7 Japan \u00b7 Papua New Guinea", "Montipora calcarea \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Philippines", "Montipora caliculata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Madagascar", "Montipora capitata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora capricornis \u00b7 ENDANGERED \u00b7 Australia \u00b7 Indo-Pacific", "Montipora carinata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Indonesia", "Montipora cebuensis \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Japan", "Montipora circumvallata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Persian Gulf", "Montipora cocosensis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Indo-Pacific", "Montipora confusa \u00b7 ENDANGERED \u00b7 Fiji \u00b7 Papua New Guinea", "Montipora corbettensis \u00b7 ENDANGERED \u00b7 Madagascar \u00b7 Fiji", "Montipora crassituberculata \u00b7 ENDANGERED \u00b7 Australia \u00b7 Indian Ocean", "Montipora cryptus \u00b7 ENDANGERED \u00b7 Red Sea", "Montipora danae \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora delicatula \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Philippines", "Montipora digitata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Maldives", "Montipora echinata \u00b7 ENDANGERED \u00b7 Red Sea", "Montipora efflorescens \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora effusa \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Montipora florida \u00b7 ENDANGERED \u00b7 Papua New Guinea \u00b7 Indo-Pacific", "Montipora floweri \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Australia", "Montipora foliosa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora foveolata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Maldives", "Montipora friabilis \u00b7 ENDANGERED \u00b7 Japan \u00b7 Madagascar", "Montipora gaimardi \u00b7 ENDANGERED \u00b7 Japan \u00b7 Indo-Pacific", "Montipora grisea \u00b7 ENDANGERED \u00b7 Japan \u00b7 Maldives", "Montipora hemispherica \u00b7 ENDANGERED \u00b7 Red Sea", "Montipora hispida \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora hodgsoni \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Philippines", "Montipora incrassata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Hawai\u02bbi", "Montipora informis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora lobulata \u00b7 ENDANGERED \u00b7 Indian Ocean \u00b7 Pacific", "Montipora mactanensis \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Japan", "Montipora maeandrina \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Madagascar", "Montipora malampaya \u00b7 ENDANGERED \u00b7 Japan \u00b7 Papua New Guinea", "Montipora mollis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Madagascar", "Montipora niugini \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Indo-Pacific", "Montipora nodosa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora orientalis \u00b7 ENDANGERED \u00b7 Madagascar \u00b7 Papua New Guinea", "Montipora pachytuberculata \u00b7 ENDANGERED \u00b7 Red Sea", "Montipora palawanensis \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Fiji", "Montipora peltiformis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora porites \u00b7 ENDANGERED \u00b7 Japan \u00b7 Indo-Pacific", "Montipora samarensis \u00b7 ENDANGERED \u00b7 Japan \u00b7 Indo-Pacific", "Montipora saudii \u00b7 ENDANGERED \u00b7 Red Sea", "Montipora setosa \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Philippines", "Montipora spongiosa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Indonesia", "Montipora spongodes \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora spumosa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora stellata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora stilosa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Persian Gulf", "Montipora taiwanensis \u00b7 ENDANGERED \u00b7 Japan \u00b7 Indonesia", "Montipora tuberculosa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora turgescens \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora turtlensis \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Papua New Guinea", "Montipora undata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora venosa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora verruculosa \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Indonesia", "Montipora vietnamensis \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Papua New Guinea", "Mussismilia harttii \u00b7 ENDANGERED \u00b7 Brazil", "Orbicella annularis \u00b7 ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Orbicella faveolata \u00b7 ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Oulophyllia crispa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Pavona duerdeni \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Gal\u00e1pagos", "Pectinia alcicornis \u00b7 ENDANGERED \u00b7 Japan \u00b7 Maldives", "Pectinia lactuca \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Pleuractis paumotensis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Pocillopora acuta \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Great Barrier Reef", "Pocillopora aliciae \u00b7 ENDANGERED \u00b7 Australia", "Pocillopora ankeli \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Madagascar", "Pocillopora capitata \u00b7 ENDANGERED \u00b7 Fiji \u00b7 Mexico", "Pocillopora damicornis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Gal\u00e1pagos", "Pocillopora elegans \u00b7 ENDANGERED \u00b7 Gal\u00e1pagos \u00b7 Papua New Guinea", "Pocillopora fungiformis \u00b7 ENDANGERED \u00b7 Madagascar \u00b7 Fiji", "Pocillopora indiania \u00b7 ENDANGERED \u00b7 Madagascar \u00b7 Indian Ocean", "Pocillopora kelleheri \u00b7 ENDANGERED \u00b7 Japan \u00b7 Philippines", "Pocillopora ligulata \u00b7 ENDANGERED \u00b7 Hawai\u02bbi \u00b7 Eastern Pacific", "Pocillopora meandrina \u00b7 ENDANGERED \u00b7 Gal\u00e1pagos \u00b7 Japan", "Pocillopora verrucosa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Pocillopora woodjonesi \u00b7 ENDANGERED \u00b7 Australia \u00b7 Indian Ocean", "Pocillopora zelli \u00b7 ENDANGERED \u00b7 Pacific", "Porites attenuata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Madagascar", "Porites evermanni \u00b7 ENDANGERED \u00b7 Japan \u00b7 Madagascar", "Porites heronensis \u00b7 ENDANGERED \u00b7 Japan \u00b7 Indonesia", "Porites horizontalata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Papua New Guinea", "Porites mannarensis \u00b7 ENDANGERED \u00b7 Indian Ocean", "Porites randalli \u00b7 ENDANGERED \u00b7 range not stated", "Porites stephensoni \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Porites superfusa \u00b7 ENDANGERED \u00b7 Pacific", "Seriatopora aculeata \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Indonesia", "Seriatopora guttata \u00b7 ENDANGERED \u00b7 Indian Ocean \u00b7 Indo-Pacific", "Seriatopora stellata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Stylophora mamillata \u00b7 ENDANGERED \u00b7 Red Sea", "Stylophora subseriata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Persian Gulf", "Stylophora wellsi \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Madagascar"];
+// the four global bleaching events; each threat appears once, in one event
+const EVS=[{label:"1998",title:"the first global bleaching event",th:["storms","disease & predators","invasive species"]},
+  {label:"2010",title:"the second",th:["fishing & harvesting","tourism development","disease"]},
+  {label:"2014–17",title:"the third, the longest",th:["sewage & urban runoff","farm runoff & sediment","industrial pollution","coastal housing","other climate impacts"]},
+  {label:"2023–25",title:"the fourth, the largest: about 84% of the world's reef area",th:["heat","shipping","industry on the coast","recreation","air pollution"]}];
+const N=275;
+const COL=[[255,107,107],[255,77,166],[255,196,61],[176,124,255],[56,226,208],[255,145,77],[120,200,255]];
+const WHITE=[238,244,242], WEED=[107,106,46];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function rng(seed){let s=seed>>>0||1;return()=>((s=Math.imul(s^s>>>15,2246822507)^Math.imul(s^s>>>13,3266489909),(s^=s>>>16)>>>0)/4294967296);}
+const mix=(a,b,k)=>a.map((v,i)=>Math.round(v*(1-k)+b[i]*k));
+const cv=document.getElementById("sea"),ctx=cv.getContext("2d");
+let W=0,H=0,DPR=1,U=1,floorY=0;
+let pts=[],fish=[],parrots=[],sand=[],anemone=null,clowns=[],turtle=null,lensPolyps=[],lensFish=[],words=[],motes=[];
+
+// ---------- the reef ----------
+function build(){
+  const R=rng(4); pts=[]; colonies=[]; floorY=H*.86; const span=H*.6;
+  const PAT=["pale","pale","upper","mosaic","base"];
+  const newCol=()=>{ const d=Math.floor(R()*COL.length); colonies.push({dom:COL[d],tol:R(),pat:PAT[Math.floor(R()*PAT.length)],fx:.02+R()*.03,fy:.02+R()*.03,top:1e9,bot:-1e9,n:0,wh:0,wf:0}); return colonies.length-1; };
+  const add=(x,y,e,ci,ang)=>{ const C=colonies[ci]; C.top=Math.min(C.top,y); C.bot=Math.max(C.bot,y); C.n++;
+    pts.push({x,y,ci,ang:ang==null?R()*3.14:ang,e:Math.min(1,Math.max(0,e+(R()-.5)*.22)),c:R()<.6?C.dom:COL[Math.floor(R()*COL.length)],state:"colour",weed:0,ph:R()*6.28,s:.9+R()*1.3,claimed:false,flash:0,v:0}); };
+  const branch=(x,y,ang,len,depth,col)=>{ const n=Math.ceil(len/3); let px=x,py=y;
+    for(let i=0;i<n;i++){ px+=Math.cos(ang)*3; py+=Math.sin(ang)*3; ang+=(R()-.5)*.12; add(px+(R()-.5)*3,py+(R()-.5)*3,(floorY-py)/span,col,ang); }
+    if(depth<4) for(let k=0;k<2;k++) if(R()<.85) branch(px,py,ang+(k?.5:-.5)+(R()-.5)*.3,len*.68,depth+1,col); };
+  const across=Math.max(3,Math.round(W/260));
+  for(let i=0;i<across;i++){ const fx=(i+.5)/across+(R()-.5)*.08, col=newCol(); for(let k=0;k<5;k++) branch(W*fx+(R()-.5)*30,floorY,-Math.PI/2+(R()-.5)*.9,H*.12,0,col); }
+  for(let i=0;i<Math.max(2,Math.round(W/520));i++){ const cx=W*(.2+R()*.6), cy=H*(.5+R()*.08), rw=W*(.07+R()*.05), col=newCol();
+    for(let y=cy;y<floorY;y+=4) add(cx+(R()-.5)*8,y,(floorY-y)/span,col,Math.PI/2);
+    for(let k=0;k<Math.round(rw*3.2);k++){ const u=R()*2-1, v=R()*.12; add(cx+u*rw,cy-v*H*.1-Math.abs(u)*6,(floorY-cy)/span+.05,col,(R()-.5)*.3);} }
+  for(let i=0;i<Math.max(3,Math.round(W/380));i++){ const cx=W*((i+.3+R()*.4)/Math.max(3,Math.round(W/380))), r=Math.min(W,H)*(.08+R()*.07), col=newCol();
+    for(let k=0;k<r*9;k++){ const a=Math.PI+R()*Math.PI, d=Math.sqrt(R()); const x=cx+Math.cos(a)*r*d, y=floorY+Math.sin(a)*r*.75*d; if(Math.sin(x*.18)*Math.cos(y*.16)>-.2) add(x,y,(floorY-y)/span+.1,col,a+Math.PI/2);} }
+  for(let i=0;i<2;i++){ const fx=.15+i*.62+R()*.1, col=newCol(); for(let k=0;k<7;k++) branch(W*fx,floorY,-Math.PI/2+(k-3)*.18,H*.085,2,col); }
+  // how early each dot loses its algae: mostly the colony's own tolerance, then its pattern (whole colony pales, sun-facing tops, random patches, or the base)
+  for(const p of pts){ const C=colonies[p.ci], hgt=(C.bot-p.y)/Math.max(1,C.bot-C.top), w=C.pat==="upper"?hgt:C.pat==="base"?1-hgt:C.pat==="mosaic"?.5+.5*Math.sin(p.x*C.fx)*Math.cos(p.y*C.fy):R();
+    p.v=.62*(1-C.tol)+.38*(.75*w+.25*R()); }
+  sand=[]; for(let i=0;i<W*.6;i++) sand.push([R()*W,floorY+R()*(H-floorY)]);
+  fish=[]; for(let i=0;i<46;i++){ const school=i%3; fish.push({x:R()*W,y:H*(.12+school*.14+R()*.1),v:(.5+R()*.4)*(school%2?-1:1),c:COL[(school*2+Math.floor(R()*2))%COL.length],k:R(),ph:R()*6.28,s:4+R()*5,away:0}); }
+  parrots=[]; for(let i=0;i<3;i++) parrots.push({x:R()*W,y:floorY-H*.12,tx:0,ty:0,c:[[64,200,170],[90,150,255],[255,120,170]][i],s:12+R()*4,target:null,ph:R()*6.28,v:1});
+  anemone={x:W*(.08+R()*.84),y:floorY-4,r:Math.min(W,H)*.06,tent:Array.from({length:22},(_,i)=>({a:Math.PI+.15+i/21*(Math.PI-.3),l:.7+R()*.5,ph:R()*6.28}))};
+  clowns=[0,1].map(i=>({ph:i*3,away:0}));
+  motes=[]; for(let i=0;i<120;i++) motes.push({x:R()*W,y:R()*H,z:.3+R()*.7,ph:R()*6.28});
+  lensPolyps=[]; const sp=Math.max(46,Math.min(W,H)/9);
+  for(let y=-sp;y<H+sp;y+=sp*.86) for(let x=(Math.round(y/sp)%2?sp*.5:0)-sp;x<W+sp;x+=sp){
+    const tent=[]; for(let k=0;k<8;k++){ const algae=[]; for(let j=0;j<8;j++) algae.push({t:.2+R()*.75,o:(R()-.5)*.6,c:COL[Math.floor(R()*COL.length)],gone:0,vx:(R()-.5)*.4,vy:-.3-R()*.5,ph:R()*6.28}); tent.push({a:k/8*6.283+R()*.2,algae}); }
+    lensPolyps.push({white:false,load:0,wh:false,dx:0,dy:0,x:x+(R()-.5)*sp*.3,y:y+(R()-.5)*sp*.3,r:sp*.42,c:COL[Math.floor(R()*COL.length)],tent,ph:R()*6.28,e:R()}); }
+  lensFish=[]; for(let i=0;i<26;i++) lensFish.push({x:R()*W,y:R()*H,a:R()*6.28,v:1+R(),c:COL[Math.floor(R()*COL.length)],k:R(),s:7+R()*6,ph:R()*6.28,vis:1});
+}
+function layout(){ DPR=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; U=Math.min(W,H); cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+  const prev=pts.length?health():1; build(); for(const p of pts) if(Math.random()>prev) p.state="white"; }
+addEventListener("resize",layout);
+function health(){ let c=0; for(const p of pts) if(p.state==="colour") c++; return pts.length?c/pts.length:1; }
+
+// ---------- the torch ----------
+let holdT=0,caughtN=0,caughtTot=0,dropped=0,bRate=0,muteCrack=0,shake=0,lastPX=-1,lastPY=-1,tx=0,ty=0,ptx=-1,pty=-1,down=false,lastMove=-99,lens=0,lensWant=1,lensR=0,fullDive=0,zoom=0,zoomWant=0,fx=0,fy=0;
+const ez=z=>z*z*(3-2*z);
+cv.addEventListener("pointermove",e=>{ptx=e.clientX;pty=e.clientY;lastMove=T;});
+cv.addEventListener("pointerleave",()=>{ptx=-1;pty=-1;});
+cv.addEventListener("pointercancel",()=>{ptx=-1;pty=-1;});
+cv.addEventListener("pointerdown",e=>{ptx=e.clientX;pty=e.clientY;lastMove=T;down=true;cv.setPointerCapture(e.pointerId);tapAt(e.clientX,e.clientY);});
+addEventListener("pointerup",()=>{down=false;});
+function localHealth(x,y,r){ let c=0,n=0; for(const p of pts){ const dx=p.x-x,dy=p.y-y; if(dx*dx+dy*dy<r*r){ n++; if(p.state==="colour") c++; } } return n>8?c/n:-1; }
+
+// ---------- words ----------
+function sample(text,size){ const c=document.createElement("canvas"),g=c.getContext("2d"),font=`${WS} ${size}px ${WF}`; g.font=font;
+  const w=Math.ceil(g.measureText(text).width)+12; c.width=w; c.height=Math.ceil(size*1.5); g.font=font; g.textBaseline="middle"; g.fillText(text,6,c.height/2);
+  const d=g.getImageData(0,0,c.width,c.height).data,o=[],st=Math.max(2,Math.round(size/30)); for(let y=0;y<c.height;y+=st) for(let x=0;x<w;x+=st) if(d[(y*w+x)*4+3]>120) o.push([x-w/2,y-c.height/2]); return {pts:o,w,h:c.height}; }
+let threatScale=1, actionScale=1, colonies=[], actionQueue=[], slotFree=[0,0,0];
+function spawn(kind,label,weight,note,x,y,wait,squeeze){
+  let size=Math.round(U*(.05+.075*Math.pow(weight/N,3)))+12, s=sample(label,size); if(s.w>W*.8){ size=Math.floor(size*W*.8/s.w); s=sample(label,size); }
+  const n=Math.max(10,Math.round((kind==="threat"?threatScale:actionScale)*weight/N)), ink=[];
+  for(let i=0;i<n;i++){ const q=s.pts[Math.floor(Math.random()*s.pts.length)]||[0,0]; ink.push({ox:q[0]+(Math.random()-.5)*2,oy:q[1]+(Math.random()-.5)*2,x:0,y:0,vx:0,vy:0,home:null,done:false,col:COL[Math.floor(Math.random()*COL.length)],ph:Math.random()*6.28}); }
+  x=Math.max(s.w/2+12,Math.min(W-s.w/2-12,x));
+  if(kind==="threat"){ let best=null,bs=-1e9; const lo=s.h*.5+50, hi=H-s.h*.5-100;
+    for(let k=0;k<40;k++){ const cx=Math.max(s.w*.55+10,Math.min(W-s.w*.55-10,W*(.1+Math.random()*.8))), cy=lo+Math.random()*Math.max(1,hi-lo);
+      let sc=1e9; for(const o of words){ if(o.age>HOLD+.4) continue; const ox=Math.abs((o.gx??o.x)-cx)-(o.w+s.w)/2, oy=Math.abs(o.y-cy)-(o.h+s.h)/2; sc=Math.min(sc,Math.max(ox,oy)); }
+      if(sc>bs){bs=sc;best=[cx,cy];} if(sc>40) break; } x=best[0]; y=best[1]; }
+  const dots=s.pts.filter((_,i)=>i%Math.max(1,Math.ceil(s.pts.length/2600))===0).map(([ox,oy])=>({ox,oy,ph:Math.random()*6.28,c:COL[Math.floor(Math.random()*COL.length)],dx:(Math.random()-.5),dy:-.2-Math.random()*.8}));
+  const side=Math.random()<.5?-1:1; words.push({kind,label,note,x:squeeze?(side<0?-s.w*.2:W+s.w*.2):x,y,gx:x,sq:squeeze?0:1,vx:(Math.random()-.5)*.3,size,w:s.w,h:s.h,age:0,wait:!!wait,released:!wait,ink,dots});
+}
+function tapAt(x,y){ if(phase!=="actions") return; for(const w of words) if(w.kind==="action"&&!w.released&&Math.abs(x-w.x)<w.w/2+10&&Math.abs(y-w.y)<w.h/2+10){ w.released=true; w.age=HOLD-.4; return; } }
+const HOLD=3.2;
+function wForm(w){ if(w.sq<1) return Math.min(1,w.sq*2.5); const warp=w.age-HOLD; return !w.released?1:warp<=0?Math.min(1,w.age*1.5+(w.kind==="action"?1:0)+.4):Math.max(0,1-warp/1.2); }
+function pickNear(kind,h,x,y){ let best=null,bv=-1e9; for(let k=0;k<40;k++){ const q=lensPolyps[Math.floor(Math.random()*lensPolyps.length)]; if(!q) continue;
+    const ok=kind==="threat"?q.e<=h:q.e>h, d=Math.hypot(q.x+q.dx-x,q.y+q.dy-y), v=-d-(ok?0:400); if(v>bv){bv=v;best=q;} } return best; }
+function pickPolyp(kind,h){ let best=null,bv=-9; for(let k=0;k<24;k++){ const q=lensPolyps[Math.floor(Math.random()*lensPolyps.length)]; if(!q||q.x<0||q.x>W||q.y<0||q.y>H) continue;
+    const v=kind==="threat"?(q.white?-1:q.e+q.load/PTHR):(q.white?1-q.e:-5); if(v>bv){bv=v;best=q;} } return best; }
+let PTHR=10, crN=0;
+function landOn(q,kind){ if(!q) return; const live=zoom>.8&&T>muteCrack;
+  if(kind==="threat"){ q.load++; if(!q.white&&q.load>=PTHR){ q.white=true; q.flash=1; q.cr=1; if(live){ crN++; if(AC&&soundOn&&crN<7) crack(AC.currentTime+Math.random()*.05,q.c,bRate); } } }
+  else { q.load=Math.max(0,q.load-1.15); if(q.white&&q.load<PTHR*.2){ q.white=false; q.flash=1; q.cr=0; } else q.flash=Math.max(q.flash,.5); } }
+function polypsTo(f){ for(const q of lensPolyps){ q.white=q.e>=1-f; q.load=q.white?PTHR:0; q.flash=0; q.cr=0; q.wh=q.white; } }
+function microXY(q){ const s=.55+.45*ez(Math.max(0,Math.min(1,(zoom-.35)/.65))); return {x:W/2+(q.x-W/2)*s,y:H/2+(q.y-H/2)*s}; }
+function takeHome(kind){ const want=kind==="threat"?"colour":"white"; let best=null,bv=-1;
+  for(let k=0;k<40&&pts.length;k++){ const p=pts[Math.floor(Math.random()*pts.length)]; if(!p||p.state!==want||p.claimed) continue;
+    const v=kind==="threat"?p.v:(1-p.v)*(1-p.weed*.8); if(v>bv){bv=v;best=p;} }
+  if(!best) best=pts.find(p=>p.state===want&&!p.claimed)||null; if(best) best.claimed=true; return best; }
+
+// ---------- sound ----------
+let lastFizz=0,hum=null,humO=null,rumble=null,rumbleF=null,padOsc=[],frag=[],fragGain=null,lastPing=0,AC=null,master=null,bio=null,padGain=null,padFilter=null,soundOn=true,lastSnap=0,lastFish=0;
+function startSound(){ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
+  master=AC.createGain(); master.gain.value=.9; master.connect(AC.destination);
+  const rev=AC.createConvolver(),len=AC.sampleRate*3.2,ir=AC.createBuffer(2,len,AC.sampleRate); for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2);} rev.buffer=ir;
+  const wet=AC.createGain(); wet.gain.value=.35; rev.connect(wet); wet.connect(master);
+  const nb=AC.createBuffer(1,AC.sampleRate*4,AC.sampleRate),nd=nb.getChannelData(0); let lv=0; for(let i=0;i<nd.length;i++){lv=(lv+.02*(Math.random()*2-1))/1.02;nd[i]=lv*3.5;}
+  const sea=AC.createBufferSource(); sea.buffer=nb; sea.loop=true; const lp=AC.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=380;
+  const swell=AC.createGain(); swell.gain.value=.55; const lfo=AC.createOscillator(),lg=AC.createGain(); lfo.frequency.value=.07; lg.gain.value=.25; lfo.connect(lg); lg.connect(swell.gain); lfo.start();
+  sea.connect(lp); lp.connect(swell); swell.connect(master); swell.connect(rev); sea.start();
+  bio=AC.createGain(); bio.connect(master); bio.connect(rev);
+  humO=AC.createOscillator(); humO.type="sawtooth"; humO.frequency.value=55; const hf=AC.createBiquadFilter(); hf.type="lowpass"; hf.frequency.value=260; hum=AC.createGain(); hum.gain.value=0; humO.connect(hf); hf.connect(hum); hum.connect(master); humO.start();
+  const rs=AC.createBufferSource(); rs.buffer=nb; rs.loop=true; rumbleF=AC.createBiquadFilter(); rumbleF.type="lowpass"; rumbleF.frequency.value=120; rumble=AC.createGain(); rumble.gain.value=0; rs.connect(rumbleF); rumbleF.connect(rumble); rumble.connect(master); rs.start();
+  padFilter=AC.createBiquadFilter(); padFilter.type="lowpass"; padFilter.frequency.value=1800; padGain=AC.createGain(); padGain.gain.value=.05; padFilter.connect(padGain); padGain.connect(master); padGain.connect(rev);
+  padOsc=[]; for(const f of [110,164.8,220,277.2,329.6]){ const o=AC.createOscillator(); o.type=f>200?"triangle":"sine"; o.frequency.value=f; const g=AC.createGain(); g.gain.value=f>200?.25:.5; o.connect(g); g.connect(padFilter); o.start(); padOsc.push({o,ph:Math.random()*6.28,r:.13+Math.random()*.3}); }
+  // the bleached reef: thin glassy tones a half-step apart, wavering and breaking off
+  const hp=AC.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=900; fragGain=AC.createGain(); fragGain.gain.value=0; hp.connect(fragGain); fragGain.connect(master); fragGain.connect(rev);
+  frag=[]; for(const f of [1244.5,1318.5,1864.7,1975.5,2637]){ const o=AC.createOscillator(); o.type="sine"; o.frequency.value=f; const g=AC.createGain(); g.gain.value=0; o.connect(g); g.connect(hp); o.start(); frag.push({o,g,ph:Math.random()*6.28,r:.2+Math.random()*.9}); } }
+const CPITCH=new Map(COL.map((c,i)=>[c,[880,988,1175,1319,1568,1047,1760][i%7]]));
+function crack(t,c,rate){ const I=Math.min(1,rate/8), f=(CPITCH.get(c)||1175)*(1-.35*I);
+  const len=Math.floor(AC.sampleRate*(.02+.05*I)),b=AC.createBuffer(1,len,AC.sampleRate),d=b.getChannelData(0); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.exp(-i/(len*.2));
+  const s=AC.createBufferSource(); s.buffer=b; const bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=f*2.2; bp.Q.value=3; const ng=AC.createGain(); ng.gain.value=.05+.12*I;
+  const pan=AC.createStereoPanner?AC.createStereoPanner():null; const out=pan||master; if(pan){ pan.pan.value=Math.random()*1.6-.8; pan.connect(master); }
+  s.connect(bp); bp.connect(ng); ng.connect(out); s.start(t);
+  const o=AC.createOscillator(),g=AC.createGain(); o.type=I>.5?"triangle":"sine"; o.frequency.setValueAtTime(f,t); o.frequency.exponentialRampToValueAtTime(f/1.0595,t+.18+.3*I);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.014+.02*I,t+.004); g.gain.exponentialRampToValueAtTime(.0001,t+.25+.4*I); o.connect(g); g.connect(out); o.start(t); o.stop(t+.7); }
+function fizz(t,amp,pan){ const len=Math.floor(AC.sampleRate*.006),b=AC.createBuffer(1,len,AC.sampleRate),d=b.getChannelData(0); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.exp(-i/(len*.25));
+  const s=AC.createBufferSource(); s.buffer=b; const bp=AC.createBiquadFilter(); bp.type="highpass"; bp.frequency.value=3500+Math.random()*3000; const g=AC.createGain(); g.gain.value=amp;
+  s.connect(bp); bp.connect(g); if(AC.createStereoPanner){ const p=AC.createStereoPanner(); p.pan.value=pan; g.connect(p); p.connect(master);} else g.connect(master); s.start(t); }
+function thud(t){ const o=AC.createOscillator(),g=AC.createGain(); o.frequency.setValueAtTime(78,t); o.frequency.exponentialRampToValueAtTime(34,t+.6); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.22,t+.015); g.gain.exponentialRampToValueAtTime(.0001,t+.9); o.connect(g); g.connect(master); o.start(t); o.stop(t+1);
+  const len=Math.floor(AC.sampleRate*.25),b=AC.createBuffer(1,len,AC.sampleRate),d=b.getChannelData(0); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.exp(-i/(len*.18));
+  const s=AC.createBufferSource(); s.buffer=b; const bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=320; const ng=AC.createGain(); ng.gain.value=.25; s.connect(bp); bp.connect(ng); ng.connect(master); s.start(t); }
+function ping(t,pan){ const o=AC.createOscillator(),g=AC.createGain(),f=2400+Math.random()*2600; o.frequency.setValueAtTime(f,t); o.frequency.exponentialRampToValueAtTime(f*.94,t+.25);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.018,t+.004); g.gain.exponentialRampToValueAtTime(.0001,t+.28); o.connect(g);
+  if(AC.createStereoPanner){ const p=AC.createStereoPanner(); p.pan.value=pan; g.connect(p); p.connect(master);} else g.connect(master); o.start(t); o.stop(t+.3); }
+function snap(t,amp,pan){ const len=Math.floor(AC.sampleRate*.012),b=AC.createBuffer(1,len,AC.sampleRate),d=b.getChannelData(0); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.exp(-i/(len*.12));
+  const s=AC.createBufferSource(); s.buffer=b; const hp=AC.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=2500+Math.random()*4000; const g=AC.createGain(); g.gain.value=amp;
+  s.connect(hp); hp.connect(g); if(AC.createStereoPanner){const p=AC.createStereoPanner(); p.pan.value=pan; g.connect(p); p.connect(bio);} else g.connect(bio); s.start(t); }
+function grunt(t){ const o=AC.createOscillator(),g=AC.createGain(),f0=140+Math.random()*260; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f0*.7,t+.25);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.06,t+.03); g.gain.exponentialRampToValueAtTime(.0005,t+.3); o.connect(g); g.connect(bio); o.start(t); o.stop(t+.35); }
+function chime(t,bright){ if(!bright){ const f=[1661,1760,2489][Math.floor(Math.random()*3)]; for(const m of [1,1.0595]){ const o=AC.createOscillator(),g=AC.createGain(); o.type="sine"; o.frequency.setValueAtTime(f*m,t); o.frequency.exponentialRampToValueAtTime(f*m*.9,t+.4); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.009,t+.005); g.gain.exponentialRampToValueAtTime(.0001,t+.45); o.connect(g); g.connect(master); o.start(t); o.stop(t+.5); } return; }
+  const o=AC.createOscillator(),g=AC.createGain(),sc=[523,587,659,784,880,1047]; o.type="sine"; o.frequency.value=sc[Math.floor(Math.random()*sc.length)];
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(bright?.035:.012,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+(bright?1.2:.6)); o.connect(g); g.connect(master); o.start(t); o.stop(t+1.3); }
+function soundStep(dt,h){ if(!AC||!soundOn) return; const t=AC.currentTime;
+  const b=1-h; bio.gain.setTargetAtTime(Math.pow(10,(-15*b)/20),t,.8); padFilter.frequency.setTargetAtTime(180+1800*h,t,1); padGain.gain.setTargetAtTime(.004+.066*h*h,t,1);
+  for(const p of padOsc) p.o.detune.setTargetAtTime(Math.sin(T*p.r+p.ph)*45*b,t,.3);                 // the warm chord slides out of tune
+  const I=Math.min(1,bRate/8); fragGain.gain.setTargetAtTime(.06*Math.pow(b,1.3)*(1+I),t,.6); rumble.gain.setTargetAtTime(.5*I,t,.4); rumbleF.frequency.setTargetAtTime(90+400*I,t,.4);
+  for(const f of frag){ const on=Math.pow(Math.max(0,Math.sin(T*f.r+f.ph)),3)*(Math.random()<.04*b?0:1); f.g.gain.setTargetAtTime(on*.3,t,.05+.2*Math.random()); f.o.detune.setTargetAtTime(Math.sin(T*f.r*3.7+f.ph)*30*b,t,.2); }
+  lastPing+=dt*2.2*b*b; while(lastPing>1){ lastPing-=1; ping(t+Math.random()*.2,Math.random()*2-1); }
+  // the nearest threat word hisses louder as the cursor approaches; caught algae hum
+  let near=0; if(ptx>=0&&zoom>.8) for(const w of words){ if(w.kind!=="threat"||w.age>HOLD+.6) continue; near=Math.max(near,1-Math.hypot(w.x-tx,w.y-ty)/(U*.5)); }
+  near=Math.max(0,near); lastFizz+=dt*near*near*45; let nf=0; while(lastFizz>1&&nf<8){ lastFizz-=1; nf++; fizz(t+Math.random()*dt,.05+.2*near,W?(tx/W*2-1)*.7:0); }
+  hum.gain.setTargetAtTime(.05*near*near+Math.min(.09,caughtTot/2500),t,.15); humO.frequency.setTargetAtTime(55+caughtTot*.04,t,.3);
+  // shrimp crackle: denser where the torch shines on living coral
+  const pan=W?(tx/W*2-1)*.8:0; let n=0; lastSnap+=dt*(3+80*h*h); while(lastSnap>1&&n<12){lastSnap-=1;n++;snap(t+Math.random()*dt,.08+Math.random()*.25,Math.random()<.5?pan:Math.random()*2-1);}
+  lastFish+=dt*(.05+1.6*h*h); if(lastFish>1){lastFish=0;grunt(t+.05);} }
+
+// ---------- score ----------
+const yearEl=document.getElementById("year"),whisper=document.getElementById("whisper"),guide=document.getElementById("guide");
+const YMAP=Object.fromEntries(YEARS.map(([y,s])=>[y,s]));
+const EVENT=y=>y===1998||y===2010||(y>=2014&&y<=2017)||(y>=2023&&y<=2025);
+const pressure=y=>EVENT(y)?2.2:.35+.9*(YMAP[y]||.15);
+const EV={1998:["1998","the first global bleaching event"],2010:["2010","the second"],2014:["2014 – 2017","the third, the longest"],2018:["2018 – 2022","the reports have not reached the archive yet"],2023:["2023 – 2025","the fourth, the largest: about 84% of the world's reef area"]};
+const Y0=Math.min(2026,Math.max(1980,+new URLSearchParams(location.search).get("at")||1980));
+let phase="intro",year=Y0,T=0,last=performance.now(),clock=0,said={},actionIdle=0;
+function whisperOn(a,b,ms){whisper.innerHTML=esc(a)+(b?`<small>${esc(b)}</small>`:"");whisper.style.opacity=1;if(ms)setTimeout(()=>whisper.style.opacity=0,ms);}
+function guideOn(s,ms){guide.textContent=s;guide.style.opacity=1;if(ms)setTimeout(()=>guide.style.opacity=0,ms);}
+const TW=Object.fromEntries(THREATS); for(const e of EVS){ e.th=e.th.filter(t=>TW[t]!=null); e.w=e.th.reduce((a,t)=>a+TW[t],0); }
+const EVW=EVS.reduce((a,e)=>a+e.w,0);
+function plan(){ threatScale=pts.length*1.04/EVW*N; PTHR=Math.max(3,pts.length*1.04/Math.max(1,lensPolyps.length)*.92); actionScale=pts.length*.92/ACTIONS.reduce((a,b)=>a+b[1],0)*N; }
+// ---- the reel ----
+const reelBox=document.getElementById("reel"), reelT=document.getElementById("reelT"); let reelX=0, reelOn=false;
+function reelSet(lines){ reelT.innerHTML=lines.map((l,i)=>i===0?`<b>${esc(l)}</b>`:esc(l)).join("     ·     ")+"     ·     "; reelT.innerHTML+=reelT.innerHTML; reelX=innerWidth*.6; reelBox.style.opacity=1; reelOn=true; }
+function reelOff(){ reelBox.style.opacity=0; reelOn=false; }
+function reelStep(dt){ if(!reelOn) return; reelX-=dt*70; const half=reelT.scrollWidth/2; if(reelX<-half) reelX+=half; reelT.style.transform=`translateX(${reelX}px)`; }
+let ei=0, et=0;
+function startActions(){ phase="actions"; actionIdle=0; guideOn("touch or swipe a word to spread its colour",7000); said.wait=0; actionQueue=ACTIONS.slice(); slotFree=[0,0,0];
+  reelSet(["endangered and critically endangered reef-building corals · IUCN Red List"].concat(SPECIES)); }
+function startEvent(i){ ei=i; et=0; const e=EVS[i]; yearEl.textContent=e.label; whisperOn(e.label,e.title,5000); reelSet(REELS[i]);
+  e.th.forEach((t,k)=>later(1800+k*(6500/Math.max(1,e.th.length)),()=>{ if(phase==="record"&&ei===i) spawn("threat",t,TW[t],`listed for ${TW[t]} of ${N} species`,W*(.15+Math.random()*.7),H*(.1+Math.random()*.68),false,true); })); }
+let story=0;
+function bleachTo(f){ polypsTo(f); const order=pts.slice().sort((a,b)=>b.v-a.v), n=Math.round(f*pts.length); order.forEach((p,i)=>{ p.state=i<n?"white":"colour"; p.claimed=false; p.weed=i<n?Math.min(1,f*.6):0; }); }
+function cumFrac(ev){ let a=0; for(let k=0;k<ev;k++) a+=EVS[k].w; return a/EVW; }
+function jump(ch,ev){ muteCrack=T+.5; story++; timers=[]; words=[]; actionQueue=[]; said={}; clock=0; fx=W*.5; fy=floorY-H*.2; whisper.style.opacity=0; reelOff();
+  if(ch===0){ restart(); return; }
+  if(ch===1){ bleachTo(cumFrac(ev)); phase="record"; zoom=zoomWant=1; startEvent(ev); }
+  if(ch===2){ bleachTo(1); phase="low"; zoom=zoomWant=0; yearEl.textContent=""; whisperOn("listen","a white reef goes quiet",5500); later(6500,()=>{ zoomWant=1; whisperOn("what we can do","",4000); }); later(9000,()=>startActions()); }
+  if(ch===3){ bleachTo(1); phase="low"; zoom=zoomWant=1; yearEl.textContent=""; whisperOn("what we can do","",4000); later(1200,()=>startActions()); }
+  if(ch===4){ bleachTo(.08); phase="actions"; said.end=1; zoom=zoomWant=1; yearEl.textContent=""; later(600,()=>{ zoomWant=0; }); later(2600,()=>whisperOn("the colour comes back from the inside","every tenth of a degree",8000)); later(14000,restart); } }
+const bar=document.getElementById("bar"), pp=document.getElementById("pp");
+function chapterNow(){ return phase==="open"||phase==="intro"?0:phase==="record"?1:phase==="low"?(zoomWant?3:2):said.end?4:3; }
+function syncBar(){ const c=chapterNow(); bar.querySelectorAll("[data-ch]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.ch===c?"true":"false"));
+  bar.querySelectorAll("[data-ev]").forEach(b=>b.setAttribute("aria-pressed",c===1&&+b.dataset.ev===ei?"true":"false")); }
+bar.querySelectorAll("[data-ch]").forEach(b=>b.onclick=()=>jump(+b.dataset.ch));
+bar.querySelectorAll("[data-ev]").forEach(b=>b.onclick=()=>jump(1,+b.dataset.ev));
+bar.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>{ speed=+b.dataset.sp; bar.querySelectorAll("[data-sp]").forEach(o=>o.setAttribute("aria-pressed",o===b?"true":"false")); });
+pp.onclick=()=>{ paused=!paused; pp.textContent=paused?"▶":"❚❚"; pp.setAttribute("aria-label",paused?"play":"pause"); };
+addEventListener("keydown",e=>{ if(e.code==="Space"&&e.target===document.body){ e.preventDefault(); pp.click(); } });
+let timers=[], speed=1, paused=false; const YR=.8;
+function later(ms,f){ timers.push({at:T+ms/1000,f,id:story}); }
+function restart(){ story++; polypsTo(0); for(const p of pts){p.state="colour";p.claimed=false;p.weed=0;p.flash=0;} for(const q of lensPolyps) q.flash=0; words=[]; actionQueue=[]; year=Y0; clock=0; said={}; phase="open"; zoomWant=0; yearEl.textContent=""; reelOff();
+  whisperOn("a reef at night","full of colour",5000); later(1500,()=>guideOn("hover to look closer",4000));
+  later(4000,()=>{ fx=W*.5; fy=floorY-H*.2; zoomWant=1; });
+  later(6500,()=>{ phase="record"; startEvent(0); later(5500,()=>guideOn("move close to hear a word · hold to catch its algae, let go to drop them",7000)); }); }
+
+function frame(now){ requestAnimationFrame(frame); try{ tick(now); }catch(e){ console.error(e); } }
+function tick(now){ if((innerWidth&&Math.abs(innerWidth-W)>2)||(innerHeight&&Math.abs(innerHeight-H)>2)||!pts.length) layout(); if(!W||!H) return;
+  const dt=paused?0:Math.min((now-last)/1000,.1)*speed; last=now; T+=dt; const h=health();
+  if(timers.length){ const due=timers.filter(t=>t.at<=T); timers=timers.filter(t=>t.at>T); for(const t of due) if(t.id===story) t.f(); }
+  syncBar(); reelStep(dt);
+  if(phase==="record"){ et+=dt;
+    if(et>12&&!words.some(w=>w.kind==="threat")){ if(ei<EVS.length-1) startEvent(ei+1); else { phase="low"; yearEl.textContent=""; reelOff(); zoomWant=0; year=2027;
+      later(2500,()=>whisperOn("listen","a white reef goes quiet",5500));
+      later(8500,()=>{ zoomWant=1; whisperOn("what we can do","",4000); });
+      later(11000,()=>startActions()); } } }
+  if(phase==="actions"){ actionIdle+=dt; if(down){ actionIdle=0; said.wait=0; }
+    for(let sl=0;sl<3;sl++){ if(!actionQueue.length) break; if(T<slotFree[sl]||words.some(w=>w.slot===sl&&!w.released)) continue;
+      const [l,wt,src]=actionQueue.shift(); spawn("action",l,wt,src,W/2+(sl-1)*W*.05,H*(.17+sl*.24),true); words[words.length-1].slot=sl; slotFree[sl]=T+1e9; }
+    for(const w of words) if(w.slot!=null&&w.released&&slotFree[w.slot]>T+1e8) slotFree[w.slot]=T+3;
+    if(actionIdle>12&&!said.wait&&words.some(w=>w.kind==="action"&&!w.released)){ said.wait=1; whisperOn("nothing comes back on its own","",5000); guideOn("touch or swipe a word to act",6000); }
+    if(!words.length&&!actionQueue.length&&!said.end){ said.end=1; reelOff(); later(2000,()=>{ zoomWant=0; }); later(4000,()=>whisperOn("the colour comes back from the inside","every tenth of a degree",8000)); later(16000,restart); } }
+  zoom+=Math.max(-dt*.45,Math.min(dt*.45,zoomWant-zoom)); step(dt,h); soundStep(dt,h); draw(h); }
+
+function step(dt,h){ const k=dt*60;
+  // torch: you, or a wandering diver when no one is there
+  const idle=ptx<0; const gx=fullDive?W/2:(idle?tx:ptx), gy=fullDive?H/2:(idle?ty:pty);
+  tx+=(gx-tx)*.08; ty+=(gy-ty)*.08;
+  lensR+=((((idle||zoom>.02||phase==="intro")?0:U*.17))-lensR)*.08;
+  holdT=down?holdT+dt:0; const catching=down&&holdT<9&&!idle&&phase==="record"&&zoom>.8, CR=U*.13; caughtN=0;
+  for(let i=0;i<words.length;i++) for(let j=i+1;j<words.length;j++){ const a=words[i],b=words[j]; if(a.age>HOLD||b.age>HOLD) continue;
+    const ox=(a.w+b.w)/2+10-Math.abs((a.gx??a.x)-(b.gx??b.x)), oy=(a.h+b.h)/2+a.size*.3-Math.abs(a.y-b.y); if(ox>0&&oy>0){ const d=Math.sign(b.y-a.y)||1, m=Math.min(oy,6)*.5*k; if(a.released) a.y-=d*m; if(b.released) b.y+=d*m; } }
+  for(let i=words.length-1;i>=0;i--){ const w=words[i];
+    if(w.sq<1){ w.sq=Math.min(1,w.sq+dt*1.5); w.x+=(w.gx-w.x)*Math.min(1,dt*6); if(w.sq>=1){ w.x=w.gx; w.hit=1; if(w.kind==="threat"){ shake=Math.max(shake,.35); if(AC&&soundOn) thud(AC.currentTime); } } continue; }
+    if(w.hit) w.hit=Math.max(0,w.hit-dt*1.4);
+    if(w.age<HOLD){ w.y=Math.max(w.h*.5+50,Math.min(H-w.h*.5-100,w.y)); w.x=Math.max(w.w*.55+10,Math.min(W-w.w*.55-10,w.x)); }
+    if(w.released) w.age+=dt;
+    if(!w.released){ w.y+=Math.sin(T*.8+w.size)*.15; continue; }
+    if(w.kind==="threat"){ w.x+=w.vx*k+Math.sin(T*.6+w.size)*.3; w.x=Math.max(w.w/2+8,Math.min(W-w.w/2-8,w.x)); w.y+=.08*k; }
+    const warp=w.age-HOLD; let alive=0;
+    for(const p of w.ink){ if(p.done) continue; alive++;
+      if(warp<=0){ p.x=w.x+p.ox; p.y=w.y+p.oy; continue; }
+      if(!p.home){ p.home=takeHome(w.kind); if(!p.home){p.done=true;continue;} const sp=w.spray; p.poly=sp?pickNear(w.kind,h,sp.x+sp.vx*(3+Math.random()*16)+(Math.random()-.5)*60,sp.y+sp.vy*(3+Math.random()*16)+(Math.random()-.5)*60):pickPolyp(w.kind,h); if(w.kind==="action") p.col=p.home.c; p.vx=(Math.random()-.5)*2+(sp?sp.vx*.35:0); p.vy=(Math.random()-.5)*2+(sp?sp.vy*.35:0); }
+      if(w.kind==="threat"){
+        if(catching&&!p.caught&&Math.hypot(p.x-tx,p.y-ty)<CR) p.caught=true;
+        if(p.caught&&!catching){ p.caught=false; p.poly=pickNear("threat",h,tx+(Math.random()-.5)*U*.09,ty+(Math.random()-.5)*U*.09); p.vx=(Math.random()-.5)*7; p.vy=(Math.random()-.5)*7; dropped=1; }
+        if(p.caught){ caughtN++; const a=p.ph*3+T*(1.5+p.ph*.3), r=6+Math.sqrt(caughtTot)*1.6*(.4+.6*Math.abs(Math.sin(p.ph*7))); const gx=tx+Math.cos(a)*r, gy=ty+Math.sin(a)*r*.8;
+          p.x+=(gx-p.x)*Math.min(1,dt*6); p.y+=(gy-p.y)*Math.min(1,dt*6); continue; } }
+      const tg=(zoom>.5&&p.poly)?{x:p.poly.x+p.poly.dx,y:p.poly.y+p.poly.dy}:p.home, dx=tg.x-p.x,dy=tg.y-p.y,d=Math.hypot(dx,dy)||1;
+      p.vx+=dx/d*.12*k+Math.sin(T*2+p.ph)*.08; p.vy+=dy/d*.12*k+Math.cos(T*1.7+p.ph)*.08; p.vx*=.93; p.vy*=.93;
+      p.x+=p.vx*k; p.y+=p.vy*k;
+      if(d<3){ p.done=true; const hm=p.home; hm.claimed=false; hm.state=w.kind==="threat"?"white":"colour"; if(w.kind==="action"){hm.weed=0;} hm.flash=1; if(zoom>.5) landOn(p.poly,w.kind);
+        if(AC&&soundOn&&w.kind==="action"&&Math.random()<.08) chime(AC.currentTime,true); } }
+    if(warp>0&&alive===0) words.splice(i,1); }
+  // seaweed creeps over white coral; parrotfish graze it away
+  for(const p of pts){ if(p.flash) p.flash=Math.max(0,p.flash-dt*1.5); if(p.state==="white") p.weed=Math.min(1,p.weed+dt*.012); }
+  for(const f of parrots){ if(!f.target||f.target.weed<.05||Math.random()<.002){ let b=null,bv=0; for(let j=0;j<60&&pts.length;j++){const p=pts[Math.floor(Math.random()*pts.length)]; if(p&&p.weed>bv){bv=p.weed;b=p;}} f.target=b; }
+    const tgx=f.target?f.target.x:W/2, tgy=f.target?f.target.y-6:floorY-H*.15; const dx=tgx-f.x,dy=tgy-f.y,d=Math.hypot(dx,dy)||1;
+    f.x+=dx/d*Math.min(d,1.4*k); f.y+=dy/d*Math.min(d,1.4*k); f.dir=dx>0?1:-1;
+    if(f.target&&d<10) for(const p of pts){ const ex=p.x-f.x,ey=p.y-f.y; if(ex*ex+ey*ey<400) p.weed=Math.max(0,p.weed-dt*.6); } }
+  for(const f of fish){ const leave=f.k>h*1.05; f.away=Math.max(0,Math.min(1,f.away+(leave?.008:-.006)*k)); f.x+=f.v*(1+f.away*3)*k*.6; if(f.x<-30)f.x=W+30; if(f.x>W+30)f.x=-30; }
+  const anH=anemone?localHealth(anemone.x,anemone.y,U*.25):-1; if(!anemone) return; anemone.h=anH<0?h:anH;
+  for(const c of clowns) c.away=Math.max(0,Math.min(1,c.away+(anemone.h<.35?.006:-.006)*k));
+  if(!turtle&&Math.random()<dt/35) turtle={x:-120,y:H*(.18+Math.random()*.25),v:.45,ph:0};
+  if(turtle){ turtle.x+=turtle.v*k; turtle.ph+=dt; if(turtle.x>W+150) turtle=null; }
+  for(const m of motes){ m.y-=m.z*.12*k; m.x+=Math.sin(T*.3+m.ph)*.1; if(m.y<-4){m.y=H+4;m.x=Math.random()*W;} }
+  const nCr=crN; crN=0;
+  for(const q of lensPolyps){
+    if(q.flash) q.flash=Math.max(0,q.flash-dt*(1.6-Math.min(1,bRate/8)*.8)); let ox=0,oy=0;
+    for(const w of words){ const f=wForm(w); if(f<.05) continue; const bw=w.w*(.2+.8*ez(w.sq))/2+q.r*1.1, top=w.y-w.h*.42-q.r*.7, bot=w.y+w.h*.42+q.r*.7, mid=(top+bot)/2;
+      if(Math.abs(q.x-w.x)<bw&&q.y>top&&q.y<bot){ oy+=((q.y<mid?top:bot)-q.y)*f; ox+=Math.sign(q.x-w.x)*q.r*.3*f; } }
+    q.dx+=(ox-q.dx)*Math.min(1,dt*3); q.dy+=(oy-q.dy)*Math.min(1,dt*3); }
+  bRate+=(nCr/Math.max(dt,.001)-bRate)*Math.min(1,dt/1.2); if(dt===0) bRate*=.9;
+  caughtTot=caughtN; if(dropped){ dropped=0; shake=Math.max(shake,Math.min(.6,.15+caughtTot*.002)); if(AC&&soundOn) thud(AC.currentTime); }
+  // swipe through a word to spread its algae where you swipe
+  const svx=ptx>=0&&lastPX>=0?ptx-lastPX:0, svy=ptx>=0&&lastPX>=0?pty-lastPY:0; lastPX=ptx; lastPY=pty;
+  if(zoom>.9&&Math.hypot(svx,svy)>5) for(const w of words){ if(w.sq<1||w.age>HOLD&&w.released) continue;
+    if(Math.abs(ptx-w.x)<w.w/2&&Math.abs(pty-w.y)<w.h*.55){ if(!w.released){ w.released=true; } w.age=Math.max(w.age,HOLD); w.spray={x:ptx,y:pty,vx:svx,vy:svy};
+      for(const d of w.dots){ d.dx=svx*.05+(Math.random()-.5); d.dy=svy*.05+(Math.random()-.5)*.6; } } }
+  for(const f of lensFish){ f.vis+=((f.k<h*1.05?1:0)-f.vis)*dt*.6; const sp=f.v*(f.vis<.5?2.2:.9+.3*h); f.a+=Math.sin(T*.7+f.ph)*.05; f.x+=Math.cos(f.a)*sp*k; f.y+=Math.sin(f.a)*sp*k*.6; if(f.x<-20)f.x=W+20; if(f.x>W+20)f.x=-20; if(f.y<-20)f.y=H+20; if(f.y>H+20)f.y=-20; }
+}
+
+// ---------- drawing ----------
+function drawFish(g,x,y,s,dir,c,a,ph){ ph=ph||0; const wag=Math.sin(T*9+ph)*s*.18, col=(al)=>`rgba(${c[0]},${c[1]},${c[2]},${al})`;
+  const op=g.globalCompositeOperation; g.globalCompositeOperation="lighter"; g.lineCap="round";
+  g.strokeStyle=col(a*.35); g.lineWidth=s*.95; g.beginPath(); g.moveTo(x-dir*s*.75,y+wag*.3); g.quadraticCurveTo(x,y-s*.08,x+dir*s*.7,y); g.stroke();
+  g.strokeStyle=col(a*.55); g.lineWidth=s*.5; g.stroke();
+  for(const k of [-1,1]){ g.strokeStyle=col(a*.45); g.lineWidth=s*.26; g.beginPath(); g.moveTo(x-dir*s*.7,y+wag*.3); g.lineTo(x-dir*s*1.45,y+k*s*.42+wag); g.stroke(); }
+  g.strokeStyle=`rgba(255,255,255,${a*.4})`; g.lineWidth=Math.max(.6,s*.07); g.beginPath(); g.moveTo(x-dir*s*.35,y-s*.14); g.lineTo(x+dir*s*.45,y-s*.12); g.stroke();
+  g.globalCompositeOperation=op; }
+function drawReef(h,lit){ const g=ctx;
+  const gr=g.createLinearGradient(0,0,0,H); gr.addColorStop(0,`rgb(${mix([6,36,52],[22,30,36],1-h)})`); gr.addColorStop(1,"#01040a"); g.fillStyle=gr; g.fillRect(0,0,W,H);
+  g.fillStyle="#07141b"; g.fillRect(0,floorY,W,H-floorY); g.fillStyle="rgba(200,190,170,.1)"; for(const [x,y] of sand) g.fillRect(x,y,1.4,1.4);
+  g.globalCompositeOperation="lighter";
+  for(const m of motes){ g.fillStyle=`rgba(190,225,230,${.12*m.z})`; g.fillRect(m.x,m.y,1.1*m.z,1.1*m.z); }
+  // torchlight on the reef
+  const tg=g.createRadialGradient(tx,ty,0,tx,ty,lensR*2.4); tg.addColorStop(0,"rgba(180,220,230,.07)"); tg.addColorStop(1,"rgba(180,220,230,0)"); g.fillStyle=tg; g.fillRect(0,0,W,H);
+  const buckets=new Map(), hi=[], weeds=[];
+  for(const p of pts){ const dx=p.x-tx,dy=p.y-ty, near=Math.max(0,1-Math.hypot(dx,dy)/(lensR*2.4)), L=near>.6?2:near>.25?1:0;
+    const white=p.state==="white", key=(white?"w":"c")+"|"+L; let b=buckets.get(key); if(!b){b={c:[240,244,242],white,L,list:[]};buckets.set(key,b);} b.list.push(p);
+    if(!white&&L>1) hi.push(p); if(p.weed>.15) weeds.push([p,near]); }
+  g.lineCap="round";
+  for(const b of buckets.values()){ const night=[.62,.82,1][b.L], len=b.white?3.2:4.6;
+    const pass=(w,a)=>{ g.lineWidth=w; g.strokeStyle=`rgba(${b.c[0]},${b.c[1]},${b.c[2]},${a})`; g.beginPath();
+      for(const p of b.list){ const sway=Math.sin(T*1.2+p.ph+p.y*.02)*(b.white?.15:1.2)*p.e, x=p.x+sway, cx=Math.cos(p.ang)*len, cy=Math.sin(p.ang)*len; g.moveTo(x-cx,p.y-cy); g.lineTo(x+cx,p.y+cy); } g.stroke(); };
+    if(b.white){ pass(3.4,.07*night); pass(1.6,.3*night); }                 // bare bone: pale, thin, cold                       // glassy, thin, cold
+    else { const breathe=.85+.15*Math.sin(T*1.1); pass(5.4,.04*night*breathe); pass(2.2,.1*night*breathe); } }   // living tissue: a faint translucent body
+  for(const C of colonies) C.wh=0; for(const p of pts) if(p.state==="white") colonies[p.ci].wh++; for(const C of colonies) C.wf=C.n?C.wh/C.n:0;
+  // the algae themselves: little flashing dots on living coral, still white dots on bleached
+  for(const p of pts){ const dx=p.x-tx,dy=p.y-ty, near=Math.max(0,1-Math.hypot(dx,dy)/(lensR*2.4)), night=.5+.5*near;
+    const white=p.state==="white", sway=Math.sin(T*1.2+p.ph+p.y*.02)*(white?.15:1.2)*p.e;
+    if(white){ g.fillStyle=`rgba(238,244,242,${.55*night})`; g.fillRect(p.x+sway-.6,p.y-.6,1.3,1.3); continue; }
+    const wf=colonies[p.ci].wf, tw=.5+.5*Math.sin(T*(2+p.ph)+p.ph*3), a=(.45+.55*tw*tw)*night*(1-.45*wf), c=mix(p.c,[238,244,242],wf*.5);
+    g.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${a*.25})`; g.beginPath(); g.arc(p.x+sway,p.y,p.s*1.9*(1-.3*wf),0,6.283); g.fill();
+    g.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${a})`; g.fillRect(p.x+sway-p.s*.55,p.y-p.s*.55,p.s+.6,p.s+.6);
+    if(tw>.97){ g.fillStyle=`rgba(255,255,255,${.7*night})`; g.fillRect(p.x+sway-.5,p.y-.5,1.1,1.1); } }
+  // the wet highlight along living tissue
+  g.lineWidth=.7; g.strokeStyle="rgba(255,255,255,.22)"; g.beginPath();
+  for(const p of hi){ const sway=Math.sin(T*1.2+p.ph+p.y*.02)*1.2*p.e, cx=Math.cos(p.ang)*3, cy=Math.sin(p.ang)*3; g.moveTo(p.x+sway-cx-.8,p.y-cy-.8); g.lineTo(p.x+sway+cx-.8,p.y+cy-.8); } g.stroke();
+  for(const p of pts) if(p.flash>.05){ g.fillStyle=`rgba(${p.c[0]},${p.c[1]},${p.c[2]},${p.flash*.5})`; g.beginPath(); g.arc(p.x,p.y,4*p.flash+2,0,6.283); g.fill(); }
+  // seaweed: thin olive threads that wave
+  g.lineWidth=1.4; g.strokeStyle=`rgba(${WEED[0]},${WEED[1]},${WEED[2]},.45)`; g.beginPath();
+  for(const [p] of weeds){ const h=p.weed*7, w=Math.sin(T*1.4+p.ph)*2*p.weed; g.moveTo(p.x,p.y); g.quadraticCurveTo(p.x+w,p.y-h*.6,p.x+w*1.6,p.y-h); } g.stroke();
+  // anemone and its clownfish
+  const an=anemone, ac=mix([255,120,170],WHITE,1-an.h);
+  for(const t of an.tent){ const sw=Math.sin(T*1.6+t.ph)*.18*(.3+an.h), L=an.r*t.l*(.75+.25*an.h); g.strokeStyle=`rgba(${ac[0]},${ac[1]},${ac[2]},${.35+.3*an.h})`; g.lineWidth=an.r*.09; g.lineCap="round";
+    g.beginPath(); g.moveTo(an.x,an.y); g.quadraticCurveTo(an.x+Math.cos(t.a+sw)*L*.6,an.y+Math.sin(t.a+sw)*L*.6,an.x+Math.cos(t.a+sw*2)*L,an.y+Math.sin(t.a+sw*2)*L); g.stroke(); }
+  for(const c of clowns){ const a=T*.9+c.ph, x=an.x+Math.cos(a)*an.r*.7+c.away*W*.3, y=an.y-an.r*.6+Math.sin(a*1.3)*an.r*.25-c.away*H*.3;
+    if(c.away<.98){ drawFish(g,x,y,8,Math.cos(a+1.57)>0?1:-1,[255,130,40],.95*(1-c.away),c.ph); g.globalCompositeOperation="lighter"; g.strokeStyle=`rgba(255,255,255,${.55*(1-c.away)})`; g.lineWidth=2.4; g.beginPath(); g.moveTo(x,y-3); g.lineTo(x,y+3); g.stroke(); } }
+  for(const f of fish){ if(f.away>.97) continue; const y=f.y+Math.sin(T*.8+f.ph)*10-f.away*f.away*H*.5; drawFish(g,f.x,y,f.s,Math.sign(f.v),f.c,.85*(1-f.away),f.ph); }
+  for(const f of parrots){ const py=f.y+Math.sin(T*2+f.ph)*2, d=f.dir||1; drawFish(g,f.x,py,f.s,d,f.c,.95,f.ph); g.globalCompositeOperation="lighter"; g.strokeStyle="rgba(255,255,255,.6)"; g.lineWidth=2.6; g.lineCap="round"; g.beginPath(); g.moveTo(f.x+d*f.s*.62,py-1); g.lineTo(f.x+d*f.s*.82,py); g.stroke(); }
+  if(turtle){ const t=turtle,x=t.x,y=t.y+Math.sin(t.ph*.6)*8,s=U*.05, fl=Math.sin(t.ph*1.4)*.5, G=(a)=>`rgba(130,200,150,${a})`;
+    g.globalCompositeOperation="lighter"; g.lineCap="round";
+    for(const sgn of [-1,1]){ g.strokeStyle=G(.35); g.lineWidth=s*.42; g.beginPath(); g.moveTo(x+s*.4,y+sgn*s*.5); g.quadraticCurveTo(x+s*.9,y+sgn*s*(1.1+fl*.4),x+s*.2,y+sgn*s*(1.6+fl*.6)); g.stroke();
+      g.lineWidth=s*.3; g.beginPath(); g.moveTo(x-s*.9,y+sgn*s*.45); g.lineTo(x-s*1.4,y+sgn*s*.8); g.stroke(); }
+    for(let k=0;k<5;k++){ g.strokeStyle=G(.14+.06*k); g.lineWidth=s*(.5-.07*k); g.beginPath(); g.ellipse(x,y,s*(1.25-.18*k),s*(.88-.13*k),0,0,6.283); g.stroke(); }
+    g.strokeStyle=G(.5); g.lineWidth=s*.42; g.beginPath(); g.moveTo(x+s*1.15,y); g.lineTo(x+s*1.75,y-s*.12); g.stroke();
+    g.strokeStyle="rgba(255,255,255,.3)"; g.lineWidth=1; g.beginPath(); g.ellipse(x-s*.15,y-s*.25,s*.7,s*.32,-.15,3.4,5.9); g.stroke(); }
+  g.globalCompositeOperation="source-over";
+}
+function drawLens(lh,full){ const g=ctx; if(!full&&lensR<4) return; const tx_=tx,ty_=ty;
+  g.save(); if(!full){ g.beginPath(); g.arc(tx,ty,lensR,0,6.283); g.clip(); }
+  g.fillStyle=`rgb(${mix([20,10,22],[40,46,50],1-Math.max(0,lh))})`; if(full) g.fillRect(-W,-H,W*3,H*3); else g.fillRect(tx-lensR,ty-lensR,lensR*2,lensR*2);
+  if(lh<0){ // open water: plankton only
+    g.globalCompositeOperation="lighter"; for(const m of motes){ g.fillStyle=`rgba(190,225,230,${.35*m.z})`; g.beginPath(); g.arc(tx+(m.x-W/2)*.6,ty+(m.y-H/2)*.6,1.6*m.z,0,6.283); g.fill(); } }
+  else {
+    for(const p of lensPolyps){ const x=p.x+p.dx, y=p.y+p.dy; if(!full&&(Math.abs(x-tx)>lensR+p.r||Math.abs(y-ty)>lensR+p.r)) continue;
+      if(p.flash>.02){ g.globalCompositeOperation="lighter"; const I=Math.min(1,bRate/8), fc=p.cr?mix(p.c,WHITE,1-p.flash):((full?p.white:p.e>lh)?WHITE:p.c), rr=p.cr?p.r*(.6+(1-p.flash)*(1.2+I*1.6)):p.r*(1.2-.3*p.flash); if(p.flash<.05) p.cr=0; g.fillStyle=`rgba(${fc[0]},${fc[1]},${fc[2]},${p.flash*(p.cr?.32+.25*I:.14)})`; g.beginPath(); g.arc(x,y,rr,0,6.283); g.fill(); g.globalCompositeOperation="source-over"; }
+      const bleached=full?p.white:p.e>lh, open=bleached?.6:1, wave=bleached?.12:1, tc=bleached?WHITE:p.c, ta=bleached?.3:.6;
+      for(const t of p.tent){ const bend=Math.sin(T*1.3+p.ph+t.a*2)*.35*wave, a=t.a+Math.sin(T*1.5+p.ph+t.a)*.18*wave, L=p.r*open*(1+.12*Math.sin(T*2+t.a*3+p.ph)*wave);
+        const cx=x+Math.cos(a+bend)*L*.55, cy=y+Math.sin(a+bend)*L*.55, ex=x+Math.cos(a+bend*1.6)*L, ey=y+Math.sin(a+bend*1.6)*L;
+        g.strokeStyle=`rgba(${tc[0]},${tc[1]},${tc[2]},${ta})`; g.lineWidth=p.r*.2; g.lineCap="round"; g.beginPath(); g.moveTo(x,y); g.quadraticCurveTo(cx,cy,ex,ey); g.stroke();
+        g.strokeStyle=`rgba(255,255,255,${bleached?.35:.15})`; g.lineWidth=1; g.stroke();
+        g.globalCompositeOperation="lighter";
+        for(const al of t.algae){ al.gone=bleached?Math.min(1,al.gone+.006):Math.max(0,al.gone-.012); if(al.gone>.99) continue;
+          const s=al.t, qx=(1-s)*(1-s)*x+2*(1-s)*s*cx+s*s*ex+al.o*4+al.vx*al.gone*90, qy=(1-s)*(1-s)*y+2*(1-s)*s*cy+s*s*ey+al.o*4+al.vy*al.gone*120;
+          const [r,gg,b]=al.c, tw=.6+.4*Math.sin(T*3+al.ph); g.fillStyle=`rgba(${r},${gg},${b},${(1-al.gone)*.9*tw})`; g.beginPath(); g.arc(qx,qy,1.9,0,6.283); g.fill(); }
+        g.globalCompositeOperation="source-over"; }
+      g.fillStyle=bleached?"rgba(238,244,242,.55)":`rgba(${p.c[0]},${p.c[1]},${p.c[2]},.85)`; g.beginPath(); g.arc(x,y,p.r*.16,0,6.283); g.fill(); }
+    // tiny fish between the polyps: as many as this patch can hold
+    for(const f of lensFish){ if(f.vis<.03) continue; drawFish(g,f.x,f.y,f.s,Math.cos(f.a)>0?1:-1,mix(f.c,[150,160,166],Math.max(0,1-lh)*.7),.9*f.vis,f.ph); }
+  }
+  g.restore(); if(full) return;
+  g.strokeStyle="rgba(233,241,239,.35)"; g.lineWidth=1.2; g.beginPath(); g.arc(tx,ty,lensR,0,6.283); g.stroke();
+  if(false){ g.strokeStyle="rgba(120,220,255,.5)"; g.setLineDash([4,6]); g.lineWidth=2; g.beginPath(); g.arc(tx,ty,lensR*1.2,0,6.283); g.stroke(); g.setLineDash([]); }
+}
+function drawWords(){ const g=ctx; g.globalCompositeOperation="lighter";
+  for(const w of words){ const warp=w.age-HOLD, form=wForm(w), spread=Math.max(0,warp), near=w.kind==="threat"&&ptx>=0?Math.max(0,1-Math.hypot(w.x-tx,w.y-ty)/(U*.5)):0, jit=near*near*3;
+
+    if(form>0) for(const d of w.dots){
+      const jx=jit?(Math.random()-.5)*jit:0, jy=jit?(Math.random()-.5)*jit:0, sqz=w.sq<1?.2+.9*ez(w.sq):1+.06*Math.sin((1-(w.hit||0))*9.4)*(w.hit||0), x=w.x+d.ox*sqz*(1+spread*.25)+d.dx*spread*40+Math.sin(T*1.3+d.ph)*.6+jx, y=w.y+d.oy*(1+spread*.25)+d.dy*spread*40+Math.cos(T*1.1+d.ph)*.6+jy;
+      if(w.kind==="threat"){ const a=(.82+.18*Math.sin(T*1.5+d.ph))*form; g.fillStyle=`rgba(238,244,242,${a*.16})`; g.fillRect(x-2.6,y-2.6,5.2,5.2); g.fillStyle=`rgba(250,252,252,${a})`; g.fillRect(x-1.2,y-1.2,2.4,2.4); }
+      else { const tw=.5+.5*Math.sin(T*(3+d.ph)+d.ph*3), a=(.45+.55*tw*tw)*form*(w.released?1:.8), [r,gg,b]=d.c;
+        g.fillStyle=`rgba(${r},${gg},${b},${a*.2})`; g.fillRect(x-2.8,y-2.8,5.6,5.6); g.fillStyle=`rgba(${r},${gg},${b},${a})`; g.fillRect(x-1.2,y-1.2,2.4,2.4); } }
+
+
+    if(warp>0) for(const p of w.ink){ if(p.done) continue;
+      if(w.kind==="threat"){ g.fillStyle="rgba(238,244,242,.85)"; g.fillRect(p.x-.8,p.y-.8,1.7,1.7); }
+      else { const [r,gg,b]=p.col; g.fillStyle=`rgba(${r},${gg},${b},${.6+.4*Math.sin(T*6+p.ph)})`; g.beginPath(); g.arc(p.x,p.y,1.5,0,6.283); g.fill(); } } }
+  g.globalCompositeOperation="source-over";
+}
+function draw(h){ const g=ctx, z=ez(zoom); shake=Math.max(0,shake-1/60); g.save(); if(shake>0) g.translate((Math.random()-.5)*shake*14,(Math.random()-.5)*shake*10); const _z=z, m=ez(Math.max(0,Math.min(1,(zoom-.35)/.65)));
+  if(m<1){ g.save(); const s=1+z*5; g.translate(fx+(W/2-fx)*z,fy+(H/2-fy)*z); g.scale(s,s); g.translate(-fx,-fy); drawReef(h); g.restore();
+    if(z<.02){ const lh=localHealth(tx,ty,Math.max(lensR*.9,U*.12)); drawLens(lh,false); } }
+  if(m>0){ g.save(); g.globalAlpha=m; const s=.55+.45*m; g.translate(W/2,H/2); g.scale(s,s); g.translate(-W/2,-H/2); drawLens(h,true); drawWords(); g.restore(); g.globalAlpha=1; }
+  if(caughtTot>0){ const r=14+Math.sqrt(caughtTot)*2.2, gl=g.createRadialGradient(tx,ty,0,tx,ty,r*2); gl.addColorStop(0,`rgba(238,244,242,${Math.min(.35,caughtTot/600)})`); gl.addColorStop(1,"rgba(238,244,242,0)"); g.globalCompositeOperation="lighter"; g.fillStyle=gl; g.beginPath(); g.arc(tx,ty,r*2,0,6.283); g.fill(); g.globalCompositeOperation="source-over"; }
+  if(m<=0) drawWords(); g.restore(); }
+
+document.getElementById("start").onclick=()=>{ document.querySelectorAll(".over").forEach(e=>e.classList.add("hide")); bar.classList.remove("hide"); if(!AC) startSound(); plan(); restart(); };
+document.querySelectorAll("[data-about]").forEach(b=>b.onclick=()=>document.getElementById("about").classList.remove("hide"));
+document.querySelector("[data-close]").onclick=()=>document.getElementById("about").classList.add("hide");
+const sb=document.getElementById("snd"); sb.onclick=()=>{ soundOn=!soundOn; sb.textContent=soundOn?"sound on":"sound off"; if(master) master.gain.setTargetAtTime(soundOn?.9:0,AC.currentTime,.2); };
+layout(); requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
