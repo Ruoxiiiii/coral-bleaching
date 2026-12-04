@@ -18,9 +18,9 @@ html,body{height:100%}
 body{margin:0;background:#01050a;color:var(--ink);font:400 18px/1.3 var(--wf);overflow:hidden}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='9' fill='none' stroke='white' stroke-opacity='.9' stroke-width='1.6'/%3E%3Ccircle cx='14' cy='14' r='1.8' fill='white'/%3E%3C/svg%3E") 14 14, crosshair}
 #year{position:fixed;top:14px;right:20px;z-index:2;font-size:42px;line-height:1;color:rgba(233,241,239,.7);pointer-events:none;font-variant-numeric:tabular-nums}
-#whisper{position:fixed;left:50%;top:7%;transform:translateX(-50%);z-index:2;width:min(780px,92vw);text-align:center;pointer-events:none;font-size:clamp(24px,3vw,38px);line-height:1.1;opacity:0;transition:opacity 1.6s;font-style:italic;text-shadow:0 0 16px #01050a}
+#whisper{position:fixed;left:50%;top:7%;transform:translateX(-50%);z-index:2;width:min(780px,92vw);text-align:center;pointer-events:none;font-size:clamp(24px,3vw,38px);line-height:1.1;opacity:0;transition:opacity 0.6s;font-style:italic;text-shadow:0 0 16px #01050a}
 #whisper small{display:block;font-size:.55em;opacity:.75;margin-top:6px;font-style:normal}
-#guide{position:fixed;left:50%;bottom:98px;transform:translateX(-50%);z-index:2;pointer-events:none;font-size:18px;opacity:0;transition:opacity 1.2s;font-style:italic;color:rgba(233,241,239,.75);text-align:center;width:min(640px,92vw)}
+#guide{position:fixed;left:50%;bottom:98px;transform:translateX(-50%);z-index:2;pointer-events:none;font-size:18px;opacity:0;transition:opacity 0.5s;font-style:italic;color:rgba(233,241,239,.75);text-align:center;width:min(640px,92vw)}
 .over{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:rgba(1,5,10,.9);padding:24px;text-align:center;overflow:auto;cursor:auto}
 .over>div{max-width:600px}
 .over h1{margin:0;font-weight:400;font-size:clamp(54px,9vw,96px);line-height:.9;font-style:italic}
@@ -36,7 +36,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #bar button[aria-pressed="true"]{background:rgba(233,241,239,.16);border-color:rgba(233,241,239,.8)}
 #bar input{width:150px;accent-color:#e9f1ef}
 #bar output{font-size:13px;min-width:3.2em;text-align:left;opacity:.8}
-#reel{position:fixed;left:0;right:0;bottom:58px;z-index:2;height:28px;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1s;border-top:1px solid rgba(233,241,239,.14);border-bottom:1px solid rgba(233,241,239,.14);background:rgba(2,8,14,.5)}
+#reel{position:fixed;left:0;right:0;bottom:58px;z-index:2;height:28px;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 0.4s;border-top:1px solid rgba(233,241,239,.14);border-bottom:1px solid rgba(233,241,239,.14);background:rgba(2,8,14,.5)}
 #reel div{position:absolute;top:0;white-space:nowrap;line-height:28px;font-size:14px;color:rgba(233,241,239,.82);will-change:transform}
 #reel b{font-weight:400;color:#fff}
 #bar .sep{width:1px;height:20px;background:rgba(233,241,239,.2);margin:0 2px}
@@ -100,7 +100,7 @@ function rng(seed){let s=seed>>>0||1;return()=>((s=Math.imul(s^s>>>15,2246822507
 const mix=(a,b,k)=>a.map((v,i)=>Math.round(v*(1-k)+b[i]*k));
 const cv=document.getElementById("sea"),ctx=cv.getContext("2d");
 let W=0,H=0,DPR=1,U=1,floorY=0;
-let pts=[],fish=[],parrots=[],sand=[],anemone=null,clowns=[],turtle=null,lensPolyps=[],lensFish=[],words=[],motes=[];
+let pts=[],fish=[],parrots=[],sand=[],anemone=null,clowns=[],turtle=null,lensPolyps=[],lensFish=[],words=[],motes=[],fleeingAlgae=[],gatheringDots=[],pendingThreats=[];
 
 // ---------- the reef ----------
 function build(){
@@ -141,7 +141,7 @@ addEventListener("resize",layout);
 function health(){ let c=0; for(const p of pts) if(p.state==="colour") c++; return pts.length?c/pts.length:1; }
 
 // ---------- the torch ----------
-let holdT=0,caughtN=0,caughtTot=0,dropped=0,bRate=0,muteCrack=0,shake=0,lastPX=-1,lastPY=-1,tx=0,ty=0,ptx=-1,pty=-1,down=false,lastMove=-99,lens=0,lensWant=1,lensR=0,fullDive=0,zoom=0,zoomWant=0,fx=0,fy=0;
+let holdT=0,caughtN=0,caughtTot=0,dropped=0,bRate=0,muteCrack=0,shake=0,threatFlash=0,lastPX=-1,lastPY=-1,tx=0,ty=0,ptx=-1,pty=-1,down=false,lastMove=-99,lens=0,lensWant=1,lensR=0,fullDive=0,zoom=0,zoomWant=0,fx=0,fy=0;
 const ez=z=>z*z*(3-2*z);
 cv.addEventListener("pointermove",e=>{ptx=e.clientX;pty=e.clientY;lastMove=T;});
 cv.addEventListener("pointerleave",()=>{ptx=-1;pty=-1;});
@@ -167,18 +167,23 @@ function spawn(kind,label,weight,note,x,y,wait,squeeze){
   const dots=s.pts.filter((_,i)=>i%Math.max(1,Math.ceil(s.pts.length/2600))===0).map(([ox,oy])=>({ox,oy,ph:Math.random()*6.28,c:COL[Math.floor(Math.random()*COL.length)],dx:(Math.random()-.5),dy:-.2-Math.random()*.8}));
   const side=Math.random()<.5?-1:1; words.push({kind,label,note,x:squeeze?(side<0?-s.w*.2:W+s.w*.2):x,y,gx:x,sq:squeeze?0:1,vx:(Math.random()-.5)*.3,size,w:s.w,h:s.h,age:0,wait:!!wait,released:!wait,ink,dots});
 }
-function tapAt(x,y){ if(phase!=="actions") return; for(const w of words) if(w.kind==="action"&&!w.released&&Math.abs(x-w.x)<w.w/2+10&&Math.abs(y-w.y)<w.h/2+10){ w.released=true; w.age=HOLD-.4; return; } }
-const HOLD=3.2;
-function wForm(w){ if(w.sq<1) return Math.min(1,w.sq*2.5); const warp=w.age-HOLD; return !w.released?1:warp<=0?Math.min(1,w.age*1.5+(w.kind==="action"?1:0)+.4):Math.max(0,1-warp/1.2); }
+function tapAt(x,y){ if(phase!=="actions") return; for(const w of words) if(w.kind==="action"&&!w.released&&Math.abs(x-w.x)<w.w/2+10&&Math.abs(y-w.y)<w.h/2+10){ w.released=true; w.age=HOLD-.3; if(AC&&soundOn) chime(AC.currentTime,true); return; } }
+const HOLD=1.2;
+function wForm(w){ if(w.sq<1) return Math.min(1,w.sq*5); const warp=w.age-HOLD; return !w.released?1:warp<=0?Math.min(1,w.age*3+(w.kind==="action"?1:0)+.5):Math.max(0,1-warp/0.6); }
 function pickNear(kind,h,x,y){ let best=null,bv=-1e9; for(let k=0;k<40;k++){ const q=lensPolyps[Math.floor(Math.random()*lensPolyps.length)]; if(!q) continue;
     const ok=kind==="threat"?q.e<=h:q.e>h, d=Math.hypot(q.x+q.dx-x,q.y+q.dy-y), v=-d-(ok?0:400); if(v>bv){bv=v;best=q;} } return best; }
 function pickPolyp(kind,h){ let best=null,bv=-9; for(let k=0;k<24;k++){ const q=lensPolyps[Math.floor(Math.random()*lensPolyps.length)]; if(!q||q.x<0||q.x>W||q.y<0||q.y>H) continue;
     const v=kind==="threat"?(q.white?-1:q.e+q.load/PTHR):(q.white?1-q.e:-5); if(v>bv){bv=v;best=q;} } return best; }
 let PTHR=10, crN=0;
-function landOn(q,kind){ if(!q) return; const live=zoom>.8&&T>muteCrack;
-  if(kind==="threat"){ q.load++; if(!q.white&&q.load>=PTHR){ q.white=true; q.flash=1; q.cr=1; if(live){ crN++; if(AC&&soundOn&&crN<7) crack(AC.currentTime+Math.random()*.05,q.c,bRate); } } }
-  else { q.load=Math.max(0,q.load-1.15); if(q.white&&q.load<PTHR*.2){ q.white=false; q.flash=1; q.cr=0; } else q.flash=Math.max(q.flash,.5); } }
-function polypsTo(f){ for(const q of lensPolyps){ q.white=q.e>=1-f; q.load=q.white?PTHR:0; q.flash=0; q.cr=0; q.wh=q.white; } }
+function landOn(q,kind){ if(!q) return;
+  if(kind==="threat"){ q.load++; if(!q.white&&q.load>=PTHR){ q.white=true; q.flash=1; q.cr=1;
+    // Spawn fleeing algae - the color leaving
+    for(let i=0;i<6;i++) fleeingAlgae.push({x:q.x+q.dx,y:q.y+q.dy,vx:(Math.random()-.5)*3,vy:-1-Math.random()*2,c:q.c,life:1,size:2+Math.random()*2});
+    if(AC&&soundOn) bleachSound(AC.currentTime); } }
+  else { q.load=Math.max(0,q.load-1.15); if(q.white&&q.load<PTHR*.2){ q.white=false; q.flash=1; q.cr=0; if(AC&&soundOn&&Math.random()<.2) chime(AC.currentTime,true); } else q.flash=Math.max(q.flash,.5); } }
+function polypsTo(f){ for(const q of lensPolyps){ q.white=q.e>=1-f; q.load=q.white?PTHR:0; q.flash=0; q.cr=0; q.wh=q.white;
+  for(const t of q.tent) for(const al of t.algae){ al.detached=false; al.gone=0; } }
+  for(const p of pts) p.detachedDots=0; }
 function microXY(q){ const s=.55+.45*ez(Math.max(0,Math.min(1,(zoom-.35)/.65))); return {x:W/2+(q.x-W/2)*s,y:H/2+(q.y-H/2)*s}; }
 function takeHome(kind){ const want=kind==="threat"?"colour":"white"; let best=null,bv=-1;
   for(let k=0;k<40&&pts.length;k++){ const p=pts[Math.floor(Math.random()*pts.length)]; if(!p||p.state!==want||p.claimed) continue;
@@ -191,15 +196,15 @@ function startSound(){ try{AC=new (window.AudioContext||window.webkitAudioContex
   master=AC.createGain(); master.gain.value=.9; master.connect(AC.destination);
   const rev=AC.createConvolver(),len=AC.sampleRate*3.2,ir=AC.createBuffer(2,len,AC.sampleRate); for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2);} rev.buffer=ir;
   const wet=AC.createGain(); wet.gain.value=.35; rev.connect(wet); wet.connect(master);
-  const nb=AC.createBuffer(1,AC.sampleRate*4,AC.sampleRate),nd=nb.getChannelData(0); let lv=0; for(let i=0;i<nd.length;i++){lv=(lv+.02*(Math.random()*2-1))/1.02;nd[i]=lv*3.5;}
-  const sea=AC.createBufferSource(); sea.buffer=nb; sea.loop=true; const lp=AC.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=380;
-  const swell=AC.createGain(); swell.gain.value=.55; const lfo=AC.createOscillator(),lg=AC.createGain(); lfo.frequency.value=.07; lg.gain.value=.25; lfo.connect(lg); lg.connect(swell.gain); lfo.start();
+  const nb=AC.createBuffer(1,AC.sampleRate*4,AC.sampleRate),nd=nb.getChannelData(0); let lv=0; for(let i=0;i<nd.length;i++){lv=(lv+.015*(Math.random()*2-1))/1.015;nd[i]=lv*2.5;}
+  const sea=AC.createBufferSource(); sea.buffer=nb; sea.loop=true; const lp=AC.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=200;
+  const swell=AC.createGain(); swell.gain.value=.15; const lfo=AC.createOscillator(),lg=AC.createGain(); lfo.frequency.value=.02; lg.gain.value=.04; lfo.connect(lg); lg.connect(swell.gain); lfo.start();
   sea.connect(lp); lp.connect(swell); swell.connect(master); swell.connect(rev); sea.start();
   bio=AC.createGain(); bio.connect(master); bio.connect(rev);
   humO=AC.createOscillator(); humO.type="sawtooth"; humO.frequency.value=55; const hf=AC.createBiquadFilter(); hf.type="lowpass"; hf.frequency.value=260; hum=AC.createGain(); hum.gain.value=0; humO.connect(hf); hf.connect(hum); hum.connect(master); humO.start();
   const rs=AC.createBufferSource(); rs.buffer=nb; rs.loop=true; rumbleF=AC.createBiquadFilter(); rumbleF.type="lowpass"; rumbleF.frequency.value=120; rumble=AC.createGain(); rumble.gain.value=0; rs.connect(rumbleF); rumbleF.connect(rumble); rumble.connect(master); rs.start();
-  padFilter=AC.createBiquadFilter(); padFilter.type="lowpass"; padFilter.frequency.value=1800; padGain=AC.createGain(); padGain.gain.value=.05; padFilter.connect(padGain); padGain.connect(master); padGain.connect(rev);
-  padOsc=[]; for(const f of [110,164.8,220,277.2,329.6]){ const o=AC.createOscillator(); o.type=f>200?"triangle":"sine"; o.frequency.value=f; const g=AC.createGain(); g.gain.value=f>200?.25:.5; o.connect(g); g.connect(padFilter); o.start(); padOsc.push({o,ph:Math.random()*6.28,r:.13+Math.random()*.3}); }
+  padFilter=AC.createBiquadFilter(); padFilter.type="lowpass"; padFilter.frequency.value=400; padGain=AC.createGain(); padGain.gain.value=0; padFilter.connect(padGain); padGain.connect(master); padGain.connect(rev);
+  padOsc=[]; for(const f of [55,82.4,110]){ const o=AC.createOscillator(); o.type="sine"; o.frequency.value=f; const g=AC.createGain(); g.gain.value=.15; o.connect(g); g.connect(padFilter); o.start(); padOsc.push({o,ph:Math.random()*6.28,r:.08+Math.random()*.15}); }
   // the bleached reef: thin glassy tones a half-step apart, wavering and breaking off
   const hp=AC.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=900; fragGain=AC.createGain(); fragGain.gain.value=0; hp.connect(fragGain); fragGain.connect(master); fragGain.connect(rev);
   frag=[]; for(const f of [1244.5,1318.5,1864.7,1975.5,2637]){ const o=AC.createOscillator(); o.type="sine"; o.frequency.value=f; const g=AC.createGain(); g.gain.value=0; o.connect(g); g.connect(hp); o.start(); frag.push({o,g,ph:Math.random()*6.28,r:.2+Math.random()*.9}); } }
@@ -228,19 +233,63 @@ function grunt(t){ const o=AC.createOscillator(),g=AC.createGain(),f0=140+Math.r
 function chime(t,bright){ if(!bright){ const f=[1661,1760,2489][Math.floor(Math.random()*3)]; for(const m of [1,1.0595]){ const o=AC.createOscillator(),g=AC.createGain(); o.type="sine"; o.frequency.setValueAtTime(f*m,t); o.frequency.exponentialRampToValueAtTime(f*m*.9,t+.4); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.009,t+.005); g.gain.exponentialRampToValueAtTime(.0001,t+.45); o.connect(g); g.connect(master); o.start(t); o.stop(t+.5); } return; }
   const o=AC.createOscillator(),g=AC.createGain(),sc=[523,587,659,784,880,1047]; o.type="sine"; o.frequency.value=sc[Math.floor(Math.random()*sc.length)];
   g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(bright?.035:.012,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+(bright?1.2:.6)); o.connect(g); g.connect(master); o.start(t); o.stop(t+1.3); }
+function bleachSound(t){
+  // A falling tone - like color draining away
+  const f=600+Math.random()*300;
+  const o=AC.createOscillator(),g=AC.createGain();
+  o.type="sine"; o.frequency.setValueAtTime(f,t); o.frequency.exponentialRampToValueAtTime(f*.25,t+.5);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.08,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+.5);
+  const pan=AC.createStereoPanner?AC.createStereoPanner():null; const out=pan||master;
+  if(pan){ pan.pan.value=Math.random()*1.4-.7; pan.connect(master); }
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+.6);
+  // subtle breath out - like a sigh
+  const o2=AC.createOscillator(),g2=AC.createGain();
+  o2.type="sine"; o2.frequency.setValueAtTime(f*1.5,t); o2.frequency.exponentialRampToValueAtTime(f*.5,t+.3);
+  g2.gain.setValueAtTime(0,t); g2.gain.linearRampToValueAtTime(.03,t+.01); g2.gain.exponentialRampToValueAtTime(.001,t+.35);
+  o2.connect(g2); g2.connect(out); o2.start(t); o2.stop(t+.4);
+}
 function soundStep(dt,h){ if(!AC||!soundOn) return; const t=AC.currentTime;
-  const b=1-h; bio.gain.setTargetAtTime(Math.pow(10,(-15*b)/20),t,.8); padFilter.frequency.setTargetAtTime(180+1800*h,t,1); padGain.gain.setTargetAtTime(.004+.066*h*h,t,1);
-  for(const p of padOsc) p.o.detune.setTargetAtTime(Math.sin(T*p.r+p.ph)*45*b,t,.3);                 // the warm chord slides out of tune
-  const I=Math.min(1,bRate/8); fragGain.gain.setTargetAtTime(.06*Math.pow(b,1.3)*(1+I),t,.6); rumble.gain.setTargetAtTime(.5*I,t,.4); rumbleF.frequency.setTargetAtTime(90+400*I,t,.4);
-  for(const f of frag){ const on=Math.pow(Math.max(0,Math.sin(T*f.r+f.ph)),3)*(Math.random()<.04*b?0:1); f.g.gain.setTargetAtTime(on*.3,t,.05+.2*Math.random()); f.o.detune.setTargetAtTime(Math.sin(T*f.r*3.7+f.ph)*30*b,t,.2); }
-  lastPing+=dt*2.2*b*b; while(lastPing>1){ lastPing-=1; ping(t+Math.random()*.2,Math.random()*2-1); }
-  // the nearest threat word hisses louder as the cursor approaches; caught algae hum
-  let near=0; if(ptx>=0&&zoom>.8) for(const w of words){ if(w.kind!=="threat"||w.age>HOLD+.6) continue; near=Math.max(near,1-Math.hypot(w.x-tx,w.y-ty)/(U*.5)); }
-  near=Math.max(0,near); lastFizz+=dt*near*near*45; let nf=0; while(lastFizz>1&&nf<8){ lastFizz-=1; nf++; fizz(t+Math.random()*dt,.05+.2*near,W?(tx/W*2-1)*.7:0); }
-  hum.gain.setTargetAtTime(.05*near*near+Math.min(.09,caughtTot/2500),t,.15); humO.frequency.setTargetAtTime(55+caughtTot*.04,t,.3);
-  // shrimp crackle: denser where the torch shines on living coral
-  const pan=W?(tx/W*2-1)*.8:0; let n=0; lastSnap+=dt*(3+80*h*h); while(lastSnap>1&&n<12){lastSnap-=1;n++;snap(t+Math.random()*dt,.08+Math.random()*.25,Math.random()<.5?pan:Math.random()*2-1);}
-  lastFish+=dt*(.05+1.6*h*h); if(lastFish>1){lastFish=0;grunt(t+.05);} }
+  const isHealthy=phase==="healthy"||phase==="open"||phase==="intro";
+  const isDying=phase==="record";
+  const isDead=phase==="low";
+  const isRecovering=phase==="actions";
+
+  // Healthy reef: warm, alive sounds
+  if(isHealthy){
+    bio.gain.setTargetAtTime(.8,t,.5);
+    padGain.gain.setTargetAtTime(.05,t,.5);
+    padFilter.frequency.setTargetAtTime(900,t,.5);
+    // Shrimp snaps - reef is alive
+    lastSnap+=dt*25; while(lastSnap>1){lastSnap-=1;snap(t+Math.random()*dt,.06+Math.random()*.12,Math.random()*2-1);}
+    lastFish+=dt*.8; if(lastFish>1){lastFish=0;grunt(t+.05);}
+  }
+  // Dying: sounds fading with health
+  else if(isDying){
+    bio.gain.setTargetAtTime(h*.5,t,.3);
+    padGain.gain.setTargetAtTime(.03*h,t,.3);
+    padFilter.frequency.setTargetAtTime(200+500*h,t,.3);
+    // Fewer snaps as reef dies
+    lastSnap+=dt*(5+20*h*h); while(lastSnap>1){lastSnap-=1;snap(t+Math.random()*dt,(.04+Math.random()*.08)*h,Math.random()*2-1);}
+    lastFish+=dt*(.1+.5*h*h); if(lastFish>1){lastFish=0;grunt(t+.05);}
+  }
+  // Dead: near silence - just faint water
+  else if(isDead){
+    bio.gain.setTargetAtTime(0,t,1);
+    padGain.gain.setTargetAtTime(0,t,1);
+  }
+  // Recovering: sounds return with health
+  else if(isRecovering){
+    bio.gain.setTargetAtTime(h*.6,t,.3);
+    padGain.gain.setTargetAtTime(.02+.04*h,t,.3);
+    padFilter.frequency.setTargetAtTime(300+600*h,t,.3);
+    lastSnap+=dt*(5+20*h*h); while(lastSnap>1){lastSnap-=1;snap(t+Math.random()*dt,(.03+Math.random()*.08)*h,Math.random()*2-1);}
+    lastFish+=dt*(.1+.6*h*h); if(lastFish>1){lastFish=0;grunt(t+.05);}
+  }
+
+  hum.gain.setTargetAtTime(0,t,.5);
+  fragGain.gain.setTargetAtTime(0,t,.5);
+  rumble.gain.setTargetAtTime(0,t,.5);
+}
 
 // ---------- score ----------
 const yearEl=document.getElementById("year"),whisper=document.getElementById("whisper"),guide=document.getElementById("guide");
@@ -259,23 +308,41 @@ function plan(){ threatScale=pts.length*1.04/EVW*N; PTHR=Math.max(3,pts.length*1
 const reelBox=document.getElementById("reel"), reelT=document.getElementById("reelT"); let reelX=0, reelOn=false;
 function reelSet(lines){ reelT.innerHTML=lines.map((l,i)=>i===0?`<b>${esc(l)}</b>`:esc(l)).join("     ·     ")+"     ·     "; reelT.innerHTML+=reelT.innerHTML; reelX=innerWidth*.6; reelBox.style.opacity=1; reelOn=true; }
 function reelOff(){ reelBox.style.opacity=0; reelOn=false; }
-function reelStep(dt){ if(!reelOn) return; reelX-=dt*70; const half=reelT.scrollWidth/2; if(reelX<-half) reelX+=half; reelT.style.transform=`translateX(${reelX}px)`; }
+function reelStep(dt){ if(!reelOn) return; reelX-=dt*100; const half=reelT.scrollWidth/2; if(reelX<-half) reelX+=half; reelT.style.transform=`translateX(${reelX}px)`; }
 let ei=0, et=0;
-function startActions(){ phase="actions"; actionIdle=0; guideOn("touch or swipe a word to spread its colour",7000); said.wait=0; actionQueue=ACTIONS.slice(); slotFree=[0,0,0];
+function startActions(){ phase="actions"; actionIdle=0; guideOn("touch or swipe a word to spread its colour",3000); said.wait=0; actionQueue=ACTIONS.slice(); slotFree=[0,0,0];
   reelSet(["endangered and critically endangered reef-building corals · IUCN Red List"].concat(SPECIES)); }
-function startEvent(i){ ei=i; et=0; const e=EVS[i]; yearEl.textContent=e.label; whisperOn(e.label,e.title,5000); reelSet(REELS[i]);
-  e.th.forEach((t,k)=>later(1800+k*(6500/Math.max(1,e.th.length)),()=>{ if(phase==="record"&&ei===i) spawn("threat",t,TW[t],`listed for ${TW[t]} of ${N} species`,W*(.15+Math.random()*.7),H*(.1+Math.random()*.68),false,true); })); }
+function startEvent(i){ ei=i; et=0; const e=EVS[i]; yearEl.textContent=e.label; whisperOn(e.label,e.title,2000); reelSet(REELS[i]);
+  // First bleach coral, then queue threats to be revealed by interaction
+  const targetBleach=cumFrac(i+1);
+  later(500,()=>{ bleachTo(targetBleach); if(AC&&soundOn) bleachSound(AC.currentTime); });
+  // Queue threats as pending - revealed when user wipes over bleached coral
+  e.th.forEach((t,k)=>later(800+k*400,()=>{ if(phase==="record"&&ei===i) queueThreat(t,TW[t]); }));
+  later(1500,()=>guideOn("touch the white coral",3000)); }
+// Queue a threat word to be revealed by interaction
+function queueThreat(label,weight){
+  let size=Math.round(U*(.05+.075*Math.pow(weight/N,3)))+12, s=sample(label,size); if(s.w>W*.8){ size=Math.floor(size*W*.8/s.w); s=sample(label,size); }
+  // Find good position
+  let bx=W/2,by=H*.4;
+  for(let k=0;k<40;k++){ const cx=W*(.15+Math.random()*.7), cy=H*(.15+Math.random()*.5);
+    let ok=true; for(const p of pendingThreats){ if(Math.abs(p.x-cx)<(p.w+s.w)/2+20&&Math.abs(p.y-cy)<(p.h+s.h)/2+20) ok=false; }
+    for(const w of words){ if(Math.abs(w.x-cx)<(w.w+s.w)/2+20&&Math.abs(w.y-cy)<(w.h+s.h)/2+20) ok=false; }
+    if(ok){ bx=cx; by=cy; break; } }
+  // Create target dots for this word
+  const dots=s.pts.map(([ox,oy])=>({ox,oy,x:bx+ox,y:by+oy,arrived:false,ph:Math.random()*6.28}));
+  pendingThreats.push({label,weight,x:bx,y:by,w:s.w,h:s.h,dots,dotsNeeded:Math.ceil(dots.length*.6),dotsArrived:0,revealed:false,age:0,size});
+}
 let story=0;
 function bleachTo(f){ polypsTo(f); const order=pts.slice().sort((a,b)=>b.v-a.v), n=Math.round(f*pts.length); order.forEach((p,i)=>{ p.state=i<n?"white":"colour"; p.claimed=false; p.weed=i<n?Math.min(1,f*.6):0; }); }
 function cumFrac(ev){ let a=0; for(let k=0;k<ev;k++) a+=EVS[k].w; return a/EVW; }
-function jump(ch,ev){ muteCrack=T+.5; story++; timers=[]; words=[]; actionQueue=[]; said={}; clock=0; fx=W*.5; fy=floorY-H*.2; whisper.style.opacity=0; reelOff();
+function jump(ch,ev){ muteCrack=T+.5; story++; timers=[]; words=[]; actionQueue=[]; fleeingAlgae=[]; gatheringDots=[]; pendingThreats=[]; said={}; clock=0; fx=W*.5; fy=floorY-H*.2; whisper.style.opacity=0; reelOff();
   if(ch===0){ restart(); return; }
   if(ch===1){ bleachTo(cumFrac(ev)); phase="record"; zoom=zoomWant=1; startEvent(ev); }
-  if(ch===2){ bleachTo(1); phase="low"; zoom=zoomWant=0; yearEl.textContent=""; whisperOn("listen","a white reef goes quiet",5500); later(6500,()=>{ zoomWant=1; whisperOn("what we can do","",4000); }); later(9000,()=>startActions()); }
-  if(ch===3){ bleachTo(1); phase="low"; zoom=zoomWant=1; yearEl.textContent=""; whisperOn("what we can do","",4000); later(1200,()=>startActions()); }
-  if(ch===4){ bleachTo(.08); phase="actions"; said.end=1; zoom=zoomWant=1; yearEl.textContent=""; later(600,()=>{ zoomWant=0; }); later(2600,()=>whisperOn("the colour comes back from the inside","every tenth of a degree",8000)); later(14000,restart); } }
+  if(ch===2){ bleachTo(1); phase="low"; zoom=zoomWant=0; yearEl.textContent=""; whisperOn("listen","a white reef goes quiet",2000); later(2000,()=>{ zoomWant=1; whisperOn("what we can do","",1500); }); later(3000,()=>startActions()); }
+  if(ch===3){ bleachTo(1); phase="low"; zoom=zoomWant=1; yearEl.textContent=""; whisperOn("what we can do","",1500); later(500,()=>startActions()); }
+  if(ch===4){ bleachTo(.08); phase="actions"; said.end=1; zoom=zoomWant=1; yearEl.textContent=""; later(300,()=>{ zoomWant=0; }); later(1000,()=>whisperOn("the colour comes back from the inside","every tenth of a degree",4000)); later(6000,restart); } }
 const bar=document.getElementById("bar"), pp=document.getElementById("pp");
-function chapterNow(){ return phase==="open"||phase==="intro"?0:phase==="record"?1:phase==="low"?(zoomWant?3:2):said.end?4:3; }
+function chapterNow(){ return phase==="open"||phase==="intro"||phase==="healthy"?0:phase==="record"?1:phase==="low"?(zoomWant?3:2):said.end?4:3; }
 function syncBar(){ const c=chapterNow(); bar.querySelectorAll("[data-ch]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.ch===c?"true":"false"));
   bar.querySelectorAll("[data-ev]").forEach(b=>b.setAttribute("aria-pressed",c===1&&+b.dataset.ev===ei?"true":"false")); }
 bar.querySelectorAll("[data-ch]").forEach(b=>b.onclick=()=>jump(+b.dataset.ch));
@@ -285,10 +352,13 @@ pp.onclick=()=>{ paused=!paused; pp.textContent=paused?"▶":"❚❚"; pp.setAtt
 addEventListener("keydown",e=>{ if(e.code==="Space"&&e.target===document.body){ e.preventDefault(); pp.click(); } });
 let timers=[], speed=1, paused=false; const YR=.8;
 function later(ms,f){ timers.push({at:T+ms/1000,f,id:story}); }
-function restart(){ story++; polypsTo(0); for(const p of pts){p.state="colour";p.claimed=false;p.weed=0;p.flash=0;} for(const q of lensPolyps) q.flash=0; words=[]; actionQueue=[]; year=Y0; clock=0; said={}; phase="open"; zoomWant=0; yearEl.textContent=""; reelOff();
-  whisperOn("a reef at night","full of colour",5000); later(1500,()=>guideOn("hover to look closer",4000));
-  later(4000,()=>{ fx=W*.5; fy=floorY-H*.2; zoomWant=1; });
-  later(6500,()=>{ phase="record"; startEvent(0); later(5500,()=>guideOn("move close to hear a word · hold to catch its algae, let go to drop them",7000)); }); }
+function restart(){ story++; polypsTo(0); for(const p of pts){p.state="colour";p.claimed=false;p.weed=0;p.flash=0;} for(const q of lensPolyps) q.flash=0; words=[]; actionQueue=[]; fleeingAlgae=[]; gatheringDots=[]; pendingThreats=[]; year=Y0; clock=0; said={}; phase="healthy"; zoomWant=0; yearEl.textContent=""; reelOff();
+  // ACT 1: Fall in love with the reef
+  whisperOn("a reef at night","full of colour",4000); later(1500,()=>guideOn("explore with your light",3000));
+  later(3000,()=>{ fx=W*.5; fy=floorY-H*.2; zoomWant=1; });
+  later(6000,()=>whisperOn("275 species of coral","endangered or worse",4000));
+  later(10000,()=>{ whisperOn("1998","the first global bleaching event",3000); });
+  later(12000,()=>{ phase="record"; startEvent(0); }); }
 
 function frame(now){ requestAnimationFrame(frame); try{ tick(now); }catch(e){ console.error(e); } }
 function tick(now){ if((innerWidth&&Math.abs(innerWidth-W)>2)||(innerHeight&&Math.abs(innerHeight-H)>2)||!pts.length) layout(); if(!W||!H) return;
@@ -296,29 +366,32 @@ function tick(now){ if((innerWidth&&Math.abs(innerWidth-W)>2)||(innerHeight&&Mat
   if(timers.length){ const due=timers.filter(t=>t.at<=T); timers=timers.filter(t=>t.at>T); for(const t of due) if(t.id===story) t.f(); }
   syncBar(); reelStep(dt);
   if(phase==="record"){ et+=dt;
-    if(et>12&&!words.some(w=>w.kind==="threat")){ if(ei<EVS.length-1) startEvent(ei+1); else { phase="low"; yearEl.textContent=""; reelOff(); zoomWant=0; year=2027;
-      later(2500,()=>whisperOn("listen","a white reef goes quiet",5500));
-      later(8500,()=>{ zoomWant=1; whisperOn("what we can do","",4000); });
-      later(11000,()=>startActions()); } } }
+    // Move to next event when all threats revealed and faded (no pending, no gathered words)
+    if(et>2.5&&pendingThreats.length===0&&!words.some(w=>w.kind==="threat")){ if(ei<EVS.length-1) startEvent(ei+1); else { phase="low"; yearEl.textContent=""; reelOff(); zoomWant=0; year=2027;
+      later(1000,()=>whisperOn("listen","",3000));
+      later(3500,()=>whisperOn("this is what silence sounds like","",3500));
+      later(7000,()=>{ zoomWant=1; whisperOn("but the algae can come back","if we act",3000); });
+      later(10000,()=>startActions()); } } }
   if(phase==="actions"){ actionIdle+=dt; if(down){ actionIdle=0; said.wait=0; }
     for(let sl=0;sl<3;sl++){ if(!actionQueue.length) break; if(T<slotFree[sl]||words.some(w=>w.slot===sl&&!w.released)) continue;
       const [l,wt,src]=actionQueue.shift(); spawn("action",l,wt,src,W/2+(sl-1)*W*.05,H*(.17+sl*.24),true); words[words.length-1].slot=sl; slotFree[sl]=T+1e9; }
-    for(const w of words) if(w.slot!=null&&w.released&&slotFree[w.slot]>T+1e8) slotFree[w.slot]=T+3;
-    if(actionIdle>12&&!said.wait&&words.some(w=>w.kind==="action"&&!w.released)){ said.wait=1; whisperOn("nothing comes back on its own","",5000); guideOn("touch or swipe a word to act",6000); }
-    if(!words.length&&!actionQueue.length&&!said.end){ said.end=1; reelOff(); later(2000,()=>{ zoomWant=0; }); later(4000,()=>whisperOn("the colour comes back from the inside","every tenth of a degree",8000)); later(16000,restart); } }
-  zoom+=Math.max(-dt*.45,Math.min(dt*.45,zoomWant-zoom)); step(dt,h); soundStep(dt,h); draw(h); }
+    for(const w of words) if(w.slot!=null&&w.released&&slotFree[w.slot]>T+1e8) slotFree[w.slot]=T+0.8;
+    if(actionIdle>4&&!said.wait&&words.some(w=>w.kind==="action"&&!w.released)){ said.wait=1; whisperOn("nothing comes back on its own","",2000); guideOn("touch or swipe a word to act",3000); }
+    if(!words.length&&!actionQueue.length&&!said.end){ said.end=1; reelOff(); later(1000,()=>{ zoomWant=0; }); later(2500,()=>whisperOn("the colour comes back","from the inside out",4000)); later(6500,()=>whisperOn("every tenth of a degree matters","",4000)); later(12000,restart); } }
+  zoom+=(zoomWant-zoom)*Math.min(1,dt*2.5); step(dt,h); soundStep(dt,h); draw(h); }
 
 function step(dt,h){ const k=dt*60;
   // torch: you, or a wandering diver when no one is there
   const idle=ptx<0; const gx=fullDive?W/2:(idle?tx:ptx), gy=fullDive?H/2:(idle?ty:pty);
-  tx+=(gx-tx)*.08; ty+=(gy-ty)*.08;
-  lensR+=((((idle||zoom>.02||phase==="intro")?0:U*.17))-lensR)*.08;
+  tx+=(gx-tx)*.15; ty+=(gy-ty)*.15;
+  lensR+=((((idle||zoom>.02||phase==="intro")?0:U*.17))-lensR)*.12;
   holdT=down?holdT+dt:0; const catching=down&&holdT<9&&!idle&&phase==="record"&&zoom>.8, CR=U*.13; caughtN=0;
   for(let i=0;i<words.length;i++) for(let j=i+1;j<words.length;j++){ const a=words[i],b=words[j]; if(a.age>HOLD||b.age>HOLD) continue;
     const ox=(a.w+b.w)/2+10-Math.abs((a.gx??a.x)-(b.gx??b.x)), oy=(a.h+b.h)/2+a.size*.3-Math.abs(a.y-b.y); if(ox>0&&oy>0){ const d=Math.sign(b.y-a.y)||1, m=Math.min(oy,6)*.5*k; if(a.released) a.y-=d*m; if(b.released) b.y+=d*m; } }
   for(let i=words.length-1;i>=0;i--){ const w=words[i];
-    if(w.sq<1){ w.sq=Math.min(1,w.sq+dt*1.5); w.x+=(w.gx-w.x)*Math.min(1,dt*6); if(w.sq>=1){ w.x=w.gx; w.hit=1; if(w.kind==="threat"){ shake=Math.max(shake,.35); if(AC&&soundOn) thud(AC.currentTime); } } continue; }
-    if(w.hit) w.hit=Math.max(0,w.hit-dt*1.4);
+    if(w.gathered){ words.splice(i,1); continue; } // gathered threats are handled via pendingThreats
+    if(w.sq<1){ w.sq=Math.min(1,w.sq+dt*2.5); w.x+=(w.gx-w.x)*Math.min(1,dt*8); if(w.sq>=1){ w.x=w.gx; w.hit=1; if(w.kind==="threat"){ shake=Math.max(shake,.6); threatFlash=1; } } continue; }
+    if(w.hit) w.hit=Math.max(0,w.hit-dt*2.5);
     if(w.age<HOLD){ w.y=Math.max(w.h*.5+50,Math.min(H-w.h*.5-100,w.y)); w.x=Math.max(w.w*.55+10,Math.min(W-w.w*.55-10,w.x)); }
     if(w.released) w.age+=dt;
     if(!w.released){ w.y+=Math.sin(T*.8+w.size)*.15; continue; }
@@ -333,10 +406,10 @@ function step(dt,h){ const k=dt*60;
         if(p.caught){ caughtN++; const a=p.ph*3+T*(1.5+p.ph*.3), r=6+Math.sqrt(caughtTot)*1.6*(.4+.6*Math.abs(Math.sin(p.ph*7))); const gx=tx+Math.cos(a)*r, gy=ty+Math.sin(a)*r*.8;
           p.x+=(gx-p.x)*Math.min(1,dt*6); p.y+=(gy-p.y)*Math.min(1,dt*6); continue; } }
       const tg=(zoom>.5&&p.poly)?{x:p.poly.x+p.poly.dx,y:p.poly.y+p.poly.dy}:p.home, dx=tg.x-p.x,dy=tg.y-p.y,d=Math.hypot(dx,dy)||1;
-      p.vx+=dx/d*.12*k+Math.sin(T*2+p.ph)*.08; p.vy+=dy/d*.12*k+Math.cos(T*1.7+p.ph)*.08; p.vx*=.93; p.vy*=.93;
+      p.vx+=dx/d*.2*k+Math.sin(T*2.5+p.ph)*.1; p.vy+=dy/d*.2*k+Math.cos(T*2+p.ph)*.1; p.vx*=.91; p.vy*=.91;
       p.x+=p.vx*k; p.y+=p.vy*k;
-      if(d<3){ p.done=true; const hm=p.home; hm.claimed=false; hm.state=w.kind==="threat"?"white":"colour"; if(w.kind==="action"){hm.weed=0;} hm.flash=1; if(zoom>.5) landOn(p.poly,w.kind);
-        if(AC&&soundOn&&w.kind==="action"&&Math.random()<.08) chime(AC.currentTime,true); } }
+      if(d<3){ p.done=true; const hm=p.home; hm.claimed=false; const wasWhite=hm.state==="white"; hm.state=w.kind==="threat"?"white":"colour"; if(w.kind==="action"){hm.weed=0;} hm.flash=1; if(zoom>.5) landOn(p.poly,w.kind);
+        if(AC&&soundOn&&w.kind==="action"&&wasWhite&&Math.random()<.2) chime(AC.currentTime,true); } }
     if(warp>0&&alive===0) words.splice(i,1); }
   // seaweed creeps over white coral; parrotfish graze it away
   for(const p of pts){ if(p.flash) p.flash=Math.max(0,p.flash-dt*1.5); if(p.state==="white") p.weed=Math.min(1,p.weed+dt*.012); }
@@ -350,6 +423,72 @@ function step(dt,h){ const k=dt*60;
   if(!turtle&&Math.random()<dt/35) turtle={x:-120,y:H*(.18+Math.random()*.25),v:.45,ph:0};
   if(turtle){ turtle.x+=turtle.v*k; turtle.ph+=dt; if(turtle.x>W+150) turtle=null; }
   for(const m of motes){ m.y-=m.z*.12*k; m.x+=Math.sin(T*.3+m.ph)*.1; if(m.y<-4){m.y=H+4;m.x=Math.random()*W;} }
+  // Update fleeing algae
+  for(let i=fleeingAlgae.length-1;i>=0;i--){ const a=fleeingAlgae[i]; a.x+=a.vx*k; a.y+=a.vy*k; a.vy+=.02*k; a.life-=dt*.4; if(a.life<=0) fleeingAlgae.splice(i,1); }
+
+  // Calculate cursor velocity for interaction
+  const svx=ptx>=0&&lastPX>=0?ptx-lastPX:0, svy=ptx>=0&&lastPX>=0?pty-lastPY:0;
+  // Wiping over WHITE coral detaches white algae dots that flow to form threat words
+  const cursorSpeed=Math.hypot(svx,svy);
+  if(pendingThreats.length>0&&ptx>=0&&cursorSpeed>1.5){
+    const threat=pendingThreats[0];
+    // Zoomed in - detach algae from white polyps
+    if(zoom>.35){
+      for(const q of lensPolyps){
+        if(!q.white) continue;
+        const qx=q.x+q.dx, qy=q.y+q.dy;
+        if(Math.hypot(qx-ptx,qy-pty)>q.r*2.2) continue;
+        // Find algae dots on this polyp that can be detached
+        for(const t of q.tent){
+          for(const al of t.algae){
+            if(al.gone>.5||al.detached) continue; // already leaving or detached
+            if(Math.random()>dt*18) continue; // random chance per frame
+            // Detach this algae dot - it will flow to threat word
+            al.detached=true;
+            const angle=t.a+al.o*.5, dist=q.r*(.3+al.t*.6);
+            const ax=qx+Math.cos(angle)*dist, ay=qy+Math.sin(angle)*dist;
+            const targetDot=threat.dots.find(d=>!d.arrived)||threat.dots[Math.floor(Math.random()*threat.dots.length)];
+            gatheringDots.push({x:ax,y:ay,tx:targetDot.x,ty:targetDot.y,threat,targetDot,size:1.2+Math.random()*.6,ph:al.ph});
+          }
+        }
+      }
+    } else { // Zoomed out - detach from reef pts
+      for(const p of pts){
+        if(p.state!=="white"||p.detachedDots>=5) continue; // max 5 dots per coral point
+        if(Math.hypot(p.x-ptx,p.y-pty)>20) continue;
+        if(Math.random()>dt*12) continue;
+        p.detachedDots=(p.detachedDots||0)+1;
+        const targetDot=threat.dots.find(d=>!d.arrived)||threat.dots[Math.floor(Math.random()*threat.dots.length)];
+        gatheringDots.push({x:p.x+(Math.random()-.5)*6,y:p.y+(Math.random()-.5)*6,tx:targetDot.x,ty:targetDot.y,threat,targetDot,size:1+Math.random()*.5,ph:Math.random()*6.28});
+      }
+    }
+  }
+  // Update gathering dots - white particles flowing toward threat word positions
+  for(let i=gatheringDots.length-1;i>=0;i--){
+    const g=gatheringDots[i];
+    const dx=g.tx-g.x, dy=g.ty-g.y, d=Math.hypot(dx,dy)||1;
+    const spd=3+Math.max(0,1-d/80)*4; // accelerate as approaching
+    g.x+=dx/d*spd*k; g.y+=dy/d*spd*k;
+    if(d<4){ // arrived at target - dot stays at this position forming the word
+      if(!g.targetDot.arrived){ g.targetDot.arrived=true; g.threat.dotsArrived++; }
+      gatheringDots.splice(i,1);
+      // Check if word is fully formed
+      if(!g.threat.formed&&g.threat.dotsArrived>=g.threat.dotsNeeded){
+        g.threat.formed=true; g.threat.formedAt=T; // word is now complete - dots stay as the word
+        if(AC&&soundOn){ shake=.3; threatFlash=.6; bleachSound(AC.currentTime); }
+      }
+    }
+  }
+  // Age pending threats
+  for(let i=pendingThreats.length-1;i>=0;i--){
+    const t=pendingThreats[i]; t.age+=dt;
+    // Auto-form after 10 seconds if user doesn't interact enough
+    if(!t.formed&&t.age>10){ t.formed=true; t.formedAt=T; for(const d of t.dots) d.arrived=true; }
+    // Mark when formed
+    if(t.formed&&!t.formedAt) t.formedAt=T;
+    // Remove after being visible for 4 seconds (allows event to progress)
+    if(t.formed&&t.formedAt&&T-t.formedAt>4) pendingThreats.splice(i,1);
+  }
   const nCr=crN; crN=0;
   for(const q of lensPolyps){
     if(q.flash) q.flash=Math.max(0,q.flash-dt*(1.6-Math.min(1,bRate/8)*.8)); let ox=0,oy=0;
@@ -357,12 +496,12 @@ function step(dt,h){ const k=dt*60;
       if(Math.abs(q.x-w.x)<bw&&q.y>top&&q.y<bot){ oy+=((q.y<mid?top:bot)-q.y)*f; ox+=Math.sign(q.x-w.x)*q.r*.3*f; } }
     q.dx+=(ox-q.dx)*Math.min(1,dt*3); q.dy+=(oy-q.dy)*Math.min(1,dt*3); }
   bRate+=(nCr/Math.max(dt,.001)-bRate)*Math.min(1,dt/1.2); if(dt===0) bRate*=.9;
-  caughtTot=caughtN; if(dropped){ dropped=0; shake=Math.max(shake,Math.min(.6,.15+caughtTot*.002)); if(AC&&soundOn) thud(AC.currentTime); }
+  caughtTot=caughtN; if(dropped){ dropped=0; shake=Math.max(shake,Math.min(.4,.1+caughtTot*.001)); }
   // swipe through a word to spread its algae where you swipe
-  const svx=ptx>=0&&lastPX>=0?ptx-lastPX:0, svy=ptx>=0&&lastPX>=0?pty-lastPY:0; lastPX=ptx; lastPY=pty;
-  if(zoom>.9&&Math.hypot(svx,svy)>5) for(const w of words){ if(w.sq<1||w.age>HOLD&&w.released) continue;
-    if(Math.abs(ptx-w.x)<w.w/2&&Math.abs(pty-w.y)<w.h*.55){ if(!w.released){ w.released=true; } w.age=Math.max(w.age,HOLD); w.spray={x:ptx,y:pty,vx:svx,vy:svy};
-      for(const d of w.dots){ d.dx=svx*.05+(Math.random()-.5); d.dy=svy*.05+(Math.random()-.5)*.6; } } }
+  lastPX=ptx; lastPY=pty;
+  if(zoom>.9&&Math.hypot(svx,svy)>4) for(const w of words){ if(w.sq<1||w.age>HOLD&&w.released) continue;
+    if(Math.abs(ptx-w.x)<w.w/2&&Math.abs(pty-w.y)<w.h*.55){ if(!w.released){ w.released=true; } w.age=Math.max(w.age,HOLD); w.spray={x:ptx,y:pty,vx:svx*1.5,vy:svy*1.5};
+      for(const d of w.dots){ d.dx=svx*.08+(Math.random()-.5)*1.2; d.dy=svy*.08+(Math.random()-.5)*.8; } } }
   for(const f of lensFish){ f.vis+=((f.k<h*1.05?1:0)-f.vis)*dt*.6; const sp=f.v*(f.vis<.5?2.2:.9+.3*h); f.a+=Math.sin(T*.7+f.ph)*.05; f.x+=Math.cos(f.a)*sp*k; f.y+=Math.sin(f.a)*sp*k*.6; if(f.x<-20)f.x=W+20; if(f.x>W+20)f.x=-20; if(f.y<-20)f.y=H+20; if(f.y>H+20)f.y=-20; }
 }
 
@@ -375,10 +514,15 @@ function drawFish(g,x,y,s,dir,c,a,ph){ ph=ph||0; const wag=Math.sin(T*9+ph)*s*.1
   g.strokeStyle=`rgba(255,255,255,${a*.4})`; g.lineWidth=Math.max(.6,s*.07); g.beginPath(); g.moveTo(x-dir*s*.35,y-s*.14); g.lineTo(x+dir*s*.45,y-s*.12); g.stroke();
   g.globalCompositeOperation=op; }
 function drawReef(h,lit){ const g=ctx;
-  const gr=g.createLinearGradient(0,0,0,H); gr.addColorStop(0,`rgb(${mix([6,36,52],[22,30,36],1-h)})`); gr.addColorStop(1,"#01040a"); g.fillStyle=gr; g.fillRect(0,0,W,H);
-  g.fillStyle="#07141b"; g.fillRect(0,floorY,W,H-floorY); g.fillStyle="rgba(200,190,170,.1)"; for(const [x,y] of sand) g.fillRect(x,y,1.4,1.4);
+  const gr=g.createLinearGradient(0,0,0,H); gr.addColorStop(0,`rgb(${mix([4,28,56],[12,22,38],1-h)})`); gr.addColorStop(.5,`rgb(${mix([2,18,36],[8,16,28],1-h)})`); gr.addColorStop(1,"#010308"); g.fillStyle=gr; g.fillRect(0,0,W,H);
+  g.fillStyle="#04101a"; g.fillRect(0,floorY,W,H-floorY); g.fillStyle="rgba(180,190,200,.08)"; for(const [x,y] of sand) g.fillRect(x,y,1.4,1.4);
   g.globalCompositeOperation="lighter";
-  for(const m of motes){ g.fillStyle=`rgba(190,225,230,${.12*m.z})`; g.fillRect(m.x,m.y,1.1*m.z,1.1*m.z); }
+  // subtle underwater light caustics
+  for(let i=0;i<5;i++){ const cx=W*(.1+i*.2)+Math.sin(T*.3+i)*40, cy=-50+Math.sin(T*.2+i*1.5)*30;
+    const cg=g.createLinearGradient(cx,cy,cx+Math.sin(T*.15+i)*100,H*.7);
+    cg.addColorStop(0,`rgba(100,160,200,${.015+.01*Math.sin(T*.4+i)})`); cg.addColorStop(1,"rgba(100,160,200,0)");
+    g.fillStyle=cg; g.fillRect(0,0,W,H*.7); }
+  for(const m of motes){ g.fillStyle=`rgba(170,210,230,${.1*m.z})`; g.fillRect(m.x,m.y,1.2*m.z,1.2*m.z); }
   // torchlight on the reef
   const tg=g.createRadialGradient(tx,ty,0,tx,ty,lensR*2.4); tg.addColorStop(0,"rgba(180,220,230,.07)"); tg.addColorStop(1,"rgba(180,220,230,0)"); g.fillStyle=tg; g.fillRect(0,0,W,H);
   const buckets=new Map(), hi=[], weeds=[];
@@ -430,34 +574,90 @@ function drawLens(lh,full){ const g=ctx; if(!full&&lensR<4) return; const tx_=tx
   if(lh<0){ // open water: plankton only
     g.globalCompositeOperation="lighter"; for(const m of motes){ g.fillStyle=`rgba(190,225,230,${.35*m.z})`; g.beginPath(); g.arc(tx+(m.x-W/2)*.6,ty+(m.y-H/2)*.6,1.6*m.z,0,6.283); g.fill(); } }
   else {
+    g.globalCompositeOperation="lighter";
+    // Simple colored dots - same visual language as the reef view
     for(const p of lensPolyps){ const x=p.x+p.dx, y=p.y+p.dy; if(!full&&(Math.abs(x-tx)>lensR+p.r||Math.abs(y-ty)>lensR+p.r)) continue;
-      if(p.flash>.02){ g.globalCompositeOperation="lighter"; const I=Math.min(1,bRate/8), fc=p.cr?mix(p.c,WHITE,1-p.flash):((full?p.white:p.e>lh)?WHITE:p.c), rr=p.cr?p.r*(.6+(1-p.flash)*(1.2+I*1.6)):p.r*(1.2-.3*p.flash); if(p.flash<.05) p.cr=0; g.fillStyle=`rgba(${fc[0]},${fc[1]},${fc[2]},${p.flash*(p.cr?.32+.25*I:.14)})`; g.beginPath(); g.arc(x,y,rr,0,6.283); g.fill(); g.globalCompositeOperation="source-over"; }
-      const bleached=full?p.white:p.e>lh, open=bleached?.6:1, wave=bleached?.12:1, tc=bleached?WHITE:p.c, ta=bleached?.3:.6;
-      for(const t of p.tent){ const bend=Math.sin(T*1.3+p.ph+t.a*2)*.35*wave, a=t.a+Math.sin(T*1.5+p.ph+t.a)*.18*wave, L=p.r*open*(1+.12*Math.sin(T*2+t.a*3+p.ph)*wave);
-        const cx=x+Math.cos(a+bend)*L*.55, cy=y+Math.sin(a+bend)*L*.55, ex=x+Math.cos(a+bend*1.6)*L, ey=y+Math.sin(a+bend*1.6)*L;
-        g.strokeStyle=`rgba(${tc[0]},${tc[1]},${tc[2]},${ta})`; g.lineWidth=p.r*.2; g.lineCap="round"; g.beginPath(); g.moveTo(x,y); g.quadraticCurveTo(cx,cy,ex,ey); g.stroke();
-        g.strokeStyle=`rgba(255,255,255,${bleached?.35:.15})`; g.lineWidth=1; g.stroke();
-        g.globalCompositeOperation="lighter";
-        for(const al of t.algae){ al.gone=bleached?Math.min(1,al.gone+.006):Math.max(0,al.gone-.012); if(al.gone>.99) continue;
-          const s=al.t, qx=(1-s)*(1-s)*x+2*(1-s)*s*cx+s*s*ex+al.o*4+al.vx*al.gone*90, qy=(1-s)*(1-s)*y+2*(1-s)*s*cy+s*s*ey+al.o*4+al.vy*al.gone*120;
-          const [r,gg,b]=al.c, tw=.6+.4*Math.sin(T*3+al.ph); g.fillStyle=`rgba(${r},${gg},${b},${(1-al.gone)*.9*tw})`; g.beginPath(); g.arc(qx,qy,1.9,0,6.283); g.fill(); }
-        g.globalCompositeOperation="source-over"; }
-      g.fillStyle=bleached?"rgba(238,244,242,.55)":`rgba(${p.c[0]},${p.c[1]},${p.c[2]},.85)`; g.beginPath(); g.arc(x,y,p.r*.16,0,6.283); g.fill(); }
+      const bleached=full?p.white:p.e>lh;
+      // Flash effect when state changes
+      if(p.flash>.02){ const fc=p.cr?WHITE:p.c; g.fillStyle=`rgba(${fc[0]},${fc[1]},${fc[2]},${p.flash*.4})`; g.beginPath(); g.arc(x,y,p.r*(1+p.flash*.5),0,6.283); g.fill(); if(p.flash<.05) p.cr=0; }
+      // Draw algae dots scattered around this polyp position
+      for(const t of p.tent){
+        for(const al of t.algae){
+          // Detached dots disappear fast, bleached dots turn white and stay, healthy dots stay colored
+          if(al.detached) al.gone=Math.min(1,al.gone+.08); // fast disappear when detached
+          else if(bleached) al.gone=0; // WHITE dots stay on bleached coral (waiting to be wiped)
+          else al.gone=Math.max(0,al.gone-.015); // healthy coral keeps colored dots
+          if(al.gone>.99) continue;
+          // Position dots in a cluster around the polyp center
+          const angle=t.a+al.o*.5, dist=p.r*(.3+al.t*.6);
+          const dx=Math.cos(angle)*dist+(al.detached?al.vx*al.gone*120:0);
+          const dy=Math.sin(angle)*dist+(al.detached?al.vy*al.gone*150:0);
+          const dotX=x+dx+Math.sin(T*1.5+al.ph)*.8, dotY=y+dy+Math.cos(T*1.2+al.ph)*.8;
+          const tw=.5+.5*Math.sin(T*2.5+al.ph);
+          const dotSize=1.5+al.t*1.2; // slightly smaller dots
+          // Use WHITE for bleached coral, original color otherwise
+          const [r,gg,b]=bleached?[238,244,242]:al.c;
+          // Glow
+          g.fillStyle=`rgba(${r},${gg},${b},${(1-al.gone)*.15*tw})`; g.beginPath(); g.arc(dotX,dotY,dotSize*2,0,6.283); g.fill();
+          // Core dot
+          g.fillStyle=`rgba(${r},${gg},${b},${(1-al.gone)*.85*tw})`; g.beginPath(); g.arc(dotX,dotY,dotSize,0,6.283); g.fill();
+        }
+      }
+    }
+    g.globalCompositeOperation="source-over";
     // tiny fish between the polyps: as many as this patch can hold
     for(const f of lensFish){ if(f.vis<.03) continue; drawFish(g,f.x,f.y,f.s,Math.cos(f.a)>0?1:-1,mix(f.c,[150,160,166],Math.max(0,1-lh)*.7),.9*f.vis,f.ph); }
+    // fleeing algae - colored particles escaping dying coral
+    g.globalCompositeOperation="lighter";
+    for(const a of fleeingAlgae){ const [r,gg,b]=a.c; g.fillStyle=`rgba(${r},${gg},${b},${a.life*.8})`; g.beginPath(); g.arc(a.x,a.y,a.size*a.life,0,6.283); g.fill(); }
+    // gathering dots - white particles flowing from bleached coral toward threat word positions
+    if(full) for(const dot of gatheringDots){
+      const tw=.6+.4*Math.sin(T*4+dot.ph);
+      // Soft glow
+      g.fillStyle=`rgba(238,244,242,${.15*tw})`; g.beginPath(); g.arc(dot.x,dot.y,dot.size*3,0,6.283); g.fill();
+      // Core dot
+      g.fillStyle=`rgba(255,255,255,${.8*tw})`; g.beginPath(); g.arc(dot.x,dot.y,dot.size,0,6.283); g.fill();
+    }
+    // Draw pending threats - dots that arrived stay as the word shape
+    if(full) for(const t of pendingThreats){
+      const progress=Math.min(1,t.dotsArrived/t.dotsNeeded);
+      for(const d of t.dots){
+        const tw=.6+.4*Math.sin(T*2.5+d.ph);
+        if(d.arrived){
+          // Arrived dots form the word - solid white, slight movement
+          const x=d.x+Math.sin(T*1.5+d.ph)*.4, y=d.y+Math.cos(T*1.2+d.ph)*.4;
+          g.fillStyle=`rgba(238,244,242,${.12*tw})`; g.beginPath(); g.arc(x,y,2.5,0,6.283); g.fill();
+          g.fillStyle=`rgba(255,255,255,${.85*tw})`; g.beginPath(); g.arc(x,y,1.2,0,6.283); g.fill();
+        } else {
+          // Not yet arrived - faint ghost showing where dots will go
+          const a=.06+progress*.08;
+          g.fillStyle=`rgba(238,244,242,${a*tw})`;
+          g.beginPath(); g.arc(d.x,d.y,.8,0,6.283); g.fill();
+        }
+      }
+    }
+    g.globalCompositeOperation="source-over";
   }
   g.restore(); if(full) return;
   g.strokeStyle="rgba(233,241,239,.35)"; g.lineWidth=1.2; g.beginPath(); g.arc(tx,ty,lensR,0,6.283); g.stroke();
   if(false){ g.strokeStyle="rgba(120,220,255,.5)"; g.setLineDash([4,6]); g.lineWidth=2; g.beginPath(); g.arc(tx,ty,lensR*1.2,0,6.283); g.stroke(); g.setLineDash([]); }
 }
 function drawWords(){ const g=ctx; g.globalCompositeOperation="lighter";
-  for(const w of words){ const warp=w.age-HOLD, form=wForm(w), spread=Math.max(0,warp), near=w.kind==="threat"&&ptx>=0?Math.max(0,1-Math.hypot(w.x-tx,w.y-ty)/(U*.5)):0, jit=near*near*3;
+  for(const w of words){
+    if(w.gathered) continue; // gathered words are drawn as pendingThreats dots
+    const warp=w.age-HOLD, form=wForm(w), spread=Math.max(0,warp), near=w.kind==="threat"&&ptx>=0?Math.max(0,1-Math.hypot(w.x-tx,w.y-ty)/(U*.5)):0, jit=near*near*5;
+
+    // Action words glow - they're calling to you
+    if(w.kind==="action"&&!w.released&&form>.5){ const pulse=.5+.5*Math.sin(T*3); const glowR=w.w*.3+pulse*10;
+      const grd=g.createRadialGradient(w.x,w.y,0,w.x,w.y,glowR);
+      grd.addColorStop(0,`rgba(120,255,180,${.15*pulse})`); grd.addColorStop(1,"rgba(120,255,180,0)");
+      g.fillStyle=grd; g.beginPath(); g.arc(w.x,w.y,glowR,0,6.283); g.fill(); }
 
     if(form>0) for(const d of w.dots){
-      const jx=jit?(Math.random()-.5)*jit:0, jy=jit?(Math.random()-.5)*jit:0, sqz=w.sq<1?.2+.9*ez(w.sq):1+.06*Math.sin((1-(w.hit||0))*9.4)*(w.hit||0), x=w.x+d.ox*sqz*(1+spread*.25)+d.dx*spread*40+Math.sin(T*1.3+d.ph)*.6+jx, y=w.y+d.oy*(1+spread*.25)+d.dy*spread*40+Math.cos(T*1.1+d.ph)*.6+jy;
-      if(w.kind==="threat"){ const a=(.82+.18*Math.sin(T*1.5+d.ph))*form; g.fillStyle=`rgba(238,244,242,${a*.16})`; g.fillRect(x-2.6,y-2.6,5.2,5.2); g.fillStyle=`rgba(250,252,252,${a})`; g.fillRect(x-1.2,y-1.2,2.4,2.4); }
-      else { const tw=.5+.5*Math.sin(T*(3+d.ph)+d.ph*3), a=(.45+.55*tw*tw)*form*(w.released?1:.8), [r,gg,b]=d.c;
-        g.fillStyle=`rgba(${r},${gg},${b},${a*.2})`; g.fillRect(x-2.8,y-2.8,5.6,5.6); g.fillStyle=`rgba(${r},${gg},${b},${a})`; g.fillRect(x-1.2,y-1.2,2.4,2.4); } }
+      const jx=jit?(Math.random()-.5)*jit:0, jy=jit?(Math.random()-.5)*jit:0, sqz=w.sq<1?.2+.9*ez(w.sq):1+.1*Math.sin((1-(w.hit||0))*12)*(w.hit||0), x=w.x+d.ox*sqz*(1+spread*.3)+d.dx*spread*50+Math.sin(T*1.8+d.ph)*.8+jx, y=w.y+d.oy*(1+spread*.3)+d.dy*spread*50+Math.cos(T*1.5+d.ph)*.8+jy;
+      if(w.kind==="threat"){ const a=(.75+.25*Math.sin(T*2+d.ph))*form; g.fillStyle=`rgba(238,244,242,${a*.12})`; g.beginPath(); g.arc(x,y,2.5,0,6.283); g.fill(); g.fillStyle=`rgba(255,255,255,${a*.85})`; g.beginPath(); g.arc(x,y,1.2,0,6.283); g.fill(); }
+      else { const tw=.5+.5*Math.sin(T*(4+d.ph)+d.ph*3), a=(.5+.5*tw*tw)*form*(w.released?1:.9), [r,gg,b]=d.c;
+        g.fillStyle=`rgba(${r},${gg},${b},${a*.3})`; g.fillRect(x-4,y-4,8,8); g.fillStyle=`rgba(${r},${gg},${b},${a})`; g.fillRect(x-1.8,y-1.8,3.6,3.6); } }
 
 
     if(warp>0) for(const p of w.ink){ if(p.done) continue;
@@ -465,11 +665,39 @@ function drawWords(){ const g=ctx; g.globalCompositeOperation="lighter";
       else { const [r,gg,b]=p.col; g.fillStyle=`rgba(${r},${gg},${b},${.6+.4*Math.sin(T*6+p.ph)})`; g.beginPath(); g.arc(p.x,p.y,1.5,0,6.283); g.fill(); } } }
   g.globalCompositeOperation="source-over";
 }
-function draw(h){ const g=ctx, z=ez(zoom); shake=Math.max(0,shake-1/60); g.save(); if(shake>0) g.translate((Math.random()-.5)*shake*14,(Math.random()-.5)*shake*10); const _z=z, m=ez(Math.max(0,Math.min(1,(zoom-.35)/.65)));
+function draw(h){ const g=ctx, z=ez(zoom); shake=Math.max(0,shake-1/60); threatFlash=Math.max(0,threatFlash-.03); g.save(); if(shake>0) g.translate((Math.random()-.5)*shake*18,(Math.random()-.5)*shake*12);
+  // Threat flash - screen tints when threat word hits
+  if(threatFlash>0){ g.fillStyle=`rgba(255,220,200,${threatFlash*.08})`; g.fillRect(0,0,W,H); }
+  const _z=z, m=ez(Math.max(0,Math.min(1,(zoom-.35)/.65)));
   if(m<1){ g.save(); const s=1+z*5; g.translate(fx+(W/2-fx)*z,fy+(H/2-fy)*z); g.scale(s,s); g.translate(-fx,-fy); drawReef(h); g.restore();
     if(z<.02){ const lh=localHealth(tx,ty,Math.max(lensR*.9,U*.12)); drawLens(lh,false); } }
   if(m>0){ g.save(); g.globalAlpha=m; const s=.55+.45*m; g.translate(W/2,H/2); g.scale(s,s); g.translate(-W/2,-H/2); drawLens(h,true); drawWords(); g.restore(); g.globalAlpha=1; }
   if(caughtTot>0){ const r=14+Math.sqrt(caughtTot)*2.2, gl=g.createRadialGradient(tx,ty,0,tx,ty,r*2); gl.addColorStop(0,`rgba(238,244,242,${Math.min(.35,caughtTot/600)})`); gl.addColorStop(1,"rgba(238,244,242,0)"); g.globalCompositeOperation="lighter"; g.fillStyle=gl; g.beginPath(); g.arc(tx,ty,r*2,0,6.283); g.fill(); g.globalCompositeOperation="source-over"; }
+  // Draw gathering dots and pending threat targets when zoomed out
+  if(m<=0&&(gatheringDots.length>0||pendingThreats.length>0)){ g.globalCompositeOperation="lighter";
+    // Gathering white dots
+    for(const dot of gatheringDots){
+      const tw=.6+.4*Math.sin(T*4+dot.ph);
+      g.fillStyle=`rgba(238,244,242,${.12*tw})`; g.beginPath(); g.arc(dot.x,dot.y,dot.size*2.5,0,6.283); g.fill();
+      g.fillStyle=`rgba(255,255,255,${.75*tw})`; g.beginPath(); g.arc(dot.x,dot.y,dot.size,0,6.283); g.fill();
+    }
+    // Draw pending threats - dots form the word shape as they arrive
+    for(const t of pendingThreats){
+      const progress=Math.min(1,t.dotsArrived/t.dotsNeeded);
+      for(const d of t.dots){
+        const tw=.6+.4*Math.sin(T*2.5+d.ph);
+        if(d.arrived){
+          // Arrived dots form the word
+          const x=d.x+Math.sin(T*1.5+d.ph)*.3, y=d.y+Math.cos(T*1.2+d.ph)*.3;
+          g.fillStyle=`rgba(238,244,242,${.1*tw})`; g.beginPath(); g.arc(x,y,2,0,6.283); g.fill();
+          g.fillStyle=`rgba(255,255,255,${.8*tw})`; g.beginPath(); g.arc(x,y,1,0,6.283); g.fill();
+        } else {
+          const a=.05+progress*.06;
+          g.fillStyle=`rgba(238,244,242,${a*tw})`; g.beginPath(); g.arc(d.x,d.y,.7,0,6.283); g.fill();
+        }
+      }
+    }
+    g.globalCompositeOperation="source-over"; }
   if(m<=0) drawWords(); g.restore(); }
 
 document.getElementById("start").onclick=()=>{ document.querySelectorAll(".over").forEach(e=>e.classList.add("hide")); bar.classList.remove("hide"); if(!AC) startSound(); plan(); restart(); };

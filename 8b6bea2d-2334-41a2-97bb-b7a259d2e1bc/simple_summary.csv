@@ -1,0 +1,892 @@
+assessmentId,internalTaxonId,scientificName,kingdomName,phylumName,orderName,className,familyName,genusName,speciesName,infraType,infraName,infraAuthority,authority,redlistCategory,redlistCriteria,criteriaVersion,populationTrend,scopes
+12683306,63578,Endopsammia pourtalesi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,DENDROPHYLLIIDAE,Endopsammia,pourtalesi,,,,"(Durham & Barnard, 1952)",DD,,3.1,Unknown,Global
+12683468,63579,Rhizopsammia wellingtoni,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,DENDROPHYLLIIDAE,Rhizopsammia,wellingtoni,,,,"Wells, 1982",CR,A2a; B1ab(i)+2ab(i),3.1,Decreasing,Global
+12683651,63580,Tubastraea floreana,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,DENDROPHYLLIIDAE,Tubastraea,floreana,,,,"Wells, 1982",CR,A2a,3.1,Decreasing,Global
+12683824,63581,Flabellum daphnense,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FLABELLIDAE,Flabellum,daphnense,,,,"(Durham & Barnard, 1952)",DD,,3.1,Unknown,Global
+12683988,63582,Pseudocyathoceras avis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,TURBINOLIIDAE,Pseudocyathoceras,avis,,,,"(Durham & Barnard, 1952)",DD,,3.1,Unknown,Global
+12693155,63573,Caryophyllia solida,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,CARYOPHYLLIIDAE,Caryophyllia,solida,,,,"Cairns, 1991",DD,,3.1,Unknown,Global
+12693272,63574,Concentrotheca vaughani,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,CARYOPHYLLIIDAE,Concentrotheca,vaughani,,,,"Cairns, 1991",DD,,3.1,Unknown,Global
+12693389,63575,Crispatotrochus galapagensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,CARYOPHYLLIIDAE,Crispatotrochus,galapagensis,,,,"Cairns, 1991",DD,,3.1,Unknown,Global
+12693506,63576,Polycyathus isabela,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,CARYOPHYLLIIDAE,Polycyathus,isabela,,,,"Wells, 1982",VU,D2,3.1,Unknown,Global
+12693621,63577,Dendrophyllia johnsoni,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,DENDROPHYLLIIDAE,Dendrophyllia,johnsoni,,,,"Cairns, 1991",DD,,3.1,Unknown,Global
+51216308,50160898,Cladopsammia rolandi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,DENDROPHYLLIIDAE,Cladopsammia,rolandi,,,,"Lacaze-Duthiers, 1897",DD,,3.1,Unknown,"Global, Mediterranean"
+110517562,133133,Acropora abrolhosensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,abrolhosensis,,,,"Veron, 1985",EN,A3ce,3.1,Decreasing,Global
+112092853,50149061,Ceratotrochus magnaghii,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,CARYOPHYLLIIDAE,Ceratotrochus,magnaghii,,,,"Cecchini, 1914",DD,,3.1,Unknown,"Global, Mediterranean"
+129471211,133701,Ctenella chagius,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,EUPHYLLIIDAE,Ctenella,chagius,,,,"Matthai, 1928",CR,A2bc,3.1,Decreasing,Global
+129471526,133527,Mussismilia harttii,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FAVIIDAE,Mussismilia,harttii,,,,"(Verrill, 1868)",EN,A2bc,3.1,Decreasing,Global
+129721366,133124,Dendrogyra cylindrus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MEANDRINIDAE,Dendrogyra,cylindrus,,,,"(Ehrenberg, 1834)",CR,A2bce,3.1,Decreasing,Global
+165601249,132859,Oulastrea crispata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,OULASTREIDAE,Oulastrea,crispata,,,,"(Lamarck, 1816)",LC,,3.1,Decreasing,Global
+165601707,132860,Psammocora stellata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PSAMMOCORIDAE,Psammocora,stellata,,,,"(Verrill, 1866)",LC,,3.1,Decreasing,Global
+165602178,132861,Goniopora tantillus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,tantillus,,,,"(Claereboudt & Al-Amri, 2004)",EN,B2ab(iii),3.1,Decreasing,Global
+165602471,132862,Acropora cophodactyla,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,cophodactyla,,,,"(Brook, 1892)",DD,,3.1,Unknown,Global
+165603395,132864,Cycloseris costulata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Cycloseris,costulata,,,,"(Ortmann, 1889)",LC,,3.1,Decreasing,Global
+165604003,132865,Alveopora japonica,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Alveopora,japonica,,,,"Eguchi, 1965",CR,A3ce,3.1,Decreasing,Global
+165604370,132866,Montipora angulata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,angulata,,,,"(Lamarck, 1816)",EN,A3ce,3.1,Decreasing,Global
+165604940,132867,Acropora pectinata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,pectinata,,,,"Veron, 2000",DD,,3.1,Unknown,Global
+165605308,132868,Goniastrea columella,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Goniastrea,columella,,,,"Crossland, 1948",LC,,3.1,Decreasing,Global
+165605719,132869,Acropora florida,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,florida,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165606366,132870,Moseleya latistellata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Moseleya,latistellata,,,,"Quelch, 1884",LC,,3.1,Decreasing,Global
+165606797,132871,Pectinia elongata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Pectinia,elongata,,,,"(Rehberg, 1892)",LC,,3.1,Decreasing,Global
+165607253,132872,Dipsastraea vietnamensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Dipsastraea,vietnamensis,,,,"(Veron, 2000)",LC,,3.1,Decreasing,Global
+165607737,132873,Porites densa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,densa,,,,"Vaughan, 1918",LC,,3.1,Decreasing,Global
+165608221,132874,Scolymia lacera,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FAVIIDAE,Scolymia,lacera,,,,"(M. Edwards & Haime, 1849)",CR,A3c,3.1,Decreasing,Global
+165608701,132875,Pocillopora kelleheri,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Pocillopora,kelleheri,,,,"Veron, 2000",EN,A3ce,3.1,Decreasing,Global
+165609071,132876,Leptoseris tubulifera,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Leptoseris,tubulifera,,,,"Vaughan, 1907",LC,,3.1,Decreasing,Global
+165609445,132877,Heliofungia fralinae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Heliofungia,fralinae,,,,"(Nemenzo, 1955)",LC,,3.1,Decreasing,Global
+165609789,132878,Astraeosmilia maxima,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Astraeosmilia,maxima,,,,"(Veron Pichon & Wijsman-Best, 1977)",LC,,3.1,Decreasing,Global
+165610408,132879,Goniopora tenella,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,tenella,,,,"(Quelch, 1886)",LC,,3.1,Decreasing,Global
+165610882,132880,Pavona venosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Pavona,venosa,,,,"(Ehrenberg, 1834)",LC,,3.1,Decreasing,Global
+165611581,132881,Hydnophora rigida,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Hydnophora,rigida,,,,"(Dana, 1846)",LC,,3.1,Decreasing,Global
+165612189,132882,Acropora japonica,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,japonica,,,,"Veron, 2000",CR,A3ce,3.1,Decreasing,Global
+165612520,132883,Paragoniastrea australensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Paragoniastrea,australensis,,,,"(Milne Edwards & Haime, 1857)",LC,,3.1,Decreasing,Global
+165613226,132884,Colpophyllia natans,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FAVIIDAE,Colpophyllia,natans,,,,"(Houttuyn, 1772)",VU,A3c,3.1,Decreasing,Global
+165613734,132885,Leptoseris hawaiiensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Leptoseris,hawaiiensis,,,,"Vaughan, 1907",LC,,3.1,Decreasing,Global
+165614468,132886,Acropora seriata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,seriata,,,,"(Ehrenberg, 1834)",DD,,3.1,Unknown,Global
+165614853,132887,Leptoseris explanata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Leptoseris,explanata,,,,"Yabe & Sugiyama, 1941",LC,,3.1,Decreasing,Global
+165615514,132888,Acropora secale,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,secale,,,,"(Studer, 1878)",EN,A3ce,3.1,Decreasing,Global
+165616226,132889,Porites nodifera,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,nodifera,,,,"Klunzinger, 1879",LC,,3.1,Decreasing,Global
+165616621,132890,Catalaphyllia jardinei,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Catalaphyllia,jardinei,,,,"(Saville-Kent, 1893)",LC,,3.1,Decreasing,Global
+165617213,132891,Porites duerdeni,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,duerdeni,,,,"Vaughan, 1907",CR,A3ce,3.1,Decreasing,Global
+165617520,132892,Montipora hodgsoni,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,hodgsoni,,,,"Veron, 2000",EN,A3ce,3.1,Decreasing,Global
+165617944,132893,Platygyra crosslandi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Platygyra,crosslandi,,,,"(Matthai, 1928)",LC,,3.1,Decreasing,Global
+165618387,132894,Dipsastraea veroni,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Dipsastraea,veroni,,,,"(Moll & Borel-Best, 1984)",LC,,3.1,Decreasing,Global
+165619009,132895,Hydnophora pilosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Hydnophora,pilosa,,,,"Veron, 1985",LC,,3.1,Decreasing,Global
+165619481,132896,Alveopora marionensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Alveopora,marionensis,,,,"Veron & Pichon, 1982",EN,A3ce,3.1,Decreasing,Global
+165619975,132897,Porites eridani,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,eridani,,,,"Umbgrove, 1940",LC,,3.1,Decreasing,Global
+165620560,132898,Goniopora cellulosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,cellulosa,,,,"Veron, 1990",LC,,3.1,Decreasing,Global
+165620922,132899,Dipsastraea rosaria,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Dipsastraea,rosaria,,,,"(Veron, 2000)",LC,,3.1,Decreasing,Global
+165621309,132900,Lobophyllia radians,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Lobophyllia,radians,,,,"Milne Edwards & Haime, 1849",LC,,3.1,Decreasing,Global
+165621966,132901,Leptoseris amitoriensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Leptoseris,amitoriensis,,,,"Veron, 1990",LC,,3.1,Decreasing,Global
+165622349,132902,Fungia puishani,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Fungia,puishani,,,,"Veron & DeVantier, 2000",DD,,3.1,Unknown,Global
+165622722,132903,Leptoseris solida,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Leptoseris,solida,,,,"(Quelch, 1886)",LC,,3.1,Decreasing,Global
+165623343,132904,Pavona minuta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Pavona,minuta,,,,"Wells, 1954",VU,A3ce,3.1,Decreasing,Global
+165623860,132905,Alveopora catalai,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Alveopora,catalai,,,,"Wells, 1968",EN,A3ce,3.1,Decreasing,Global
+165624892,132907,Echinomorpha nishihirai,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Echinomorpha,nishihirai,,,,"(Veron, 1990)",LC,,3.1,Decreasing,Global
+165625869,132909,Acropora turaki,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,turaki,,,,"Wallace, 1994",EN,A3ce,3.1,Decreasing,Global
+165626293,132910,Acropora divaricata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,divaricata,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165626973,132911,Pavona maldivensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Pavona,maldivensis,,,,"(Gardiner, 1905)",LC,,3.1,Decreasing,Global
+165627743,132912,Enigmopora darveliensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Enigmopora,darveliensis,,,,"Ditlev, 2003",VU,B2ab(iii),3.1,Decreasing,Global
+165628045,132913,Acropora rudis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,rudis,,,,"(Rehberg, 1892)",EN,A3ce,3.1,Decreasing,Global
+165628797,132915,Siderastrea stellata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,RHIZANGIIDAE,Siderastrea,stellata,,,,Verrill 1868,LC,,3.1,Unknown,Global
+165629123,132916,Turbinaria irregularis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,DENDROPHYLLIIDAE,Turbinaria,irregularis,,,,"Bernard, 1896",LC,,3.1,Decreasing,Global
+165629690,132917,Gardineroseris planulata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Gardineroseris,planulata,,,,"(Dana, 1846)",LC,,3.1,Decreasing,Global
+165630512,132918,Pectinia pygmaea,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Pectinia,pygmaea,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165630875,132919,Acropora stoddarti,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,stoddarti,,,,"Pillai & Scheer, 1976",EN,A3ce,3.1,Decreasing,Global
+165631341,132920,Echinopora ashmorensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Echinopora,ashmorensis,,,,"Veron, 1990",LC,,3.1,Decreasing,Global
+165631742,132921,Porites branneri,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,branneri,,,,"Rathbun, 1887",NT,A2bce,3.1,Decreasing,Global
+165632130,132922,Astrea curta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Astrea,curta,,,,"Dana, 1846",LC,,3.1,Decreasing,Global
+165632860,132923,Pocillopora woodjonesi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Pocillopora,woodjonesi,,,,"Vaughan, 1918",EN,A3ce,3.1,Decreasing,Global
+165633450,132924,Pachyseris gemmae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,NOT ASSIGNED,Pachyseris,gemmae,,,,"Nemenzo, 1955",VU,A3ce,3.1,Decreasing,Global
+165633835,132925,Sinuorota hexagonalis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Sinuorota,hexagonalis,,,,"(Edwards & Haine, 1848)",LC,,3.1,Decreasing,Global
+165634271,132926,Madracis asanoi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Madracis,asanoi,,,,"Yabe & Sugiyama, 1936",LC,,3.1,Decreasing,Global
+165634585,132927,Leptoseris striata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Leptoseris,striata,,,,"Fenner & Veron, 2000",LC,,3.1,Decreasing,Global
+165634982,132928,Pectinia lactuca,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Pectinia,lactuca,,,,"(Pallas, 1766)",EN,A3ce,3.1,Decreasing,Global
+165635581,132929,Acanthastrea subechinata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Acanthastrea,subechinata,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165636075,132930,Montipora gaimardi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,gaimardi,,,,"Bernard, 1897",EN,A3ce,3.1,Decreasing,Global
+165636494,132931,Acropora willisae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,willisae,,,,"Veron & Wallace, 1984",EN,A3ce,3.1,Decreasing,Global
+165637028,132932,Montipora orientalis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,orientalis,,,,"Nemenzo, 1967",EN,A3ce,3.1,Decreasing,Global
+165637500,132933,Acropora carduus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,carduus,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165638004,132934,Acropora tanegashimensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,tanegashimensis,,,,"Veron, 1990",VU,B2ab(iii),3.1,Decreasing,Global
+165638309,132935,Acropora plumosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,plumosa,,,,"Wallace & Wolstenholme, 1998",EN,A3ce,3.1,Decreasing,Global
+165638727,132936,Dipsastraea pallida,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Dipsastraea,pallida,,,,"(Dana, 1846)",LC,,3.1,Decreasing,Global
+165639490,132937,Acropora spathulata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,spathulata,,,,"(Brook, 1891)",EN,A3ce,3.1,Decreasing,Global
+165639808,132938,Porites evermanni,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,evermanni,,,,"Vaughan, 1907",EN,A3ce,3.1,Decreasing,Global
+165640304,132939,Heterocyathus sulcatus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,CARYOPHYLLIIDAE,Heterocyathus,sulcatus,,,,"(Verrill, 1866)",LC,,3.1,Decreasing,Global
+165640708,132940,Acropora acuminata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,acuminata,,,,(Verrill 1864),EN,A3ce,3.1,Decreasing,Global
+165641367,132941,Cynarina macassarensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Cynarina,macassarensis,,,,"(Best & Hoeksema, 1987)",DD,,3.1,Unknown,Global
+165641665,132942,Montipora patula,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,patula,,,,"Verrill, 1869",CR,A3ce,3.1,Decreasing,Global
+165641988,132943,Stylophora madagascarensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Stylophora,madagascarensis,,,,"Veron, 2000",VU,A3ce,3.1,Decreasing,Global
+165642301,132944,Montipora nodosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,nodosa,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165642934,132945,Porites colonensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,colonensis,,,,"Zlatarski, 1990",VU,B2ab(iii),3.1,Unknown,Global
+165643655,132947,Echinophyllia echinoporoides,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Echinophyllia,echinoporoides,,,,"Veron & Pichon, 1980",LC,,3.1,Decreasing,Global
+165644153,132948,Acropora granulosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,granulosa,,,,"(Milne Edwards, 1860)",VU,A3ce,3.1,Decreasing,Global
+165644842,132949,Goniopora pendulus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,pendulus,,,,"Veron, 1985",LC,,3.1,Decreasing,Global
+165645666,132951,Acropora rufa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,rufa,,,,"Veron, 2000",DD,,3.1,Unknown,Global
+165646500,132953,Merulina scheeri,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Merulina,scheeri,,,,"Head, 1983",LC,,3.1,Decreasing,Global
+165646838,132954,Cycloseris cyclolites,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Cycloseris,cyclolites,,,,"(Lamarck, 1815)",LC,,3.1,Decreasing,Global
+165647468,132955,Goniopora pearsoni,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,pearsoni,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165647817,132956,Pectinia alcicornis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Pectinia,alcicornis,,,,"(Saville-Kent, 1871)",EN,A3ce,3.1,Decreasing,Global
+165648357,132957,Turbinaria bifrons,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,DENDROPHYLLIIDAE,Turbinaria,bifrons,,,,"Brüggemann, 1877",LC,,3.1,Decreasing,Global
+165648805,132958,Pocillopora capitata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Pocillopora,capitata,,,,"Verrill, 1864",EN,A3ce,3.1,Decreasing,Global
+165649275,132959,Porites desilveri,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,desilveri,,,,"Veron, 2000",VU,B2ab(iii),3.1,Decreasing,Global
+165649609,132960,Hydnophora grandis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Hydnophora,grandis,,,,"Gardiner, 1904",DD,,3.1,Unknown,Global
+165650102,132961,Oculina tenella,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,OCULINIDAE,Oculina,tenella,,,,"Pourtalès, 1871",DD,,3.1,Unknown,Global
+165650385,132962,Lobophyllia erythraea,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Lobophyllia,erythraea,,,,"(Klunzinger, 1879)",LC,,3.1,Decreasing,Global
+165650783,132963,Manicina areolata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FAVIIDAE,Manicina,areolata,,,,"(Linnaeus, 1758)",LC,,3.1,Unknown,Global
+165651273,132964,Pleuractis taiwanensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Pleuractis,taiwanensis,,,,"(Hoeksema & Dai, 1991)",LC,,3.1,Decreasing,Global
+165651626,132965,Boninastrea boninensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Boninastrea,boninensis,,,,"Yabe & Sugiyama, 1935",VU,B2ab(iii),3.1,Decreasing,Global
+165652599,132967,Fimbriaphyllia yaeyamaensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,EUPHYLLIIDAE,Fimbriaphyllia,yaeyamaensis,,,,"(Shirai, 1980)",LC,,3.1,Decreasing,Global
+165653082,132968,Halomitra clavator,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Halomitra,clavator,,,,"Hoeksema, 1989",LC,,3.1,Decreasing,Global
+165653423,132969,Acropora listeri,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,listeri,,,,"(Brook, 1893)",EN,A3ce,3.1,Decreasing,Global
+165654031,132970,Agaricia lamarcki,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Agaricia,lamarcki,,,,"Milne Edwards & Haime, 1851",CR,A3c,3.1,Decreasing,Global
+165654536,132971,Acropora tumida,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,tumida,,,,"(Verrill, 1866)",EN,A3ce,3.1,Decreasing,Global
+165654932,132972,Acropora paniculata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,paniculata,,,,"Verrill, 1902",EN,A3ce,3.1,Decreasing,Global
+165655511,132973,Anacropora matthaii,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Anacropora,matthaii,,,,"Pillai, 1973",VU,A3ce,3.1,Decreasing,Global
+165655965,132974,Plerogyra discus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PLEROGYRIDAE,Plerogyra,discus,,,,"Veron & Fenner, 2000",LC,,3.1,Decreasing,Global
+165656362,132976,Acropora loripes,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,loripes,,,,"(Brook, 1892)",EN,A3ce,3.1,Decreasing,Global
+165657060,132977,Montipora stilosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,stilosa,,,,"(Ehrenberg, 1834)",EN,A3ce,3.1,Decreasing,Global
+165657527,132978,Favites magnistellata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Favites,magnistellata,,,,"(Milne Edwards & Haime, 1849)",LC,,3.1,Decreasing,Global
+165658214,132979,Favites complanata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Favites,complanata,,,,"(Ehrenberg, 1834)",LC,,3.1,Decreasing,Global
+165658961,132980,Leptoria phrygia,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Leptoria,phrygia,,,,"(Ellis & Solander, 1786)",LC,,3.1,Decreasing,Global
+165659729,132981,Acropora hemprichii,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,hemprichii,,,,"(Ehrenberg, 1834)",EN,A3ce,3.1,Decreasing,Global
+165660260,132982,Montigyra kenti,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,EUPHYLLIIDAE,Montigyra,kenti,,,,"Matthai, 1928",DD,,3.1,Unknown,Global
+165660540,132983,Leptastrea bottae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LEPTASTREIDAE,Leptastrea,bottae,,,,"(Milne Edwards & Haime, 1849)",LC,,3.1,Decreasing,Global
+165661203,132984,Acropora derawanensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,derawanensis,,,,"Wallace, 1997",EN,A3ce,3.1,Decreasing,Global
+165661605,132985,Turbinaria radicalis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,DENDROPHYLLIIDAE,Turbinaria,radicalis,,,,"Bernard, 1896",LC,,3.1,Decreasing,Global
+165662053,132986,Lithophyllon repanda,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Lithophyllon,repanda,,,,"(Dana, 1846)",EN,A3c,3.1,Decreasing,Global
+165662727,132987,Echinopora gemmacea,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Echinopora,gemmacea,,,,"(Lamarck, 1816)",LC,,3.1,Decreasing,Global
+165663454,132988,Acropora longicyathus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,longicyathus,,,,"(Milne Edwards, 1860)",EN,A3ce,3.1,Decreasing,Global
+165664392,132990,Acropora multiacuta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,multiacuta,,,,"Nemenzo, 1967",EN,A3ce,3.1,Decreasing,Global
+165664826,132991,Coscinaraea crassa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,COSCINARAEIDAE,Coscinaraea,crassa,,,,"Veron & Pichon, 1980",LC,,3.1,Decreasing,Global
+165665320,254273303,Acropora humilis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,humilis,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165666081,132993,Zoopilus echinatus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Zoopilus,echinatus,,,,"Dana, 1846",LC,,3.1,Decreasing,Global
+165666520,132994,Favites vasta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Favites,vasta,,,,"(Klunzinger, 1879)",LC,,3.1,Decreasing,Global
+165667049,132995,Goniopora planulata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,planulata,,,,"(Ehrenberg, 1834)",LC,,3.1,Decreasing,Global
+165667642,132996,Pleuractis seychellensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Pleuractis,seychellensis,,,,"(Hoeksema, 1993)",LC,,3.1,Decreasing,Global
+165668021,132997,Favites valenciennesii,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Favites,valenciennesii,,,,"(Milne Edwards & Haime, 1849)",EN,A3ce,3.1,Decreasing,Global
+165668656,254415904,Acropora samoensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,samoensis,,,,"(Brook, 1891)",EN,A3ce,3.1,Decreasing,Global
+165669804,133001,Goniopora pandoraensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,pandoraensis,,,,"Veron & Pichon, 1982",LC,,3.1,Decreasing,Global
+165670311,133002,Seriatopora stellata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Seriatopora,stellata,,,,"Quelch, 1886",EN,A3ce,3.1,Decreasing,Global
+165670818,133003,Leptastrea bewickensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LEPTASTREIDAE,Leptastrea,bewickensis,,,,"Veron, Pichon & Best, 1977",LC,,3.1,Decreasing,Global
+165671331,133004,Simplastrea vesicularis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,EUPHYLLIIDAE,Simplastrea,vesicularis,,,,"Umbgrove, 1939",DD,,3.1,Unknown,Global
+165671676,133005,Anacropora spumosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Anacropora,spumosa,,,,"Veron Turak & DeVantier, 2000",EN,A3ce,3.1,Decreasing,Global
+165672016,133006,Acropora palmata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,palmata,,,,"(Lamarck, 1816)",CR,A2bce,3.1,Decreasing,Global
+165672515,133007,Montipora malampaya,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,malampaya,,,,"Nemenzo, 1967",EN,A3ce,3.1,Decreasing,Global
+165672949,133008,Lithophyllon spinifer,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Lithophyllon,spinifer,,,,"(Claereboudt & Hoeksema, 1987)",LC,,3.1,Decreasing,Global
+165673322,133009,Dipsastraea albida,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Dipsastraea,albida,,,,"(Veron, 2000)",LC,,3.1,Decreasing,Global
+165673689,133010,Acropora elseyi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,elseyi,,,,"(Brook, 1892)",EN,A3ce,3.1,Decreasing,Global
+165674276,133011,Pocillopora ankeli,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Pocillopora,ankeli,,,,"Scheer & Pillai, 1974",EN,A3ce,3.1,Decreasing,Global
+165674689,133012,Orbicella franksi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Orbicella,franksi,,,,"(Gregory, 1895)",NT,A2bce,3.1,Decreasing,Global
+165675210,133013,Acropora grandis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,grandis,,,,"(Brook, 1892)",EN,A3ce,3.1,Decreasing,Global
+165675861,133014,Goniopora polyformis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,polyformis,,,,"(Zou, 1980)",LC,,3.1,Decreasing,Global
+165676294,133015,Montipora millepora,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,millepora,,,,"Crossland, 1952",VU,A3ce,3.1,Decreasing,Global
+165676950,133016,Porites vaughani,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,vaughani,,,,"Crossland, 1952",LC,,3.1,Decreasing,Global
+165678288,133019,Galaxea cryptoramosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,EUPHYLLIIDAE,Galaxea,cryptoramosa,,,,"Fenner & Veron, 2000",LC,,3.1,Decreasing,Global
+165678669,254262414,Acropora tenuis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,tenuis,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165679447,213491657,Acropora microphthalma,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,microphthalma,,,,"(Verrill, 1869)",EN,A3ce,3.1,Decreasing,Global
+165680173,133022,Montipora niugini,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,niugini,,,,"Veron, 2000",EN,A3ce,3.1,Decreasing,Global
+165680666,133023,Porites lichen,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,lichen,,,,"(Dana, 1846)",VU,A3ce,3.1,Decreasing,Global
+165681375,133024,Merulina scabricula,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Merulina,scabricula,,,,"Dana, 1846",EN,A3ce,3.1,Decreasing,Global
+165681978,133025,Acropora vaughani,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,vaughani,,,,"Wells, 1954",EN,A3ce,3.1,Decreasing,Global
+165682630,133026,Mycedium mancaoi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Mycedium,mancaoi,,,,"Nemenzo, 1979",LC,,3.1,Decreasing,Global
+165683146,133027,Siderastrea radians,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,RHIZANGIIDAE,Siderastrea,radians,,,,(Pallas 1766),LC,,3.1,Unknown,Global
+165683704,133028,Seriatopora caliendrum,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Seriatopora,caliendrum,,,,"Ehrenberg, 1834",VU,A3ce,3.1,Decreasing,Global
+165684388,133029,Dipsastraea rotumana,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Dipsastraea,rotumana,,,,"(Gardiner, 1899)",LC,,3.1,Decreasing,Global
+165685629,133031,Montipora effusa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,effusa,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165686230,133032,Lobophyllia flabelliformis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Lobophyllia,flabelliformis,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165686669,133033,Acropora pulchra,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,pulchra,,,,"(Brook, 1891)",EN,A3ce,3.1,Decreasing,Global
+165687321,133034,Cycloseris fragilis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Cycloseris,fragilis,,,,"(Alcock, 1893)",LC,,3.1,Decreasing,Global
+165688368,133036,Cycloseris curvata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Cycloseris,curvata,,,,"(Hoeksema, 1989)",LC,,3.1,Decreasing,Global
+165688948,133037,Mycetophyllia reesi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FAVIIDAE,Mycetophyllia,reesi,,,,"Wells, 1973",LC,,3.1,Unknown,Global
+165689419,133038,Porites nigrescens,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,nigrescens,,,,"Dana, 1846",LC,,3.1,Decreasing,Global
+165690124,133039,Turbinaria conspicua,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,DENDROPHYLLIIDAE,Turbinaria,conspicua,,,,"Bernard, 1896",LC,,3.1,Decreasing,Global
+165690443,133040,Echinopora mammiformis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Echinopora,mammiformis,,,,"(Nemenzo, 1959)",LC,,3.1,Decreasing,Global
+165691041,133041,Pavona decussata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Pavona,decussata,,,,"(Dana, 1846)",LC,,3.1,Decreasing,Global
+165691785,133043,Psammocora digitata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PSAMMOCORIDAE,Psammocora,digitata,,,,Milne Edwards & Haime 1851,LC,,3.1,Decreasing,Global
+165692410,133044,Cantharellus jebbi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Cantharellus,jebbi,,,,"Hoeksema, 1993",LC,,3.1,Decreasing,Global
+165692786,133045,Pocillopora ligulata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Pocillopora,ligulata,,,,"Dana, 1846",EN,A3ce,3.1,Decreasing,Global
+165693190,133046,Anacropora spinosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Anacropora,spinosa,,,,"Rehberg, 1892",EN,A3ce,3.1,Decreasing,Global
+165693666,133047,Mycetophyllia aliciae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FAVIIDAE,Mycetophyllia,aliciae,,,,"Wells, 1973",LC,,3.1,Unknown,Global
+165694150,133048,Astreopora suggesta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Astreopora,suggesta,,,,"Wells, 1954",EN,A3ce,3.1,Decreasing,Global
+165694719,133049,Stylocoeniella guentheri,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ASTROCOENIIDAE,Stylocoeniella,guentheri,,,,"(Bassett-Smith, 1890)",LC,,3.1,Decreasing,Global
+165695877,133051,Goniopora norfolkensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,norfolkensis,,,,"Veron & Pichon, 1982",LC,,3.1,Decreasing,Global
+165696340,133052,Echinopora irregularis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Echinopora,irregularis,,,,"Veron Turak & DeVantier, 2000",LC,,3.1,Decreasing,Global
+165696681,133053,Scolymia cubensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FAVIIDAE,Scolymia,cubensis,,,,"(Milne Edwards & Haime, 1849)",CR,A3c,3.1,Decreasing,Global
+165697188,133054,Goniopora tenuidens,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,tenuidens,,,,"(Quelch, 1886)",LC,,3.1,Decreasing,Global
+165697872,133055,Favites halicora,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Favites,halicora,,,,"(Ehrenberg, 1834)",LC,,3.1,Decreasing,Global
+165698564,133056,Montipora spongiosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,spongiosa,,,,"(Ehrenberg, 1834)",EN,A3ce,3.1,Decreasing,Global
+165698939,133057,Fimbriaphyllia paradivisa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,EUPHYLLIIDAE,Fimbriaphyllia,paradivisa,,,,"(Veron, 1990)",LC,,3.1,Decreasing,Global
+165699351,133058,Oxypora echinata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Oxypora,echinata,,,,"(Saville-Kent, 1871)",LC,,3.1,Decreasing,Global
+165700065,133059,Platygyra verweyi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Platygyra,verweyi,,,,"Wijsman-Best, 1976",LC,,3.1,Decreasing,Global
+165700566,133060,Goniastrea favulus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Goniastrea,favulus,,,,"(Dana, 1846)",LC,,3.1,Decreasing,Global
+165702047,133063,Polyphyllia talpina,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Polyphyllia,talpina,,,,"(Lamarck, 1801)",LC,,3.1,Decreasing,Global
+165702608,133064,Montipora florida,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,florida,,,,"Nemenzo, 1967",EN,A3ce,3.1,Decreasing,Global
+165703003,133066,Montipora informis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,informis,,,,"Bernard, 1897",EN,A3ce,3.1,Decreasing,Global
+165703712,133067,Platygyra yaeyamaensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Platygyra,yaeyamaensis,,,,"(Eguchi & Shirai, 1977)",LC,,3.1,Decreasing,Global
+165704156,133068,Platygyra sinensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Platygyra,sinensis,,,,"(Milne Edwards & Haime, 1849)",LC,,3.1,Decreasing,Global
+165704867,133069,Astreopora cucullata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Astreopora,cucullata,,,,"Lamberts, 1980",EN,A3ce,3.1,Decreasing,Global
+165705441,133070,Favites colemani,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Favites,colemani,,,,"(Veron, 2002)",LC,,3.1,Decreasing,Global
+165705966,133071,Montipora foliosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,foliosa,,,,"(Pallas, 1766)",EN,A3ce,3.1,Decreasing,Global
+165706737,133072,Montipora echinata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,echinata,,,,"Veron DeVantier & Turak, 2000",EN,A3ce,3.1,Decreasing,Global
+165707387,133074,Paragoniastrea deformis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Paragoniastrea,deformis,,,,"(Veron, 1990)",LC,,3.1,Decreasing,Global
+165707827,133075,Palauastrea ramosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ASTROCOENIIDAE,Palauastrea,ramosa,,,,"Yabe & Sugiyama, 1941",LC,,3.1,Decreasing,Global
+165708290,133076,Lobophyllia robusta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Lobophyllia,robusta,,,,"Yabe & Sugiyama, 1936",VU,A3ce,3.1,Decreasing,Global
+165708880,133077,Coscinaraea mcneilli,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,COSCINARAEIDAE,Coscinaraea,mcneilli,,,,Wells 1962,LC,,3.1,Decreasing,Global
+165709206,133078,Favites acuticollis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Favites,acuticollis,,,,"(Ortmann, 1889)",LC,,3.1,Decreasing,Global
+165709672,133079,Montipora maeandrina,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,maeandrina,,,,"(Ehrenberg, 1834)",EN,A3ce,3.1,Decreasing,Global
+165710104,213547584,Acropora selago,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,selago,,,,"(Studer, 1879)",EN,A3ce,3.1,Decreasing,Global
+165710754,133081,Acropora kirstyae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,kirstyae,,,,"Veron & Wallace, 1984",EN,A3ce,3.1,Decreasing,Global
+165711249,133082,Porites lutea,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,lutea,,,,"Milne Edwards & Haime, 1851",LC,,3.1,Decreasing,Global
+165712038,133083,Ctenactis albitentaculata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Ctenactis,albitentaculata,,,,"Hoeksema, 1989",EN,A3c,3.1,Decreasing,Global
+165712503,133084,Dipsastraea amicorum,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Dipsastraea,amicorum,,,,"(Milne Edwards & Haime, 1849)",LC,,3.1,Decreasing,Global
+165713140,133085,Balanophyllia europaea,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,DENDROPHYLLIIDAE,Balanophyllia,europaea,,,,"(Risso, 1826)",VU,A3c,3.1,Decreasing,Global
+165713524,133086,Acropora lamarcki,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,lamarcki,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165713957,133087,Acropora subglabra,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,subglabra,,,,"(Brook, 1891)",EN,A3ce,3.1,Decreasing,Global
+165714474,133088,Echinopora lamellosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Echinopora,lamellosa,,,,(Esper 1791),VU,A3ce,3.1,Decreasing,Global
+165715206,133089,Echinophyllia patula,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Echinophyllia,patula,,,,"(Hodgson & Ross, 1982)",LC,,3.1,Decreasing,Global
+165715651,254419719,Leptastrea purpurea,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LEPTASTREIDAE,Leptastrea,purpurea,,,,"(Dana, 1846)",LC,,3.1,Decreasing,Global
+165716421,133091,Leptoseris scabra,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Leptoseris,scabra,,,,"Vaughan, 1907",LC,,3.1,Decreasing,Global
+165717174,133092,Astreopora incrustans,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Astreopora,incrustans,,,,"Bernard, 1896",EN,A3ce,3.1,Decreasing,Global
+165717596,133093,Alveopora daedalea,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Alveopora,daedalea,,,,"(Forskål, 1775)",EN,A3ce,3.1,Decreasing,Global
+165718107,219646279,Psammocora nierstraszi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PSAMMOCORIDAE,Psammocora,nierstraszi,,,,"Van der Horst, 1921",LC,,3.1,Decreasing,Global
+165718756,133095,Pocillopora meandrina,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Pocillopora,meandrina,,,,"Dana, 1846",EN,A3ce,3.1,Decreasing,Global
+165719401,133096,Porites columnaris,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,columnaris,,,,"Klunzinger, 1879",LC,,3.1,Decreasing,Global
+165720249,133098,Leptoseris papyracea,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Leptoseris,papyracea,,,,"(Dana, 1846)",LC,,3.1,Decreasing,Global
+165720916,133099,Pocillopora elegans,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Pocillopora,elegans,,,,"Dana, 1846",EN,A3ce,3.1,Decreasing,Global
+165721489,133100,Agaricia undata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Agaricia,undata,,,,"(Ellis & Solander, 1786)",LC,,3.1,Unknown,Global
+165721893,133101,Goniastrea minuta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Goniastrea,minuta,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165722422,133102,Dichocoenia stokesii,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MEANDRINIDAE,Dichocoenia,stokesii,,,,"Milne Edwards & Haime, 1848",VU,A3c,3.1,Decreasing,Global
+165723402,133104,Acropora elegantula,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,elegantula,,,,"(Ortmann, 1889)",DD,,3.1,Unknown,Global
+165723711,133105,Porites murrayensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,murrayensis,,,,"Vaughan, 1918",LC,,3.1,Decreasing,Global
+165725082,133107,Porites attenuata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,attenuata,,,,"Nemenzo, 1955",EN,A3ce,3.1,Decreasing,Global
+165725564,133108,Hydnophora bonsai,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Hydnophora,bonsai,,,,Veron 1990,LC,,3.1,Decreasing,Global
+165725923,133109,Galaxea acrhelia,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,EUPHYLLIIDAE,Galaxea,acrhelia,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165726302,133110,Ctenactis crassa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Ctenactis,crassa,,,,"(Dana, 1846)",LC,,3.1,Decreasing,Global
+165726862,133111,Montipora saudii,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,saudii,,,,"Turak DeVantier & Veron, 2000",EN,A3ce,3.1,Decreasing,Global
+165727222,133112,Acropora caroliniana,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,caroliniana,,,,"Nemenzo, 1976",VU,A3ce,3.1,Decreasing,Global
+165727645,133113,Montipora cactus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,cactus,,,,"Bernard, 1897",EN,A3ce,3.1,Decreasing,Global
+165728077,133114,Duncanopsammia axifuga,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,DENDROPHYLLIIDAE,Duncanopsammia,axifuga,,,,"(Milne Edwards & Haime, 1848)",LC,,3.1,Decreasing,Global
+165728440,133115,Acropora retusa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,retusa,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165729005,133116,Plerogyra simplex,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PLEROGYRIDAE,Plerogyra,simplex,,,,"Rehberg, 1892",LC,,3.1,Decreasing,Global
+165729527,133117,Montipora lobulata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,lobulata,,,,"Bernard, 1897",EN,A3ce,3.1,Decreasing,Global
+165730042,133118,Porites silimaniana,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,silimaniana,,,,"Nemenzo, 1976",LC,,3.1,Decreasing,Global
+165730534,133119,Plerogyra cauliformis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PLEROGYRIDAE,Plerogyra,cauliformis,,,,"Ditlev, 2003",DD,,3.1,Unknown,Global
+165730834,133120,Acropora latistella,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,latistella,,,,"(Brook, 1892)",EN,A3ce,3.1,Decreasing,Global
+165731761,133122,Acropora plantaginea,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,plantaginea,,,,"(Lamarck, 1816)",DD,,3.1,Unknown,Global
+165732154,133123,Porites cumulatus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,cumulatus,,,,"Nemenzo, 1955",LC,,3.1,Decreasing,Global
+165732581,133125,Acropora fenneri,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,fenneri,,,,"Veron, 2000",EN,A3ce,3.1,Decreasing,Global
+165732942,133126,Lobophyllia hassi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Lobophyllia,hassi,,,,"(Pillai & Scheer, 1976)",LC,,3.1,Decreasing,Global
+165733442,133127,Lobophyllia valenciennesii,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Lobophyllia,valenciennesii,,,,"(Milne Edwards & Haime, 1849)",LC,,3.1,Decreasing,Global
+165734114,133128,Acropora pruinosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,pruinosa,,,,"(Brook, 1893)",EN,A3ce,3.1,Decreasing,Global
+165734457,133129,Astreopora ocellata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Astreopora,ocellata,,,,"Bernard, 1896",LC,,3.1,Decreasing,Global
+165735311,133131,Montipora friabilis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,friabilis,,,,"Bernard, 1897",EN,A3ce,3.1,Decreasing,Global
+165735814,133132,Acropora aspera,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,aspera,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165736431,133134,Orbicella annularis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Orbicella,annularis,,,,"(Ellis & Solander, 1786)",EN,A2bce,3.1,Decreasing,Global
+165737524,133136,Dipsastraea marshae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Dipsastraea,marshae,,,,"(Veron, 2000)",LC,,3.1,Decreasing,Global
+165737977,133137,Astreopora scabra,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Astreopora,scabra,,,,"Lamberts, 1982",LC,,3.1,Decreasing,Global
+165738739,133139,Isopora palifera,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Isopora,palifera,,,,"(Lamarck, 1816)",EN,A3ce,3.1,Decreasing,Global
+165739394,133141,Schizoculina fissipara,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,OCULINIDAE,Schizoculina,fissipara,,,,"(Milne Edwards & Haime, 1850)",DD,,3.1,Unknown,Global
+165739749,133142,Cladocora caespitosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,CLADOCORIDAE,Cladocora,caespitosa,,,,"(Linnaeus, 1767)",EN,A4bc,3.1,Decreasing,Global
+165740301,133145,Stylocoeniella cocosensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ASTROCOENIIDAE,Stylocoeniella,cocosensis,,,,"Veron, 1990",LC,,3.1,Decreasing,Global
+165740712,133146,Turbinaria frondens,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,DENDROPHYLLIIDAE,Turbinaria,frondens,,,,"(Dana, 1846)",LC,,3.1,Decreasing,Global
+165741378,133147,Leptoseris yabei,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Leptoseris,yabei,,,,"(Pillai & Scheer, 1976)",LC,,3.1,Decreasing,Global
+165741961,133148,Ctenactis echinata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Ctenactis,echinata,,,,"(Pallas, 1766)",LC,,3.1,Decreasing,Global
+165742568,133149,Goniopora ciliatus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,ciliatus,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165742931,133150,Porites aranetai,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,aranetai,,,,"Nemenzo, 1955",LC,,3.1,Decreasing,Global
+165743390,133151,Dipsastraea lacuna,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Dipsastraea,lacuna,,,,"(Veron Turak & DeVantier, 2000)",LC,,3.1,Decreasing,Global
+165743786,133152,Acanthastrea pachysepta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Acanthastrea,pachysepta,,,,"(Chevalier, 1975)",LC,,3.1,Decreasing,Global
+165744304,133153,Agaricia fragilis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Agaricia,fragilis,,,,"Dana, 1848",LC,,3.1,Unknown,Global
+165744796,133154,Echinophyllia pectinata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Echinophyllia,pectinata,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165745174,133155,Pseudodiploria strigosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FAVIIDAE,Pseudodiploria,strigosa,,,,"(Dana, 1848)",CR,A3c,3.1,Decreasing,Global
+165745706,133156,Alveopora verrilliana,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Alveopora,verrilliana,,,,"Dana, 1846",EN,A3ce,3.1,Decreasing,Global
+165746333,133157,Lobophyllia vitiensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Lobophyllia,vitiensis,,,,"(Brüggemann, 1878)",LC,,3.1,Decreasing,Global
+165746937,133158,Podabacia crustacea,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Podabacia,crustacea,,,,"(Pallas, 1766)",LC,,3.1,Decreasing,Global
+165747988,254277149,Acropora austera,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,austera,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165748675,133161,Platygyra contorta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Platygyra,contorta,,,,"Veron, 1990",LC,,3.1,Decreasing,Global
+165749214,133162,Paramontastraea salebrosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Paramontastraea,salebrosa,,,,"(Nemenzo, 1959)",LC,,3.1,Decreasing,Global
+165749678,133163,Coscinaraea marshae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,COSCINARAEIDAE,Coscinaraea,marshae,,,,Wells 1962,LC,,3.1,Decreasing,Global
+165749986,133164,Acropora russelli,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,russelli,,,,"Wallace, 1994",NT,A3ce,3.1,Decreasing,Global
+165750403,133165,Oculina varicosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,OCULINIDAE,Oculina,varicosa,,,,"Le Sueur, 1820",LC,,3.1,Unknown,Global
+165750907,133166,Halomitra pileus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Halomitra,pileus,,,,"(Linnaeus, 1758)",LC,,3.1,Decreasing,Global
+165751494,133167,Cyphastrea serailia,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Cyphastrea,serailia,,,,"(Forskål, 1775)",LC,,3.1,Decreasing,Global
+165752260,133168,Pavona gigantea,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Pavona,gigantea,,,,"(Verril, 1896)",NT,A2bce,3.1,Decreasing,Global
+165752586,133169,Stylophora mamillata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Stylophora,mamillata,,,,"Scheer & Pillai, 1983",EN,A3ce,3.1,Decreasing,Global
+165752937,133170,Montipora dilatata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,dilatata,,,,"Studer, 1901",VU,B2ab(iii),3.1,Decreasing,Global
+165753265,133171,Coeloseris mayeri,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Coeloseris,mayeri,,,,"Vaughan, 1918",LC,,3.1,Decreasing,Global
+165753848,133172,Echinophyllia aspera,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Echinophyllia,aspera,,,,"(Ellis & Solander, 1786)",LC,,3.1,Decreasing,Global
+165754593,133173,Fimbriaphyllia ancora,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,EUPHYLLIIDAE,Fimbriaphyllia,ancora,,,,"(Veron & Pichon, 1980)",LC,,3.1,Decreasing,Global
+165755091,133174,Astreopora moretonensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Astreopora,moretonensis,,,,"Veron & Wallace, 1984",EN,A3ce,3.1,Decreasing,Global
+165755570,133175,Montipora efflorescens,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,efflorescens,,,,"Bernard, 1897",EN,A3ce,3.1,Decreasing,Global
+165756324,133176,Psammocora exesa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PSAMMOCORIDAE,Psammocora,exesa,,,,"Dana, 1846",LC,,3.1,Decreasing,Global
+165756828,133177,Turbinaria patula,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,DENDROPHYLLIIDAE,Turbinaria,patula,,,,"(Dana, 1846)",LC,,3.1,Decreasing,Global
+165757369,133178,Astrea annuligera,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Astrea,annuligera,,,,"Milne Edwards & Haime, 1849",LC,,3.1,Decreasing,Global
+165758026,133179,Lithophyllon scabra,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Lithophyllon,scabra,,,,"(Döderlein, 1901)",LC,,3.1,Decreasing,Global
+165758540,133180,Galaxea longisepta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,EUPHYLLIIDAE,Galaxea,longisepta,,,,"Fenner & Veron, 2000",LC,,3.1,Decreasing,Global
+165758979,133181,Acropora sukarnoi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,sukarnoi,,,,"Wallace, 1997",EN,A3ce,3.1,Decreasing,Global
+165759263,133182,Isopora brueggemanni,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Isopora,brueggemanni,,,,"(Brook, 1893)",EN,A3ce,3.1,Decreasing,Global
+165759783,133183,Pleuractis granulosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Pleuractis,granulosa,,,,"(Klunzinger, 1879)",LC,,3.1,Decreasing,Global
+165760474,133184,Mussismilia hispida,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FAVIIDAE,Mussismilia,hispida,,,,"(Verrill, 1901)",VU,B2ab(iii),3.1,Decreasing,Global
+165760768,133185,Montipora calcarea,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,calcarea,,,,"Bernard, 1897",EN,A3ce,3.1,Decreasing,Global
+165761359,133186,Montipora floweri,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,floweri,,,,"Wells, 1954",EN,A3ce,3.1,Decreasing,Global
+165762016,133187,Porites arnaudi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,arnaudi,,,,"Reyes-Bonilla & Carricart-Ganivet, 2000",NT,A2bce,3.1,Decreasing,Global
+165762414,133188,Echinopora hirsutissima,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Echinopora,hirsutissima,,,,"Milne Edwards & Haime, 1849",LC,,3.1,Decreasing,Global
+165763432,133190,Montipora vietnamensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,vietnamensis,,,,"Veron, 2000",EN,A3ce,3.1,Decreasing,Global
+165763867,133191,Montipora porites,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,porites,,,,"Veron, 2000",EN,A3ce,3.1,Decreasing,Global
+165764300,133192,Echinophyllia glabra,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Echinophyllia,glabra,,,,"(Nemenzo, 1959)",LC,,3.1,Decreasing,Global
+165764784,133194,Montipora digitata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,digitata,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165765369,133195,Acropora appressa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,appressa,,,,"(Ehrenberg, 1834)",DD,,3.1,Unknown,Global
+165765776,133196,Montipora incrassata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,incrassata,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165766340,254422741,Pocillopora verrucosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Pocillopora,verrucosa,,,,"(Ellis & Solander, 1786)",EN,A3ce,3.1,Decreasing,Global
+165767147,133198,Goniopora fruticosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,fruticosa,,,,"Saville-Kent, 1891",LC,,3.1,Decreasing,Global
+165767649,133199,Montipora aspergillus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,aspergillus,,,,"Veron DeVantier & Turak, 2000",EN,A3ce,3.1,Decreasing,Global
+165767969,133200,Oulophyllia crispa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Oulophyllia,crispa,,,,"(Lamarck, 1816)",EN,A3ce,3.1,Decreasing,Global
+165768683,133201,Lobactis scutaria,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Lobactis,scutaria,,,,"(Lamarck, 1801)",LC,,3.1,Decreasing,Global
+165769373,133202,Montipora hemispherica,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,hemispherica,,,,"Veron, 2000",EN,A3ce,3.1,Decreasing,Global
+165769711,133203,Acropora tenella,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,tenella,,,,"(Brook, 1892)",LC,,3.1,Decreasing,Global
+165770143,133204,Acropora forskali,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,forskali,,,,"(Ehrenberg, 1834)",DD,,3.1,Unknown,Global
+165770576,133205,Pectinia teres,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Pectinia,teres,,,,"Nemenzo & Montecillo, 1981",LC,,3.1,Decreasing,Global
+165771027,133206,Acropora roseni,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,roseni,,,,"Wallace, 1999",VU,A3ce,3.1,Decreasing,Global
+165771425,254274183,Acropora clathrata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,clathrata,,,,"(Brook, 1891)",EN,A3ce,3.1,Decreasing,Global
+165772142,219646070,Psammocora contigua,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PSAMMOCORIDAE,Psammocora,contigua,,,,"(Esper, 1794)",LC,,3.1,Decreasing,Global
+165772891,133209,Favites pentagona,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Favites,pentagona,,,,"(Esper, 1790)",LC,,3.1,Decreasing,Global
+165773606,133210,Dipsastraea speciosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Dipsastraea,speciosa,,,,"(Dana, 1846)",LC,,3.1,Decreasing,Global
+165774338,133211,Porites negrosensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,negrosensis,,,,"Veron, 1990",LC,,3.1,Decreasing,Global
+165774759,133212,Oculina diffusa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,OCULINIDAE,Oculina,diffusa,,,,"Lamarck, 1816",LC,,3.1,Unknown,Global
+165775250,133213,Lithophyllon undulatum,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Lithophyllon,undulatum,,,,"Rehberg, 1892",LC,,3.1,Decreasing,Global
+165776091,133215,Cycloseris tenuis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Cycloseris,tenuis,,,,"(Dana, 1846)",LC,,3.1,Decreasing,Global
+165776769,133216,Porites lobata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,lobata,,,,"Dana, 1846",LC,,3.1,Decreasing,Global
+165777617,133217,Meandrina danae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MEANDRINIDAE,Meandrina,danae,,,,"Milen-Edwards & Haime, 1948",LC,,3.1,Unknown,Global
+165778125,133218,Pachyseris foliosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,NOT ASSIGNED,Pachyseris,foliosa,,,,"Veron, 1990",LC,,3.1,Decreasing,Global
+165778453,133219,Nemenzophyllia turbida,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PLEROGYRIDAE,Nemenzophyllia,turbida,,,,"Hodgson & Ross, 1982",LC,,3.1,Decreasing,Global
+165778853,133220,Montipora caliculata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,caliculata,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165779794,133222,Pocillopora damicornis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Pocillopora,damicornis,,,,"(Linnaeus, 1758)",EN,A3ce,3.1,Decreasing,Global
+165780624,133223,Acropora donei,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,donei,,,,"Veron & Wallace, 1984",EN,A3ce,3.1,Decreasing,Global
+165781180,133224,Meandrina meandrites,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MEANDRINIDAE,Meandrina,meandrites,,,,"(Linnaeus, 1758)",CR,A3c,3.1,Decreasing,Global
+165781677,133225,Fimbriaphyllia divisa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,EUPHYLLIIDAE,Fimbriaphyllia,divisa,,,,"(Veron & Pichon, 1980)",LC,,3.1,Decreasing,Global
+165782131,133226,Lobophyllia serrata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Lobophyllia,serrata,,,,"Veron, 2002",EN,A3ce,3.1,Decreasing,Global
+165782523,133227,Astreopora expansa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Astreopora,expansa,,,,"(Brüggemann, 1877)",VU,A3ce,3.1,Decreasing,Global
+165783157,133228,Euphyllia paraglabrescens,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,EUPHYLLIIDAE,Euphyllia,paraglabrescens,,,,"Veron, 1990",LC,,3.1,Decreasing,Global
+165783544,133229,Montipora flabellata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,flabellata,,,,"Studer, 1901",NT,B2ab(iii),3.1,Decreasing,Global
+165783877,133230,Cycloseris vaughani,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Cycloseris,vaughani,,,,"(Boschma, 1923)",LC,,3.1,Decreasing,Global
+165784545,133231,Diploastrea heliopora,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,DIPLOASTRAEIDAE,Diploastrea,heliopora,,,,"(Lamarck, 1816)",LC,,3.1,Decreasing,Global
+165785235,133232,Goniopora palmensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,palmensis,,,,"Veron & Pichon, 1982",LC,,3.1,Decreasing,Global
+165785672,133233,Acropora kimbeensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,kimbeensis,,,,"Wallace, 1999",EN,A3ce,3.1,Decreasing,Global
+165786112,133234,Stylophora danae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Stylophora,danae,,,,"Milne Edwards & Haime, 1850",VU,A3ce,3.1,Decreasing,Global
+165786456,133235,Turbinaria heronensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,DENDROPHYLLIIDAE,Turbinaria,heronensis,,,,"Wells, 1959",LC,,3.1,Decreasing,Global
+165786839,133236,Galaxea paucisepta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,EUPHYLLIIDAE,Galaxea,paucisepta,,,,"Claereboudt, 1990",LC,,3.1,Decreasing,Global
+165787295,133237,Montastraea cavernosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MONTASTRAEIDAE,Montastraea,cavernosa,,,,"(Linnaeus, 1767)",LC,,3.1,Unknown,Global
+165787902,133238,Montipora hispida,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,hispida,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165788565,133239,Acropora nasuta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,nasuta,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165789360,133240,Pavona clavus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Pavona,clavus,,,,"Dana, 1846",LC,,3.1,Decreasing,Global
+165790116,133241,Pectinia crassa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Pectinia,crassa,,,,"Ditlev, 2003",DD,,3.1,Unknown,Global
+165790417,133242,Pavona frondifera,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Pavona,frondifera,,,,"(Lamarck, 1816)",LC,,3.1,Decreasing,Global
+165791132,133243,Echinopora pacifica,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Echinopora,pacifica,,,,"Veron, 1990",LC,,3.1,Decreasing,Global
+165791635,133244,Favites flexuosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Favites,flexuosa,,,,"(Dana, 1846)",LC,,3.1,Decreasing,Global
+165792388,133245,Montipora spongodes,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,spongodes,,,,"Bernard, 1897",EN,A3ce,3.1,Decreasing,Global
+165793039,133246,Acanthastrea echinata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Acanthastrea,echinata,,,,"(Dana, 1846)",LC,,3.1,Decreasing,Global
+165793790,133247,Acropora pharaonis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,pharaonis,,,,"(Milne Edwards, 1860)",EN,A3ce,3.1,Decreasing,Global
+165794325,254271535,Acropora robusta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,robusta,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165795034,133249,Porites mayeri,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,mayeri,,,,"Vaughan, 1918",LC,,3.1,Decreasing,Global
+165795607,254415453,Acropora digitifera,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,digitifera,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165796339,133251,Stylophora wellsi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Stylophora,wellsi,,,,"Scheer, 1964",EN,A3ce,3.1,Decreasing,Global
+165796730,133252,Acropora tortuosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,tortuosa,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165797170,133253,Blastomussa wellsi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PLEROGYRIDAE,Blastomussa,wellsi,,,,"Wijsmann-Best, 1973",LC,,3.1,Decreasing,Global
+165797724,133254,Acropora suharsonoi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,suharsonoi,,,,"Wallace, 1994",EN,B2ab(iii),3.1,Decreasing,Global
+165798056,133255,Agaricia humilis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Agaricia,humilis,,,,"Verrill, 1901",CR,A3c,3.1,Decreasing,Global
+165798540,133256,Euphyllia glabrescens,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,EUPHYLLIIDAE,Euphyllia,glabrescens,,,,"(Chamisso & Eysenhardt, 1821)",LC,,3.1,Decreasing,Global
+165799250,133257,Diploria labyrinthiformis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FAVIIDAE,Diploria,labyrinthiformis,,,,"(Linnaeus, 1758)",CR,A3c,3.1,Decreasing,Global
+165799761,133258,Plerogyra sinuosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PLEROGYRIDAE,Plerogyra,sinuosa,,,,"(Dana, 1846)",LC,,3.1,Decreasing,Global
+165800471,133259,Montipora stellata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,stellata,,,,"Bernard, 1897",EN,A3ce,3.1,Decreasing,Global
+165801011,133260,Trachyphyllia geoffroyi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Trachyphyllia,geoffroyi,,,,"(Audouin, 1826)",LC,,3.1,Decreasing,Global
+165801601,133261,Pavona danai,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Pavona,danai,,,,"(Milne Edwards, 1860)",LC,,3.1,Decreasing,Global
+165802059,133262,Porites annae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,annae,,,,"Crossland, 1952",LC,,3.1,Decreasing,Global
+165802663,133263,Paramontastraea serageldini,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Paramontastraea,serageldini,,,,"(Veron, 2002)",LC,,3.1,Decreasing,Global
+165803072,133264,Acropora cardenae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,cardenae,,,,"Wells, 1985",LC,,3.1,Decreasing,Global
+165804470,133267,Astreopora listeri,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Astreopora,listeri,,,,"Bernard, 1896",EN,A3ce,3.1,Decreasing,Global
+165805130,133268,Goniopora diminuta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,diminuta,,,,"(Veron, 2002)",LC,,3.1,Decreasing,Global
+165805530,133269,Heliofungia actiniformis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Heliofungia,actiniformis,,,,"(Quoy & Gaimard, 1833)",LC,,3.1,Decreasing,Global
+165805995,133270,Porites myrmidonensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,myrmidonensis,,,,"Veron, 1985",LC,,3.1,Decreasing,Global
+165806333,254416531,Acropora sarmentosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,sarmentosa,,,,"(Brook, 1892)",EN,A3ce,3.1,Decreasing,Global
+165806860,133272,Pectinia paeonia,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Pectinia,paeonia,,,,"(Dana, 1846)",LC,,3.1,Decreasing,Global
+165808657,133277,Porites australiensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,australiensis,,,,"Vaughan, 1918",LC,,3.1,Decreasing,Global
+165810746,133281,Madracis formosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Madracis,formosa,,,,"Wells, 1973",NT,A2bce,3.1,Decreasing,Global
+165811223,133282,Montipora kellyi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,kellyi,,,,"Veron, 2000",VU,B2ab(iii),3.1,Decreasing,Global
+165811526,133283,Acropora batunai,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,batunai,,,,"Wallace, 1997",VU,A3ce,3.1,Decreasing,Global
+165811948,254265312,Plesiastrea versipora,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PLESIASTREIDAE,Plesiastrea,versipora,,,,"(Lamarck, 1816)",LC,,3.1,Decreasing,Global
+165812738,133285,Montipora palawanensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,palawanensis,,,,"Veron, 2000",EN,A3ce,3.1,Decreasing,Global
+165813463,133287,Astraeosmilia connata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Astraeosmilia,connata,,,,"Ortmann, 1892",LC,,3.1,Decreasing,Global
+165813918,133288,Agaricia grahamae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Agaricia,grahamae,,,,"Wells, 1973",NT,A2bce,3.1,Decreasing,Global
+165814415,133289,Fimbriaphyllia paraancora,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,EUPHYLLIIDAE,Fimbriaphyllia,paraancora,,,,"(Veron, 1990)",LC,,3.1,Decreasing,Global
+165814899,133290,Favites abdita,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Favites,abdita,,,,"(Ellis & Solander, 1786)",LC,,3.1,Decreasing,Global
+165815669,133291,Acropora striata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,striata,,,,"(Verrill, 1866)",EN,A3ce,3.1,Decreasing,Global
+165816150,254416750,Astreopora myriophthalma,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Astreopora,myriophthalma,,,,"(Lamarck, 1816)",LC,,3.1,Decreasing,Global
+165816927,254348980,Acropora valida,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,valida,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165817711,133294,Acropora lokani,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,lokani,,,,"Wallace, 1994",EN,A3ce,3.1,Decreasing,Global
+165818143,133295,Mycedium umbra,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Mycedium,umbra,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165818538,133296,Porites tuberculosus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,tuberculosus,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165818946,133297,Goniopora savignyi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,savignyi,,,,"Dana, 1846",LC,,3.1,Decreasing,Global
+165819304,133298,Montipora turgescens,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,turgescens,,,,"Bernard, 1897",EN,A3ce,3.1,Decreasing,Global
+165820019,133299,Cycloseris sinensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Cycloseris,sinensis,,,,"Milne Edwards & Haine, 1851",LC,,3.1,Decreasing,Global
+165820585,133301,Porites ornata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,ornata,,,,"Nemenzo, 1971",LC,,3.1,Decreasing,Global
+165820987,133302,Astreopora gracilis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Astreopora,gracilis,,,,"Bernard, 1896",LC,,3.1,Decreasing,Global
+165821593,133303,Acropora lutkeni,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,lutkeni,,,,"Crossland, 1952",EN,A3ce,3.1,Decreasing,Global
+165822226,133304,Lobophyllia hataii,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Lobophyllia,hataii,,,,"Yabe, Sugiyama & Eguchi, 1936",LC,,3.1,Decreasing,Global
+165822856,133305,Montipora verrilli,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,verrilli,,,,"Vaughan, 1907",VU,A3ce,3.1,Decreasing,Global
+165823210,133306,Astreopora macrostoma,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Astreopora,macrostoma,,,,"Veron & Wallace, 1984",EN,A3ce,3.1,Decreasing,Global
+165823684,133307,Favites rotundata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Favites,rotundata,,,,"Veron Pichon & Wijsman-Best, 1977",LC,,3.1,Decreasing,Global
+165824266,133308,Danafungia scruposa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Danafungia,scruposa,,,,"(Klunzinger, 1879)",EN,A3c,3.1,Decreasing,Global
+165824914,133309,Pocillopora inflata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Pocillopora,inflata,,,,"Glynn, 1999",DD,,3.1,Unknown,Global
+165825255,133310,Leptoria irregularis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Leptoria,irregularis,,,,"Veron, 1990",LC,,3.1,Decreasing,Global
+165825770,133311,Acropora halmaherae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,halmaherae,,,,"Wallace & Wolstenholme, 1998",EN,A3ce,3.1,Decreasing,Global
+165826101,133312,Acropora fastigata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,fastigata,,,,"Nemenzo, 1967",DD,,3.1,Unknown,Global
+165826487,133313,Acropora cytherea,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,cytherea,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165827190,133314,Montipora aequituberculata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,aequituberculata,,,,"Bernard, 1897",EN,A3ce,3.1,Decreasing,Global
+165827961,133315,Acropora monticulosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,monticulosa,,,,"(Brüggemann, 1879)",EN,A3ce,3.1,Decreasing,Global
+165828598,133316,Mycedium robokaki,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Mycedium,robokaki,,,,"Moll & Best, 1984",LC,,3.1,Decreasing,Global
+165828969,133317,Cycloseris mokai,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Cycloseris,mokai,,,,"(Hoeksema, 1989)",LC,,3.1,Decreasing,Global
+165829438,133318,Acropora torihalimeda,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,torihalimeda,,,,"Wallace, 1994",DD,,3.1,Unknown,Global
+165829820,254351183,Acropora horrida,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,horrida,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165830562,133320,Acropora solitaryensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,solitaryensis,,,,"Veron & Wallace, 1984",EN,A3ce,3.1,Decreasing,Global
+165831106,133321,Cyphastrea ocellina,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Cyphastrea,ocellina,,,,"(Dana, 1846)",LC,,3.1,Decreasing,Global
+165831606,133322,Acropora dendrum,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,dendrum,,,,"(Bassett-Smith, 1890)",EN,A3ce,3.1,Decreasing,Global
+165832151,133323,Coscinaraea monile,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,COSCINARAEIDAE,Coscinaraea,monile,,,,"(Foskål, 1775)",LC,,3.1,Decreasing,Global
+165832731,254412648,Acropora gemmifera,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,gemmifera,,,,"(Brook, 1892)",EN,A3ce,3.1,Decreasing,Global
+165833420,133325,Cyphastrea chalcidicum,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Cyphastrea,chalcidicum,,,,"(Forskål, 1775)",LC,,3.1,Decreasing,Global
+165834123,133326,Micromussa regularis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Micromussa,regularis,,,,"Veron, 2002",LC,,3.1,Decreasing,Global
+165834566,133327,Acropora lovelli,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,lovelli,,,,"Veron & Wallace, 1984",EN,A3ce,3.1,Decreasing,Global
+165835390,133329,Porites stephensoni,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,stephensoni,,,,"Crossland, 1952",EN,A3ce,3.1,Decreasing,Global
+165835971,133330,Leptoseris foliosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Leptoseris,foliosa,,,,"Dinesen, 1980",LC,,3.1,Decreasing,Global
+165836622,133332,Alveopora allingi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Alveopora,allingi,,,,"Hoffmeister, 1925",EN,A3ce,3.1,Decreasing,Global
+165837338,133333,Oulophyllia bennettae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Oulophyllia,bennettae,,,,"(Veron, Pichon & Wijsman-Best, 1977)",LC,,3.1,Decreasing,Global
+165837944,133334,Acropora branchi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,branchi,,,,"Riegl, 1995",DD,,3.1,Unknown,Global
+165838299,133335,Mycedium steeni,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Mycedium,steeni,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165838683,133336,Echinopora tiranensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Echinopora,tiranensis,,,,"Veron Turak & DeVantier, 2000",LC,,3.1,Decreasing,Global
+165839023,133337,Merulina ampliata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Merulina,ampliata,,,,"(Ellis & Solander, 1786)",LC,,3.1,Decreasing,Global
+165839718,254371879,Acropora speciosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,speciosa,,,,"(Quelch, 1886)",VU,A3ce,3.1,Decreasing,Global
+165840219,133339,Alveopora ocellata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Alveopora,ocellata,,,,"Wells, 1954",EN,A3ce,3.1,Decreasing,Global
+165840645,133340,Australophyllia wilsoni,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Australophyllia,wilsoni,,,,"(Veron, 1985)",VU,"B2ab(iii,v)",3.1,Decreasing,Global
+165840972,133341,Anacropora forbesi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Anacropora,forbesi,,,,"Ridley, 1884",VU,A3ce,3.1,Decreasing,Global
+165841530,133342,Montipora cryptus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,cryptus,,,,"Veron, 2000",EN,A3ce,3.1,Decreasing,Global
+165841953,133343,Paragoniastrea russelli,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Paragoniastrea,russelli,,,,"(Wells, 1954)",LC,,3.1,Decreasing,Global
+165842678,133344,Podabacia sinai,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Podabacia,sinai,,,,"Veron, 2000",DD,,3.1,Unknown,Global
+165843018,133345,Montipora tuberculosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,tuberculosa,,,,"(Lamarck, 1816)",EN,A3ce,3.1,Decreasing,Global
+165843783,133346,Psammocora albopicta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PSAMMOCORIDAE,Psammocora,albopicta,,,,"Benzoni, 2006",LC,,3.1,Decreasing,Global
+165844177,133347,Plerogyra diabolotus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PLEROGYRIDAE,Plerogyra,diabolotus,,,,"Ditlev, 2003",DD,,3.1,Unknown,Global
+165844477,133348,Acropora variolosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,variolosa,,,,"(Klunzinger, 1879)",EN,A3ce,3.1,Decreasing,Global
+165844864,133349,Porites compressa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,compressa,,,,"Dana, 1846",LC,,3.1,Decreasing,Global
+165845190,133350,Acropora ridzwani,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,ridzwani,,,,"Ditlev, 2003",DD,,3.1,Unknown,Global
+165845498,133351,Leptoseris mycetoseroides,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Leptoseris,mycetoseroides,,,,"Wells, 1954",LC,,3.1,Decreasing,Global
+165846244,133352,Acropora gomezi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,gomezi,,,,"Veron, 2000",DD,,3.1,Unknown,Global
+165847190,133354,Galaxea astreata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,EUPHYLLIIDAE,Galaxea,astreata,,,,"(Lamarck, 1816)",LC,,3.1,Decreasing,Global
+165848265,133356,Mycetophyllia ferox,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FAVIIDAE,Mycetophyllia,ferox,,,,"Wells, 1973",CR,A3c,3.1,Decreasing,Global
+165848778,133357,Goniopora eclipsensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,eclipsensis,,,,"Veron & Pichon, 1982",LC,,3.1,Decreasing,Global
+165849241,133358,Porites napopora,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,napopora,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165849704,133359,Acropora microclados,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,microclados,,,,"(Ehrenberg, 1834)",EN,A3ce,3.1,Decreasing,Global
+165850309,133360,Pavona bipartita,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Pavona,bipartita,,,,"Nemenzo, 1979",LC,,3.1,Decreasing,Global
+165850939,133361,Montipora setosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,setosa,,,,"Nemenzo, 1976",EN,A3ce,3.1,Decreasing,Global
+165851328,133363,Mycedium spina,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Mycedium,spina,,,,"Ditlev, 2003",DD,,3.1,Unknown,Global
+165851619,133364,Stylaraea punctata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Stylaraea,punctata,,,,"(Linneaus, 1758)",LC,,3.1,Decreasing,Global
+165852156,133365,Goniastrea edwardsi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Goniastrea,edwardsi,,,,"Chevalier, 1971",LC,,3.1,Decreasing,Global
+165852855,133366,Micromussa lordhowensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Micromussa,lordhowensis,,,,"(Veron & Pichon, 1982)",EN,A3ce,3.1,Decreasing,Global
+165853431,133367,Montipora confusa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,confusa,,,,"Nemenzo, 1967",EN,A3ce,3.1,Decreasing,Global
+165853863,133368,Goniopora albiconus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,albiconus,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165854341,133369,Echinopora robusta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Echinopora,robusta,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165854714,133370,Porites profundus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,profundus,,,,"Rehberg, 1892",LC,,3.1,Decreasing,Global
+165855137,133371,Cycloseris distorta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Cycloseris,distorta,,,,"(Michelin, 1842)",LC,,3.1,Decreasing,Global
+165855418,133372,Polyphyllia novaehiberniae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Polyphyllia,novaehiberniae,,,,"(Lesson, 1831)",LC,,3.1,Decreasing,Global
+165855828,133373,Orbicella faveolata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Orbicella,faveolata,,,,"(Ellis & Solander, 1786)",EN,A2bce,3.1,Decreasing,Global
+165856362,133374,Micromussa multipunctata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Micromussa,multipunctata,,,,"(Hodgson, 1985)",LC,,3.1,Decreasing,Global
+165856842,133375,Montipora corbettensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,corbettensis,,,,"Veron & Wallace, 1984",EN,A3ce,3.1,Decreasing,Global
+165857343,133376,Lobophyllia ishigakiensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Lobophyllia,ishigakiensis,,,,"(Veron, 1990)",LC,,3.1,Decreasing,Global
+165857974,133377,Pseudodiploria clivosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FAVIIDAE,Pseudodiploria,clivosa,,,,"(Ellis & Solander, 1786)",NT,A2bce,3.1,Decreasing,Global
+165858474,133378,Goniopora somaliensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,somaliensis,,,,"Vaughan, 1907",LC,,3.1,Decreasing,Global
+165859552,133380,Madracis kirbyi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Madracis,kirbyi,,,,"Veron & Pichon, 1976",LC,,3.1,Decreasing,Global
+165860142,133381,Acropora cervicornis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,cervicornis,,,,"(Lamarck, 1816)",CR,A2bce,3.1,Decreasing,Global
+165860653,133382,Pavona explanulata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Pavona,explanulata,,,,"(Lamarck, 1816)",LC,,3.1,Decreasing,Global
+165861409,133383,Dipsastraea laddi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Dipsastraea,laddi,,,,"(Wells, 1954)",LC,,3.1,Decreasing,Global
+165861904,133384,Cantharellus noumeae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Cantharellus,noumeae,,,,"Hoeksema & Best, 1984",VU,B2ab(iii),3.1,Decreasing,Global
+165862540,133386,Acanthastrea rotundoflora,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Acanthastrea,rotundoflora,,,,"Chevalier, 1975",LC,,3.1,Decreasing,Global
+165863098,133387,Acropora globiceps,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,globiceps,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165863977,133389,Siderastrea siderea,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,RHIZANGIIDAE,Siderastrea,siderea,,,,Ellis & Solander 1786,CR,A3c,3.1,Decreasing,Global
+165864447,133390,Seriatopora hystrix,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Seriatopora,hystrix,,,,"Dana, 1846",VU,A3ce,3.1,Decreasing,Global
+165865165,133391,Goniopora burgosi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,burgosi,,,,"Nemenzo, 1955",LC,,3.1,Decreasing,Global
+165865677,133392,Dipsastraea laxa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Dipsastraea,laxa,,,,"(Klunzinger, 1879)",EN,A3ce,3.1,Decreasing,Global
+165866311,133393,Acropora teres,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,teres,,,,"(Verrill, 1866)",DD,,3.1,Unknown,Global
+165866808,133394,Acropora loisetteae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,loisetteae,,,,"Wallace, 1994",EN,A3ce,3.1,Decreasing,Global
+165867224,133395,Porites porites,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,porites,,,,"(Pallas, 1766)",LC,,3.1,Unknown,Global
+165867805,133396,Acropora desalwii,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,desalwii,,,,"Wallace, 1994",VU,A3ce,3.1,Decreasing,Global
+165868205,133397,Cycloseris somervillei,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Cycloseris,somervillei,,,,"(Gardiner, 1909)",LC,,3.1,Decreasing,Global
+165868649,133398,Pavona varians,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Pavona,varians,,,,"Verrill, 1864",LC,,3.1,Decreasing,Global
+165869455,133399,Porites okinawensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,okinawensis,,,,"Veron, 1990",LC,,3.1,Decreasing,Global
+165869793,133400,Eusmilia fastigiata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MEANDRINIDAE,Eusmilia,fastigiata,,,,"(Pallas, 1766)",CR,A3c,3.1,Decreasing,Global
+165870296,133401,Acropora hoeksemai,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,hoeksemai,,,,"Wallace, 1997",EN,A3ce,3.1,Decreasing,Global
+165870722,133402,Acropora squarrosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,squarrosa,,,,"(Ehrenberg, 1834)",EN,A3ce,3.1,Decreasing,Global
+165871137,133403,Turbinaria stellulata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,DENDROPHYLLIIDAE,Turbinaria,stellulata,,,,"(Lamarck, 1816)",LC,,3.1,Decreasing,Global
+165871806,133404,Montipora samarensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,samarensis,,,,"Nemenzo, 1967",EN,A3ce,3.1,Decreasing,Global
+165872280,133405,Astraeosmilia tumida,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Astraeosmilia,tumida,,,,"(Matthai, 1928)",LC,,3.1,Decreasing,Global
+165872871,133406,Psammocora haimiana,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PSAMMOCORIDAE,Psammocora,haimiana,,,,Milne Edwards & Haime 1851,LC,,3.1,Decreasing,Global
+165874417,133408,Cycloseris wellsi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Cycloseris,wellsi,,,,"(Veron & Pichon, 1980)",LC,,3.1,Decreasing,Global
+165875049,133409,Montipora verruculosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,verruculosa,,,,"Veron, 2000",EN,A3ce,3.1,Decreasing,Global
+165875475,133410,Pachyseris speciosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,NOT ASSIGNED,Pachyseris,speciosa,,,,"(Dana, 1846)",LC,,3.1,Decreasing,Global
+165876173,254420754,Homophyllia bowerbanki,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Homophyllia,bowerbanki,,,,"(Milne Edwards & Haime, 1851)",LC,,3.1,Decreasing,Global
+165876702,133412,Gyrosmilia interrupta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,EUPHYLLIIDAE,Gyrosmilia,interrupta,,,,"(Ehrenberg, 1834)",LC,,3.1,Decreasing,Global
+165877096,133413,Cynarina lacrymalis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Cynarina,lacrymalis,,,,"(Milne Edwards & Haime, 1848)",LC,,3.1,Decreasing,Global
+165877760,133414,Goniastrea pectinata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Goniastrea,pectinata,,,,"(Ehrenberg, 1834)",LC,,3.1,Decreasing,Global
+165878497,133415,Anacropora puertogalerae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Anacropora,puertogalerae,,,,"Nemenzo, 1964",EN,A3ce,3.1,Decreasing,Global
+165879022,133416,Montipora circumvallata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,circumvallata,,,,"(Ehrenberg, 1834)",EN,A3ce,3.1,Decreasing,Global
+165879397,133417,Caulastraea furcata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Caulastraea,furcata,,,,"Dana, 1846",LC,,3.1,Decreasing,Global
+165879990,133418,Lithophyllon concinna,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Lithophyllon,concinna,,,,"(Verrill, 1864)",EN,A3c,3.1,Decreasing,Global
+165880675,133419,Lobophyllia hemprichii,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Lobophyllia,hemprichii,,,,"(Ehrenberg, 1834)",EN,A3ce,3.1,Decreasing,Global
+165881406,133420,Montipora grisea,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,grisea,,,,"Bernard, 1897",EN,A3ce,3.1,Decreasing,Global
+165882264,133422,Montipora capricornis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,capricornis,,,,"Veron, 1985",EN,A3ce,3.1,Decreasing,Global
+165882767,133423,Danafungia horrida,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Danafungia,horrida,,,,"(Dana, 1846)",LC,,3.1,Decreasing,Global
+165883439,133424,Leptastrea inaequalis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LEPTASTREIDAE,Leptastrea,inaequalis,,,,"Klunzinger, 1879",LC,,3.1,Decreasing,Global
+165884086,133425,Solenastrea hyades,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,NOT ASSIGNED,Solenastrea,hyades,,,,"(Dana, 1846)",LC,,3.1,Unknown,Global
+165884568,133426,Dipsastraea danai,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Dipsastraea,danai,,,,"(Milne Edwards & Haime, 1857)",LC,,3.1,Decreasing,Global
+165885146,133427,Acropora simplex,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,simplex,,,,"Wallace & Wolstenholme, 1998",LC,,3.1,Decreasing,Global
+165885556,133428,Psammocora columna,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PSAMMOCORIDAE,Psammocora,columna,,,,"Dana, 1846",LC,,3.1,Decreasing,Global
+165886309,133429,Echinopora horrida,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Echinopora,horrida,,,,"Dana, 1846",LC,,3.1,Decreasing,Global
+165886797,133430,Porites heronensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,heronensis,,,,"Veron, 1985",EN,A3ce,3.1,Decreasing,Global
+165887190,133431,Heterocyathus aequicostatus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,CARYOPHYLLIIDAE,Heterocyathus,aequicostatus,,,,"Milne Edwards & Haime, 1848",LC,,3.1,Decreasing,Global
+165887620,133432,Acropora spicifera,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,spicifera,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165888181,133433,Montipora crassituberculata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,crassituberculata,,,,"Bernard, 1897",EN,A3ce,3.1,Decreasing,Global
+165888706,133434,Montipora mactanensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,mactanensis,,,,"Nemenzo, 1979",EN,A3ce,3.1,Decreasing,Global
+165889999,133437,Pleuractis moluccensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Pleuractis,moluccensis,,,,"(Horst, 1919)",LC,,3.1,Decreasing,Global
+165890614,133438,Montipora foveolata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,foveolata,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165891280,133439,Agaricia tenuifolia,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Agaricia,tenuifolia,,,,"Dana, 1848",CR,A3c,3.1,Decreasing,Global
+165891689,133440,Platygyra pini,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Platygyra,pini,,,,"Chevalier, 1975",LC,,3.1,Decreasing,Global
+165892366,133441,Acropora walindii,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,walindii,,,,"Wallace, 1999",EN,A3ce,3.1,Decreasing,Global
+165892728,133442,Oxypora lacera,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Oxypora,lacera,,,,"(Verrill, 1864)",LC,,3.1,Decreasing,Global
+165893439,133443,Montipora australiensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,australiensis,,,,"Bernard, 1897",EN,A3ce,3.1,Decreasing,Global
+165894026,133444,Oculina valenciennesi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,OCULINIDAE,Oculina,valenciennesi,,,,"Milne Edwards & Haime, 1850",DD,,3.1,Unknown,Global
+165894357,133445,Porites harrisoni,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,harrisoni,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165894783,133446,Astrangia poculata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ASTRANGIIDAE,Astrangia,poculata,,,,"(Ellis & Solander, 1786)",LC,,3.1,Unknown,Global
+165895199,133447,Echinopora taylorae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Echinopora,taylorae,,,,"(Veron, 2000)",LC,,3.1,Decreasing,Global
+165895601,133448,Goniopora columna,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,columna,,,,"Dana, 1846",LC,,3.1,Decreasing,Global
+165896307,133449,Acropora haimei,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,haimei,,,,"(Milne Edwards, 1860)",DD,,3.1,Unknown,Global
+165896700,133450,Montipora turtlensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,turtlensis,,,,"Veron & Wallace, 1984",EN,A3ce,3.1,Decreasing,Global
+165897161,133451,Montipora danae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,danae,,,,"Milne Edwards & Haime, 1851",EN,A3ce,3.1,Decreasing,Global
+165897873,254266197,Coelastrea aspera,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Coelastrea,aspera,,,,"(Verrill, 1866)",LC,,3.1,Decreasing,Global
+165898571,133453,Pachyseris rugosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,NOT ASSIGNED,Pachyseris,rugosa,,,,"(Lamarck, 1801)",LC,,3.1,Decreasing,Global
+165899212,133454,Montipora pachytuberculata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,pachytuberculata,,,,"Veron DeVantier & Turak, 2000",EN,A3ce,3.1,Decreasing,Global
+165899515,133455,Pavona xarifae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Pavona,xarifae,,,,"Scheer & Pillai, 1974",DD,,3.1,Unknown,Global
+165899764,133456,Physogyra lichtensteini,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PLEROGYRIDAE,Physogyra,lichtensteini,,,,"(Milne Edwards & Haime, 1851)",LC,,3.1,Decreasing,Global
+165900464,133457,Mussa angulosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FAVIIDAE,Mussa,angulosa,,,,(Pallas 1766),NT,A2bce,3.1,Decreasing,Global
+165900942,133458,Hydnophora microconos,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Hydnophora,microconos,,,,"(Lamarck, 1816)",LC,,3.1,Decreasing,Global
+165901709,133459,Goniopora lobata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,lobata,,,,"Milne Edwards, 1860",LC,,3.1,Decreasing,Global
+165902415,133460,Montipora cocosensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,cocosensis,,,,"Vaughan, 1918",EN,A3ce,3.1,Decreasing,Global
+165902902,133461,Meandrina brasiliensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MEANDRINIDAE,Meandrina,brasiliensis,,,,"(Milne Edwards & Haime, 1858)",CR,A3c,3.1,Decreasing,Global
+165903212,133462,Acropora rongelapensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,rongelapensis,,,,"Richards & Wallace, 2004",EN,A3ce,3.1,Decreasing,Global
+165903510,133463,Acropora aculeus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,aculeus,,,,(Dana 1846),EN,A3ce,3.1,Decreasing,Global
+165904170,133464,Alveopora excelsa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Alveopora,excelsa,,,,"Verrill, 1864",VU,A3ce,3.1,Decreasing,Global
+165904591,133465,Plerogyra multilobata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PLEROGYRIDAE,Plerogyra,multilobata,,,,"Ditlev, 2003",DD,,3.1,Unknown,Global
+165904877,133467,Alveopora minuta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Alveopora,minuta,,,,"Veron, 2000",EN,A3ce,3.1,Decreasing,Global
+165905286,133468,Platygyra daedalea,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Platygyra,daedalea,,,,"(Ellis & Solander, 1786)",LC,,3.1,Decreasing,Global
+165906044,133469,Acropora downingi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,downingi,,,,"Wallace, 1999",EN,A3ce,3.1,Decreasing,Global
+165906434,133470,Micromussa amakusensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Micromussa,amakusensis,,,,"(Veron, 1990)",LC,,3.1,Decreasing,Global
+165906998,133471,Acropora bushyensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,bushyensis,,,,"Veron & Wallace, 1984",EN,A3ce,3.1,Decreasing,Global
+165907396,133472,Isopora crateriformis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Isopora,crateriformis,,,,"(Gardiner, 1898)",EN,A3ce,3.1,Decreasing,Global
+165907905,133473,Merulina cylindrica,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Merulina,cylindrica,,,,"(Milne Edwards & Haime, 1848)",LC,,3.1,Decreasing,Global
+165908439,133474,Lobophyllia agaricia,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Lobophyllia,agaricia,,,,"(Milne Edwards & Haime, 1849)",LC,,3.1,Decreasing,Global
+165909511,133476,Madracis asperula,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Madracis,asperula,,,,"Milne Edwards & Haime, 1849",LC,,3.1,Unknown,Global
+165909854,133477,Mussismilia leptophylla,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FAVIIDAE,Mussismilia,leptophylla,,,,"(Verrill, 1868)",CR,A3c,3.1,Decreasing,Global
+165910183,133478,Hydnophora exesa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Hydnophora,exesa,,,,"(Pallas, 1766)",LC,,3.1,Decreasing,Global
+165910938,218764304,Acropora hyacinthus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,hyacinthus,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165911704,133480,Acropora natalensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,natalensis,,,,"Riegl, 1995",DD,,3.1,Unknown,Global
+165912070,133481,Acropora chesterfieldensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,chesterfieldensis,,,,"Veron & Wallace, 1984",EN,A3ce,3.1,Decreasing,Global
+165912495,133482,Alveopora spongiosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Alveopora,spongiosa,,,,"Dana, 1846",VU,A3ce,3.1,Decreasing,Global
+165913234,133483,Acropora mirabilis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,mirabilis,,,,"(Quelch, 1886)",DD,,3.1,Unknown,Global
+165913732,133484,Anomastraea irregularis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,COSCINARAEIDAE,Anomastraea,irregularis,,,,"Marenzeller, 1901",LC,,3.1,Decreasing,Global
+165914197,133485,Astreopora randalli,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Astreopora,randalli,,,,"Lamberts, 1980",EN,A3ce,3.1,Decreasing,Global
+165914709,133486,Porites horizontalata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,horizontalata,,,,"Hoffmeister, 1925",EN,A3ce,3.1,Decreasing,Global
+165915254,133487,Echinopora grandicula,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Echinopora,grandicula,,,,"Claereboudt, 2006",DD,,3.1,Unknown,Global
+165915546,133488,Pectinia africana,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Pectinia,africana,,,,"Veron, 2002",LC,,3.1,Decreasing,Global
+165915941,133489,Montipora delicatula,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,delicatula,,,,"Veron, 2000",EN,A3ce,3.1,Decreasing,Global
+165916345,133490,Sclerophyllia maxima,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Sclerophyllia,maxima,,,,"(Sheppard & Salm, 1988)",VU,B2ab(iii),3.1,Decreasing,Global
+165916731,133491,Oulophyllia levis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Oulophyllia,levis,,,,"(Nemenzo, 1959)",LC,,3.1,Decreasing,Global
+165917195,133492,Porites rus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,rus,,,,"(Forskål, 1775)",LC,,3.1,Decreasing,Global
+165917942,133493,Platygyra ryukyuensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Platygyra,ryukyuensis,,,,"Yabe & Sugiyama, 1935",LC,,3.1,Decreasing,Global
+165918560,133494,Acropora papillare,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,papillare,,,,"Latypov, 1992",EN,A3ce,3.1,Decreasing,Global
+165918994,133495,Galaxea horrescens,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,EUPHYLLIIDAE,Galaxea,horrescens,,,,"(Dana, 1846)",LC,,3.1,Decreasing,Global
+165919505,133496,Porites cylindrica,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,cylindrica,,,,"Dana, 1846",LC,,3.1,Decreasing,Global
+165920165,133497,Caulastraea echinulata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Caulastraea,echinulata,,,,"(Milne Edwards & Haime, 1849)",EN,A3ce,3.1,Decreasing,Global
+165920635,133498,Duncanopsammia peltata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,DENDROPHYLLIIDAE,Duncanopsammia,peltata,,,,"(Esper, 1790)",LC,,3.1,Decreasing,Global
+165921329,133499,Porites cocosensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,cocosensis,,,,"Wells, 1950",LC,,3.1,Decreasing,Global
+165921753,133500,Acropora kosurini,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,kosurini,,,,"Wallace, 1994",EN,A3ce,3.1,Decreasing,Global
+165922148,133501,Alveopora gigas,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Alveopora,gigas,,,,"Veron, 1985",EN,A3ce,3.1,Decreasing,Global
+165923380,133503,Fungia fungites,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Fungia,fungites,,,,"(Linneaus, 1758)",LC,,3.1,Decreasing,Global
+165924110,133504,Porites furcata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,furcata,,,,"Lamarck, 1816",LC,,3.1,Unknown,Global
+165924603,133505,Montipora taiwanensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,taiwanensis,,,,"Veron, 2000",EN,A3ce,3.1,Decreasing,Global
+165924962,133506,Cyphastrea hexasepta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Cyphastrea,hexasepta,,,,"Veron Turak & DeVantier, 2000",LC,,3.1,Decreasing,Global
+165925644,133508,Platygyra acuta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Platygyra,acuta,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165926192,133509,Podabacia motuporensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Podabacia,motuporensis,,,,"Veron, 1990",LC,,3.1,Decreasing,Global
+165926708,133510,Dipsastraea lizardensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Dipsastraea,lizardensis,,,,"(Veron & Pichon, 1977)",EN,A3ce,3.1,Decreasing,Global
+165927352,133511,Oculina patagonica,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,OCULINIDAE,Oculina,patagonica,,,,"de Angelis D'Ossat, 1908",LC,,3.1,Increasing,"Global, Mediterranean"
+165927357,133512,Porites sverdrupi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,sverdrupi,,,,"Durham, 1947",CR,A2bce,3.1,Decreasing,Global
+165927627,133513,Acropora anthocercis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,anthocercis,,,,"(Brook, 1893)",EN,A3ce,3.1,Decreasing,Global
+165928575,133515,Goniastrea ramosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Goniastrea,ramosa,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165928982,133516,Dipsastraea truncata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Dipsastraea,truncata,,,,"(Veron, 2000)",LC,,3.1,Decreasing,Global
+165929534,133517,Lithophyllon ranjithi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Lithophyllon,ranjithi,,,,"Ditlev, 2003",DD,,3.1,Unknown,Global
+165930262,133519,Mycetophyllia danaana,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FAVIIDAE,Mycetophyllia,danaana,,,,"Milne Edwards & Haime, 1849",CR,A3c,3.1,Decreasing,Global
+165930746,133520,Pavona chiriquiensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Pavona,chiriquiensis,,,,"Glynn Maté & Stemann, 2001",VU,A2bce,3.1,Decreasing,Global
+165931015,133521,Stephanocoenia intersepta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ASTROCOENIIDAE,Stephanocoenia,intersepta,,,,"(Esper, 1795)",NT,A2bce,3.1,Decreasing,Global
+165931505,133522,Helioseris cucullata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Helioseris,cucullata,,,,"(Ellis & Solander, 1786)",CR,A3c,3.1,Decreasing,Global
+165931994,133523,Alveopora fenestrata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Alveopora,fenestrata,,,,"(Lamarck, 1816)",EN,A3ce,3.1,Decreasing,Global
+165932643,133524,Anacropora pillai,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Anacropora,pillai,,,,"Veron, 2000",VU,A3ce,3.1,Decreasing,Global
+165933017,133525,Montipora monasteriata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,monasteriata,,,,"(Forskål, 1775)",VU,A3ce,3.1,Decreasing,Global
+165933739,133526,Seriatopora aculeata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Seriatopora,aculeata,,,,"Quelch, 1886",EN,A3ce,3.1,Decreasing,Global
+165934170,133528,Blastomussa merleti,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PLEROGYRIDAE,Blastomussa,merleti,,,,"(Wells, 1961)",LC,,3.1,Decreasing,Global
+165934801,133529,Horastrea indica,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,COSCINARAEIDAE,Horastrea,indica,,,,"Pichon, 1971",LC,,3.1,Decreasing,Global
+165935170,133530,Stylophora subseriata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Stylophora,subseriata,,,,"(Ehrenberg, 1834)",EN,A3ce,3.1,Decreasing,Global
+165935749,133531,Acropora palmerae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,palmerae,,,,"Wells, 1954",EN,A3ce,3.1,Decreasing,Global
+165936343,133532,Acropora verweyi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,verweyi,,,,"Veron & Wallace, 1984",EN,A3ce,3.1,Decreasing,Global
+165936978,133533,Oculina robusta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,OCULINIDAE,Oculina,robusta,,,,"Pourtalés, 1871",DD,,3.1,Unknown,Global
+165937264,133534,Pocillopora zelli,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Pocillopora,zelli,,,,"Veron, 2000",EN,A3ce,3.1,Decreasing,Global
+165937610,133535,Agaricia agaricites,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Agaricia,agaricites,,,,"(Linnaeus, 1758)",VU,A3c,3.1,Decreasing,Global
+165938129,133537,Heterocyathus alternatus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,CARYOPHYLLIIDAE,Heterocyathus,alternatus,,,,"Verrill, 1865",LC,,3.1,Decreasing,Global
+165938612,133538,Herpolitha limax,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Herpolitha,limax,,,,"(Esper, 1792)",LC,,3.1,Decreasing,Global
+165939306,133539,Leptoseris incrustans,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Leptoseris,incrustans,,,,"(Quelch, 1886)",LC,,3.1,Decreasing,Global
+165939967,133540,Goniopora paliformis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,paliformis,,,,"(Veron, 2002)",LC,,3.1,Decreasing,Global
+165940359,133541,Isopora elizabethensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Isopora,elizabethensis,,,,"Veron, 2000",DD,,3.1,Unknown,Global
+165940670,133542,Leptastrea aequalis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LEPTASTREIDAE,Leptastrea,aequalis,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165941105,133543,Porites brighami,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,brighami,,,,"Vaughan, 1907",LC,,3.1,Decreasing,Global
+165941449,133544,Madracis carmabi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Madracis,carmabi,,,,"Vermeij Diekmann & Bak, 2003",LC,,3.1,Unknown,Global
+165941741,133545,Merulina triangularis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Merulina,triangularis,,,,(Veron & Pichon 1980),LC,,3.1,Decreasing,Global
+165942238,133546,Porites latistellata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,latistellata,,,,"Quelch, 1886",LC,,3.1,Decreasing,Global
+165942828,133547,Acropora yongei,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,yongei,,,,"Veron & Wallace, 1984",EN,A3ce,3.1,Decreasing,Global
+165943420,133548,Stylocoeniella armata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ASTROCOENIIDAE,Stylocoeniella,armata,,,,"(Ehrenberg, 1834)",LC,,3.1,Decreasing,Global
+165944097,133549,Porites panamensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,panamensis,,,,"Verril, 1866",NT,A2bce,3.1,Decreasing,Global
+165944388,133550,Acropora glauca,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,glauca,,,,"(Brook, 1893)",EN,A3ce,3.1,Decreasing,Global
+165944911,133551,Lobophyllia corymbosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Lobophyllia,corymbosa,,,,"(Forskål, 1775)",VU,A3ce,3.1,Decreasing,Global
+165945595,133552,Pocillopora fungiformis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Pocillopora,fungiformis,,,,"Veron, 2000",EN,A3ce,3.1,Decreasing,Global
+165945908,133554,Echinopora fruticulosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Echinopora,fruticulosa,,,,"(Ehrenberg, 1834)",LC,,3.1,Decreasing,Global
+165946324,133555,Porites deformis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,deformis,,,,"Nemenzo, 1955",LC,,3.1,Decreasing,Global
+165946810,133556,Montipora spumosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,spumosa,,,,"(Lamarck, 1816)",EN,A3ce,3.1,Decreasing,Global
+165947495,133557,Acanthastrea brevis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Acanthastrea,brevis,,,,"Milne Edwards & Haime, 1849",LC,,3.1,Decreasing,Global
+165948083,133558,Pavona cactus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Pavona,cactus,,,,"(Forskål, 1775)",VU,A3ce,3.1,Decreasing,Global
+165948837,133559,Mycedium elephantotus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Mycedium,elephantotus,,,,"(Pallas, 1766)",LC,,3.1,Decreasing,Global
+165949527,133560,Coelastrea palauensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Coelastrea,palauensis,,,,"(Yabe & Sugiyama, 1936)",LC,,3.1,Decreasing,Global
+165950178,133561,Porites flavus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,flavus,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165950504,133562,Oxypora convoluta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Oxypora,convoluta,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165950846,133563,Montipora peltiformis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,peltiformis,,,,"Bernard, 1897",EN,A3ce,3.1,Decreasing,Global
+165951503,133564,Isophyllia rigida,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FAVIIDAE,Isophyllia,rigida,,,,"(Dana, 1848)",LC,,3.1,Unknown,Global
+165952004,133565,Lobophyllia dentata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Lobophyllia,dentata,,,,"Veron, 2000",EN,A3ce,3.1,Decreasing,Global
+165952413,133566,Homophyllia australis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Homophyllia,australis,,,,"(Milne Edwards & Haime, 1848)",VU,A3ce,3.1,Decreasing,Global
+165952872,133567,Alveopora viridis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Alveopora,viridis,,,,"Quoy & Gaimard, 1833",VU,A3ce,3.1,Decreasing,Global
+165953311,133568,Porites rugosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,rugosa,,,,"Veron & Fenner, 2000",LC,,3.1,Decreasing,Global
+165953718,133569,Dipsastraea favus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Dipsastraea,favus,,,,"(Forskål, 1775)",VU,A3ce,3.1,Decreasing,Global
+165954474,219646182,Psammocora profundacella,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PSAMMOCORIDAE,Psammocora,profundacella,,,,"Gardiner, 1898",LC,,3.1,Decreasing,Global
+165955210,133571,Platygyra carnosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Platygyra,carnosa,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165955751,133572,Porites echinulata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,echinulata,,,,"Klunzinger, 1879",LC,,3.1,Decreasing,Global
+165956187,133573,Lobophyllia rowleyensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Lobophyllia,rowleyensis,,,,"(Veron, 1985)",LC,,3.1,Decreasing,Global
+165956641,133574,Porites pukoensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,pukoensis,,,,"Vaughan, 1907",DD,,3.1,Unknown,Global
+165956941,133575,Cladocora arbuscula,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,CLADOCORIDAE,Cladocora,arbuscula,,,,"(Le Sueur, 1821)",LC,,3.1,Unknown,Global
+165957417,218764849,Acropora cerealis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,cerealis,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165958092,133577,Favites spinosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Favites,spinosa,,,,"(Klunzinger, 1879)",LC,,3.1,Decreasing,Global
+165959060,133579,Pocillopora molokensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Pocillopora,molokensis,,,,"Vaughan, 1907",VU,A3ce,3.1,Decreasing,Global
+165959800,133581,Pavona diffluens,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Pavona,diffluens,,,,"(Lamarck, 1816)",LC,,3.1,Decreasing,Global
+165960247,133582,Oxypora crassispinosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Oxypora,crassispinosa,,,,"Nemenzo, 1979",LC,,3.1,Decreasing,Global
+165960779,133583,Acropora awi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,awi,,,,"Wallace & Wolstenholme, 1998",EN,A3ce,3.1,Decreasing,Global
+165961166,133584,Porites divaricata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,divaricata,,,,"Le Sueur, 1821",LC,,3.1,Unknown,Global
+165961655,133585,Pseudosiderastrea tayamai,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,RHIZANGIIDAE,Pseudosiderastrea,tayamai,,,,"Yabe & Sugiyama, 1935",LC,,3.1,Decreasing,Global
+165962303,133586,Mussismilia braziliensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FAVIIDAE,Mussismilia,braziliensis,,,,"(Verrill, 1868)",CR,A3c,3.1,Decreasing,Global
+165962600,133587,Sandalolitha dentata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Sandalolitha,dentata,,,,"Quelch, 1884",LC,,3.1,Decreasing,Global
+165963163,133588,Euphyllia cristata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,EUPHYLLIIDAE,Euphyllia,cristata,,,,"Chevalier, 1971",LC,,3.1,Decreasing,Global
+165963739,133589,Cycloseris explanulata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Cycloseris,explanulata,,,,"(Van der Horst, 1922)",LC,,3.1,Decreasing,Global
+165964348,133590,Siderastrea savignyana,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,RHIZANGIIDAE,Siderastrea,savignyana,,,,"Milne Edwards & Haime, 1849",LC,,3.1,Decreasing,Global
+165964921,133591,Isophyllia sinuosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FAVIIDAE,Isophyllia,sinuosa,,,,"(Ellis & Solander, 1786)",LC,,3.1,Unknown,Global
+165965422,133592,Acropora exquisita,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,exquisita,,,,"Nemenzo, 1971",DD,,3.1,Unknown,Global
+165965886,133593,Goniastrea stelligera,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Goniastrea,stelligera,,,,"(Dana, 1846)",LC,,3.1,Decreasing,Global
+165966638,133594,Favia fragum,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FAVIIDAE,Favia,fragum,,,,"(Esper, 1793)",LC,,3.1,Unknown,Global
+165967260,133596,Schizoculina africana,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,OCULINIDAE,Schizoculina,africana,,,,"(Thiel, 1928)",DD,,3.1,Unknown,Global
+165967617,133597,Cantharellus doederleini,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Cantharellus,doederleini,,,,"(von Marenzeller, 1907)",LC,,3.1,Decreasing,Global
+165967972,133598,Acropora proximalis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,proximalis,,,,"Veron, 2000",EN,A3ce,3.1,Decreasing,Global
+165968337,133599,Montipora undata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,undata,,,,"Bernard, 1897",EN,A3ce,3.1,Decreasing,Global
+165968946,133600,Acropora indonesia,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,indonesia,,,,"Wallace, 1997",EN,A3ce,3.1,Decreasing,Global
+165969353,133601,Dipsastraea helianthoides,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Dipsastraea,helianthoides,,,,"(Wells, 1954)",LC,,3.1,Decreasing,Global
+165970008,213549931,Isopora togianensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Isopora,togianensis,,,,"(Wallace, 1997)",EN,A3ce,3.1,Decreasing,Global
+165970329,133604,Acropora arabensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,arabensis,,,,"Hodgson & Carpenter, 1995",EN,A3ce,3.1,Decreasing,Global
+165970711,133605,Scolymia wellsii,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FAVIIDAE,Scolymia,wellsii,,,,"Laborel, 1967",VU,B2ab(iii),3.1,Decreasing,Global
+165971191,133606,Lobophyllia recta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Lobophyllia,recta,,,,"(Dana, 1846)",LC,,3.1,Decreasing,Global
+165972520,133608,Oxypora egyptensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Oxypora,egyptensis,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165972861,133609,Echinophyllia orpheensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Echinophyllia,orpheensis,,,,"Veron & Pichon, 1980",LC,,3.1,Decreasing,Global
+165973423,133610,Porites decasepta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,decasepta,,,,"Claereboudt, 2006",DD,,3.1,Unknown,Global
+165973722,133611,Madracis senaria,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Madracis,senaria,,,,"Wells, 1974",LC,,3.1,Unknown,Global
+165974201,133613,Porites solida,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,solida,,,,"(Forskål, 1775)",LC,,3.1,Decreasing,Global
+165974960,133614,Seriatopora guttata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Seriatopora,guttata,,,,"Veron, 2002",EN,A3ce,3.1,Decreasing,Global
+165975396,133615,Bernardpora stutchburyi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Bernardpora,stutchburyi,,,,"(Wells, 1955)",LC,,3.1,Decreasing,Global
+165975949,133616,Dipsastraea matthaii,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Dipsastraea,matthaii,,,,"(Vaughan, 1918)",LC,,3.1,Decreasing,Global
+165976712,133617,Acropora jacquelineae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,jacquelineae,,,,"Wallace, 1994",VU,A3ce,3.1,Decreasing,Global
+165977116,133618,Madracis auretenra,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Madracis,auretenra,,,,"Locke Weil & Coates, 2007",LC,,3.1,Unknown,Global
+165977631,133619,Lobophyllia diminuta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Lobophyllia,diminuta,,,,"Veron, 1985",EN,A3ce,3.1,Decreasing,Global
+165978151,133620,Australogyra zelli,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Australogyra,zelli,,,,"(Veron, Pichon & Best, 1977)",LC,,3.1,Decreasing,Global
+165978585,133621,Acropora valenciennesi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,valenciennesi,,,,"(Milne Edwards, 1860)",EN,A3ce,3.1,Decreasing,Global
+165979277,133622,Montipora capitata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,capitata,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+165979810,133623,Montipora cebuensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,cebuensis,,,,"Nemenzo, 1976",EN,A3ce,3.1,Decreasing,Global
+165980294,133624,Dipsastraea faviaformis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Dipsastraea,faviaformis,,,,"(Veron, 2002)",LC,,3.1,Decreasing,Global
+165980760,133625,Porites studeri,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,studeri,,,,"Vaughan, 1907",DD,,3.1,Unknown,Global
+165981948,133628,Cyphastrea agassizi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Cyphastrea,agassizi,,,,"(Vaughan, 1907)",LC,,3.1,Decreasing,Global
+165982453,133629,Favites stylifera,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Favites,stylifera,,,,"Yabe & Sugiyama, 1937",LC,,3.1,Decreasing,Global
+165982914,133630,Favites micropentagonus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Favites,micropentagonus,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165983792,133632,Montipora vaughani,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,vaughani,,,,"Hoffmeister, 1925",DD,,3.1,Unknown,Global
+165984095,133633,Turbinaria mesenterina,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,DENDROPHYLLIIDAE,Turbinaria,mesenterina,,,,"(Lamarck, 1816)",LC,,3.1,Decreasing,Global
+165984849,133634,Goniastrea retiformis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Goniastrea,retiformis,,,,"(Lamarck, 1816)",LC,,3.1,Decreasing,Global
+165985544,133635,Montipora venosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,venosa,,,,"(Ehrenberg, 1834)",EN,A3ce,3.1,Decreasing,Global
+165986316,133636,Leptoseris gardineri,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Leptoseris,gardineri,,,,"(van der Horst, 1922)",LC,,3.1,Decreasing,Global
+165986859,133637,Pocillopora indiania,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Pocillopora,indiania,,,,"Veron, 2000",EN,A3ce,3.1,Decreasing,Global
+165987207,133638,Dipsastraea maritima,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Dipsastraea,maritima,,,,"(Nemenzo, 1971)",LC,,3.1,Decreasing,Global
+165987858,133639,Acropora pichoni,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,pichoni,,,,"Wallace, 1999",LC,,3.1,Unknown,Global
+165988289,133640,Porites monticulosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,monticulosa,,,,"Dana, 1846",LC,,3.1,Decreasing,Global
+165988916,133641,Goniopora djiboutiensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,djiboutiensis,,,,"Vaughan, 1907",LC,,3.1,Decreasing,Global
+165989615,133642,Acanthastrea hemprichii,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Acanthastrea,hemprichii,,,,"(Ehrenberg, 1834)",LC,,3.1,Decreasing,Global
+165990243,133643,Goniopora sultani,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,sultani,,,,"Veron DeVantier & Turak, 2000",LC,,3.1,Decreasing,Global
+165991415,133645,Porites somaliensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,somaliensis,,,,"Gravier, 1910",LC,,3.1,Decreasing,Global
+165991842,133646,Montipora verrucosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,verrucosa,,,,"(Lamarck, 1816)",VU,A3ce,3.1,Decreasing,Global
+165992609,133647,Acropora polystoma,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,polystoma,,,,"(Brook, 1891)",EN,A3ce,3.1,Decreasing,Global
+165993231,133648,Cyphastrea microphthalma,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Cyphastrea,microphthalma,,,,"(Lamarck, 1816)",LC,,3.1,Decreasing,Global
+165994001,219410503,Acropora abrotanoides,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,abrotanoides,,,,"(Lamarck, 1816)",EN,A3ce,3.1,Decreasing,Global
+165994710,133650,Favites paraflexuosus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Favites,paraflexuosus,,,,"Veron, 2000",LC,,3.1,Decreasing,Global
+165995266,133651,Platygyra lamellina,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Platygyra,lamellina,,,,"(Ehrenberg, 1834)",LC,,3.1,Decreasing,Global
+165995994,133652,Leptastrea transversa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LEPTASTREIDAE,Leptastrea,transversa,,,,"Klunzinger, 1879",LC,,3.1,Decreasing,Global
+165997083,133654,Favites chinensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Favites,chinensis,,,,"(Verrill, 1866)",LC,,3.1,Decreasing,Global
+165998133,133656,Echinophyllia costata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Echinophyllia,costata,,,,"Fenner & Veron, 2000",LC,,3.1,Decreasing,Global
+165998525,133657,Solenastrea bournoni,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,NOT ASSIGNED,Solenastrea,bournoni,,,,"Milne Edwards & Haime, 1849",LC,,3.1,Stable,Global
+165999492,133659,Stylophora kuehlmanni,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Stylophora,kuehlmanni,,,,"Scheer & Pillai, 1983",VU,A3ce,3.1,Decreasing,Global
+165999850,133660,Isopora cuneata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Isopora,cuneata,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+166000487,133661,Acropora echinata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,echinata,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+166001042,133662,Galaxea fascicularis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,EUPHYLLIIDAE,Galaxea,fascicularis,,,,"(Linnaeus, 1767)",LC,,3.1,Decreasing,Global
+166002271,133664,Pachyseris involuta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,NOT ASSIGNED,Pachyseris,involuta,,,,"Studer, 1878",LC,,3.1,Decreasing,Global
+166002589,133665,Goniastrea thecata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Goniastrea,thecata,,,,"Veron DeVantier & Turak, 2000",LC,,3.1,Decreasing,Global
+166002970,218761650,Acropora millepora,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,millepora,,,,"(Ehrenberg, 1834)",EN,A3ce,3.1,Decreasing,Global
+166003607,133667,Craterastrea levis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,COSCINARAEIDAE,Craterastrea,levis,,,,Head 1983,LC,,3.1,Decreasing,Global
+166003906,133668,Goniopora stokesi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,stokesi,,,,"Milne Edwards & Haime, 1851",LC,,3.1,Decreasing,Global
+166004576,133669,Cyphastrea decadia,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Cyphastrea,decadia,,,,"Moll & Best, 1984",LC,,3.1,Decreasing,Global
+166005049,133670,Acanthastrea minuta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Acanthastrea,minuta,,,,"Moll & Borel-Best, 1984",LC,,3.1,Decreasing,Global
+166005473,133671,Heteropsammia eupsammides,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,DENDROPHYLLIIDAE,Heteropsammia,eupsammides,,,,"(Gray, 1849)",DD,,3.1,Unknown,Global
+166006326,133673,Pleuractis paumotensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Pleuractis,paumotensis,,,,"(Stutchbury, 1833)",EN,A3c,3.1,Decreasing,Global
+166006972,133674,Montipora mollis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,mollis,,,,"Bernard, 1897",EN,A3ce,3.1,Decreasing,Global
+166007653,133675,Alveopora tizardi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Alveopora,tizardi,,,,"Bassett-Smith, 1890",LC,,3.1,Decreasing,Global
+166009564,133679,Heteropsammia cochlea,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,DENDROPHYLLIIDAE,Heteropsammia,cochlea,,,,"(Spengler, 1781)",LC,,3.1,Decreasing,Global
+166010213,133680,Porites astreoides,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,astreoides,,,,"Lamarck, 1816",LC,,3.1,Unknown,Global
+166011138,133682,Acropora subulata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,subulata,,,,"(Dana, 1846)",EN,A3ce,3.1,Decreasing,Global
+166011779,133683,Pectinia maxima,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Pectinia,maxima,,,,"(Moll & Best, 1984)",LC,,3.1,Decreasing,Global
+166012188,133684,Coscinaraea hahazimaensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,COSCINARAEIDAE,Coscinaraea,hahazimaensis,,,,"Yabe & Sugiyama, 1936",LC,,3.1,Decreasing,Global
+166012479,133685,Stylophora pistillata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Stylophora,pistillata,,,,"(Esper, 1797)",NT,A3ce,3.1,Decreasing,Global
+166013197,133686,Leptoseris cailleti,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Leptoseris,cailleti,,,,"(Duchassaing & Michelotti, 1864)",LC,,3.1,Unknown,Global
+166013672,133687,Echinopora forskaliana,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Echinopora,forskaliana,,,,"(Milne Edwards & Haime, 1849)",LC,,3.1,Decreasing,Global
+166014103,133688,Acropora elegans,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,elegans,,,,"(Milne Edwards & Haime, 1860)",LC,,3.1,Decreasing,Global
+166014493,133689,Anacropora reticulata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Anacropora,reticulata,,,,"Veron & Wallace, 1984",EN,A3ce,3.1,Decreasing,Global
+166014935,133690,Cyphastrea japonica,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Cyphastrea,japonica,,,,"Yabe & Sugiyama, 1932",LC,,3.1,Decreasing,Global
+166015343,133691,Pocillopora effusa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Pocillopora,effusa,,,,"Veron, 2002",DD,,3.1,Unknown,Global
+166016059,133693,Sandalolitha robusta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Sandalolitha,robusta,,,,"(Quelch, 1886)",LC,,3.1,Decreasing,Global
+166016550,133694,Physophyllia ayleni,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Physophyllia,ayleni,,,,"(Wells, 1935)",DD,,3.1,Unknown,Global
+166016989,133695,Astraeosmilia curvata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Astraeosmilia,curvata,,,,"(Wijsmann-Best, 1972)",LC,,3.1,Decreasing,Global
+166017474,133696,Montipora altasepta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,altasepta,,,,"Nemenzo, 1967",EN,A3ce,3.1,Decreasing,Global
+166017946,133697,Turbinaria reniformis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,DENDROPHYLLIIDAE,Turbinaria,reniformis,,,,"Bernard, 1896",LC,,3.1,Decreasing,Global
+166018690,133698,Acropora nana,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,nana,,,,"(Studer, 1879)",EN,A3ce,3.1,Decreasing,Global
+166019286,133699,Acropora filiformis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,filiformis,,,,"Veron, 2000",EN,B2ab(iii),3.1,Decreasing,Global
+166019596,133700,Montipora hoffmeisteri,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,hoffmeisteri,,,,"Wells, 1954",VU,A3ce,3.1,Decreasing,Global
+166020214,133702,Pavona duerdeni,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Pavona,duerdeni,,,,"Vaughan, 1907",EN,A3ce,3.1,Decreasing,Global
+166021306,195215,Desmophyllum pertusum,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,CARYOPHYLLIIDAE,Desmophyllum,pertusum,,,,"(Linnaeus, 1758)",VU,A2b,3.1,Decreasing,Global
+166021321,195218,Plerogyra eurysepta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PLEROGYRIDAE,Plerogyra,eurysepta,,,,"Nemenzo, 1960",DD,,3.1,Unknown,Global
+166021347,195222,Enallopsammia rostrata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,DENDROPHYLLIIDAE,Enallopsammia,rostrata,,,,"(Pourtalès, 1878)",LC,,3.1,Unknown,Global
+166021387,50149087,Desmophyllum dianthus,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,CARYOPHYLLIIDAE,Desmophyllum,dianthus,,,,"(Esper, 1794)",LC,,3.1,Unknown,Global
+211665305,211665303,Meandrina jacksoni,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MEANDRINIDAE,Meandrina,jacksoni,,,,"Weil & Pinzón, 2011",CR,A3c,3.1,Decreasing,Global
+211665442,211665334,Favia gravida,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FAVIIDAE,Favia,gravida,,,,"Verrill, 1868",LC,,3.1,Unknown,Global
+213319694,213319691,Colpophyllia breviserialis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FAVIIDAE,Colpophyllia,breviserialis,,,,"Milne Edwards & Haime, 1849",CR,A3c,3.1,Decreasing,Global
+213319757,213319754,Porites gabonensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,gabonensis,,,,"Gravier, 1910",DD,,3.1,Unknown,Global
+215686195,215686170,Oculina arbuscula,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,OCULINIDAE,Oculina,arbuscula,,,,"Agassiz, 1880",LC,,3.1,Unknown,Global
+218755987,218755974,Acropora capillaris,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,capillaris,,,,"(Klunzinger, 1879)",DD,,3.1,Unknown,Global
+218756129,218756059,Acropora intermedia,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,intermedia,,,,"(Brook, 1891)",EN,A3ce,3.1,Decreasing,Global
+218756167,218756142,Acropora mossambica,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,mossambica,,,,"Riegl, 1995",EN,A3ce,3.1,Decreasing,Global
+218756459,218756449,Acropora sirikitiae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,sirikitiae,,,,"Wallace, Phongsuwan & Muir, 2012",DD,,3.1,Unknown,Global
+218756509,218756506,Acropora squamata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,squamata,,,,"Latypov, 1992",DD,,3.1,Unknown,Global
+218756523,218756497,Acropora sordiensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,sordiensis,,,,"Riegl, 1995",EN,A3ce,3.1,Decreasing,Global
+218756777,218756772,Alveopora superficialis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Alveopora,superficialis,,,,"Pillai & Scheer, 1976",DD,,3.1,Unknown,Global
+218756805,218756802,Astreopora acroporina,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Astreopora,acroporina,,,,"Wallace, Turak & DeVantier, 2011",EN,B2ab(iii),3.1,Decreasing,Global
+218756817,218756814,Astreopora cenderawasih,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Astreopora,cenderawasih,,,,"Wallace, Turak & DeVantier, 2011",EN,B2ab(iii),3.1,Decreasing,Global
+218756838,218756835,Astreopora explanata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Astreopora,explanata,,,,"Veron, 1985",DD,,3.1,Unknown,Global
+218756907,218756864,Astreopora lambertsi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Astreopora,lambertsi,,,,"Moll & Best, 1984",DD,,3.1,Unknown,Global
+218757175,218757170,Blastomussa omanensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PLEROGYRIDAE,Blastomussa,omanensis,,,,"(Sheppard & Sheppard, 1991)",LC,,3.1,Decreasing,Global
+218757189,218757183,Blastomussa vivida,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PLEROGYRIDAE,Blastomussa,vivida,,,,"Benzoni, Arrigoni & Hoeksema, 2014",LC,,3.1,Decreasing,Global
+218757226,218757223,Coelastrea tenuis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Coelastrea,tenuis,,,,"Verrill, 1866",DD,,3.1,Unknown,Global
+219768047,219537746,Favites solidocolumellae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Favites,solidocolumellae,,,,"Latypov, 2006",DD,,3.1,Unknown,Global
+219768057,219536496,Favites favosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Favites,favosa,,,,"(Ellis & Solander, 1786)",DD,,3.1,Unknown,Global
+219768062,219535691,Favites melicerum,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Favites,melicerum,,,,"(Ehrenberg, 1834)",LC,,3.1,Decreasing,Global
+219768067,219535329,Cyphastrea zhongjianensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Cyphastrea,zhongjianensis,,,,"Zou, 1980",DD,,3.1,Unknown,Global
+219768072,219535297,Cyphastrea magna,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Cyphastrea,magna,,,,"Benzoni & Arrigoni, 2017",DD,,3.1,Unknown,Global
+219768088,219535194,Cyphastrea kausti,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Cyphastrea,kausti,,,,"Bouwmeester & Benzoni, 2015",LC,,3.1,Decreasing,Global
+219768179,219555536,Pectinia laxa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Pectinia,laxa,,,,"Nemenzo, 1983",DD,,3.1,Unknown,Global
+219768215,219534949,Coelastrea incrustans,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Coelastrea,incrustans,,,,"(Duncan, 1889)",DD,,3.1,Unknown,Global
+219768220,219555553,Oulophyllia wellsi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Oulophyllia,wellsi,,,,"(Ma, 1959)",LC,,3.1,Decreasing,Global
+219768231,219538684,Merulina rotunda,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Merulina,rotunda,,,,"Nemenzo, 1959",DD,,3.1,Unknown,Global
+219768241,219555671,Blastomussa loyae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PLEROGYRIDAE,Blastomussa,loyae,,,,"Head, 1978",LC,,3.1,Decreasing,Global
+219768271,219556110,Stylophora flabellata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Stylophora,flabellata,,,,"Quelch, 1886",DD,,3.1,Unknown,Global
+219768276,219555896,Pocillopora mauritiana,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Pocillopora,mauritiana,,,,"Brüggemann, 1877",DD,,3.1,Unknown,Global
+219768281,219555864,Pocillopora acuta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Pocillopora,acuta,,,,"Lamarck, 1816",EN,A3ce,3.1,Decreasing,Global
+219768286,219555893,Pocillopora brevicornis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Pocillopora,brevicornis,,,,"Lamarck, 1816",DD,,3.1,Unknown,Global
+219768291,219555890,Pocillopora bairdi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Pocillopora,bairdi,,,,"Schmidt-Roach, 2014",DD,,3.1,Unknown,Global
+219768301,219555846,Pocillopora grandis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Pocillopora,grandis,,,,"Dana, 1846",LC,,3.1,Decreasing,Global
+219768317,219556082,Seriatopora spinosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Seriatopora,spinosa,,,,"Milne Edwards, 1860",DD,,3.1,Unknown,Global
+219768333,219556079,Seriatopora octoptera,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Seriatopora,octoptera,,,,"Ehrenberg, 1834",DD,,3.1,Unknown,Global
+219768338,219645876,Goniopora pedunculata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,pedunculata,,,,"Quoy & Gaimard, 1833",LC,,3.1,Decreasing,Global
+219768343,219645937,Goniopora granulosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,granulosa,,,,"Pillai & Scheer, 1976",DD,,3.1,Unknown,Global
+219768367,219645964,Goniopora petiolata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Goniopora,petiolata,,,,"Nemenzo, 1955",DD,,3.1,Unknown,Global
+219768372,219556728,Porites hadramauti,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,hadramauti,,,,"Benzoni & Terraneo, 2019",CR,B2ab(iii),3.1,Decreasing,Global
+219768377,219556725,Porites gaimardi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,gaimardi,,,,"Milne Edwards & Haime, 1851",DD,,3.1,Unknown,Global
+219768382,219556732,Porites hawaiiensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,hawaiiensis,,,,"Vaughan, 1907",NT,B2ab(iii),3.1,Decreasing,Global
+219768424,219556705,Porites fontanesii,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,fontanesii,,,,"Benzoni & Stefani, 2012",LC,,3.1,Decreasing,Global
+219768429,219556335,Porites cribripora,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,cribripora,,,,"Dana, 1846",DD,,3.1,Unknown,Global
+219768465,219556124,Porites alveolata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,alveolata,,,,"Milne Edwards, 1860",DD,,3.1,Unknown,Global
+219768562,219556748,Porites minicoiensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,minicoiensis,,,,"Pillai, 1967",DD,,3.1,Unknown,Global
+219768567,219556745,Porites mannarensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,mannarensis,,,,"Pillai, 1967",EN,A2bce,3.1,Decreasing,Global
+219768576,219645759,Porites palmata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,palmata,,,,"Dana, 1846",DD,,3.1,Unknown,Global
+219768594,219556702,Porites farasani,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,farasani,,,,"Benzoni & Terraneo, 2019",VU,A2bce; B2ab(iii),3.1,Decreasing,Global
+219768599,219556679,Porites exserta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,exserta,,,,"Pillai, 1967",DD,,3.1,Unknown,Global
+219768604,219645765,Porites superfusa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,superfusa,,,,"Gardiner, 1898",EN,A3ce,3.1,Decreasing,Global
+219768609,219645763,Porites randalli,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PORITIDAE,Porites,randalli,,,,"Forsman & Birkeland, 2009",EN,B2ab(iii),3.1,Decreasing,Global
+219768614,219646107,Psammocora eldredgei,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PSAMMOCORIDAE,Psammocora,eldredgei,,,,"Randall, 2015",DD,,3.1,Unknown,Global
+219768622,219646681,Pseudosiderastrea formosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,RHIZANGIIDAE,Pseudosiderastrea,formosa,,,,"Pichon, Chuang & Chen, 2012",DD,,3.1,Unknown,Global
+219803082,219803038,Echinophyllia hirsuta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Echinophyllia,hirsuta,,,,"Nemenzo, 1979",DD,,3.1,Unknown,Global
+219836613,219372935,Pleuractis alta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Pleuractis,alta,,,,"(Nemenzo, 1983)",DD,,3.1,Unknown,Global
+219836618,219362305,Turbinaria cylindrica,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,DENDROPHYLLIIDAE,Turbinaria,cylindrica,,,,"Nemenzo, 1960",DD,,3.1,Unknown,Global
+219836623,219360406,Montipora ehrenbergii,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,ehrenbergii,,,,"Verrill, 1872",DD,,3.1,Unknown,Global
+219836628,219405448,Lobophyllia sinuosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Lobophyllia,sinuosa,,,,"(Quoy & Gaimard, 1833)",DD,,3.1,Unknown,Global
+219836633,219360420,Montipora explanata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,explanata,,,,"Brüggemann, 1879",DD,,3.1,Unknown,Global
+219836638,219362504,Euphyllia baliensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,EUPHYLLIIDAE,Euphyllia,baliensis,,,,"Turak, DeVantier and Erdmann, 2012",EN,"B1ab(iii,v)+2ab(iii,v)",3.1,Decreasing,Global
+219836643,219406091,Sclerophyllia margariticola,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Sclerophyllia,margariticola,,,,"Klunzinger, 1879",LC,,3.1,Decreasing,Global
+219836648,219379520,Podabacia lankaensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Podabacia,lankaensis,,,,"Veron, 2000",DD,,3.1,Unknown,Global
+219836653,219379503,Podabacia kunzmanni,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Podabacia,kunzmanni,,,,"Hoeksema, 2009",DD,,3.1,Unknown,Global
+219836658,219379539,Sandalolitha boucheti,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Sandalolitha,boucheti,,,,"Hoeksema, 2012",LC,,3.1,Decreasing,Global
+219836663,219379542,Echinophyllia bulbosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Echinophyllia,bulbosa,,,,"Arrigoni, Benzoni & Berumen, 2016",DD,,3.1,Unknown,Global
+219836668,218756974,Astreopora monteporina,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Astreopora,monteporina,,,,"Wallace, Turak & DeVantier, 2011",EN,A3ce; B2ab(iii),3.1,Decreasing,Global
+219836673,219361189,Montipora manauliensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,manauliensis,,,,"Pillai, 1967",DD,,3.1,Unknown,Global
+219836678,219360762,Montipora gracilis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,gracilis,,,,"Klunzinger, 1879",DD,,3.1,Unknown,Global
+219836683,219405797,Micromussa indiana,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Micromussa,indiana,,,,"Benzoni & Arrigoni, 2016",LC,,3.1,Decreasing,Global
+219836688,219360746,Montipora fragosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,fragosa,,,,"Verrill, 1869",DD,,3.1,Unknown,Global
+219836693,219360796,Montipora jonesi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,jonesi,,,,"Pillai, 1986",DD,,3.1,Unknown,Global
+219836698,219358778,Acropora eurystoma,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,eurystoma,,,,"(Klunzinger, 1879)",EN,A3ce,3.1,Decreasing,Global
+219836703,219360834,Montipora maldivensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,maldivensis,,,,"Pillai & Scheer, 1976",DD,,3.1,Unknown,Global
+219836708,219406010,Micromussa pacifica,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Micromussa,pacifica,,,,"Benzoni & Arrigoni, 2016",LC,,3.1,Decreasing,Global
+219836713,219358889,Acropora muricata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,muricata,,,,"(Linnaeus, 1758)",EN,A3ce,3.1,Decreasing,Global
+219836718,219361557,Montipora marshallensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,marshallensis,,,,"Wells, 1954",DD,,3.1,Unknown,Global
+219836723,219361627,Montipora suvadivae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,suvadivae,,,,"Pillai & Scheer, 1976",DD,,3.1,Unknown,Global
+219836728,219361603,Montipora sinuosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,sinuosa,,,,"Pillai & Scheer, 1976",DD,,3.1,Unknown,Global
+219836733,219361656,Montipora tortuosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,tortuosa,,,,"(Dana, 1846)",DD,,3.1,Unknown,Global
+219836738,219404671,Lobophyllia costata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Lobophyllia,costata,,,,"(Dana, 1846)",DD,,3.1,Unknown,Global
+219836743,219361692,Pavona diminuta,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Pavona,diminuta,,,,"Veron, 1990",DD,,3.1,Unknown,Global
+219836748,219365839,Cycloseris boschmai,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Cycloseris,boschmai,,,,"Hoeksema, 2014",LC,,3.1,Decreasing,Global
+219836753,219379763,Echinophyllia galli,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Echinophyllia,galli,,,,"Benzoni & Arrigoni, 2016",DD,,3.1,Unknown,Global
+219836758,219379838,Echinophyllia tarae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Echinophyllia,tarae,,,,"Benzoni, 2013",VU,A2bce,3.1,Decreasing,Global
+219836763,219360074,Montipora berryi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,berryi,,,,"Hoffmeister, 1925",DD,,3.1,Unknown,Global
+219836768,219360115,Montipora edwardsi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,edwardsi,,,,"Bernard, 1897",DD,,3.1,Unknown,Global
+219836773,218755947,Acropora arafura,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,arafura,,,,"Wallace, Done & Muir, 2012",DD,,3.1,Unknown,Global
+219836778,219360100,Montipora conicula,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,conicula,,,,"Wells, 1954",DD,,3.1,Unknown,Global
+219836783,219360097,Montipora carinata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Montipora,carinata,,,,"Nemenzo, 1967",EN,A3ce,3.1,Decreasing,Global
+219836788,219378635,Pleuractis gravis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FUNGIIDAE,Pleuractis,gravis,,,,"(Nemenzo, 1955)",LC,,3.1,Decreasing,Global
+219836793,219361780,Pavona divaricata,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Pavona,divaricata,,,,"(Lamarck, 1816)",LC,,3.1,Decreasing,Global
+219836798,219404791,Lobophyllia grandis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LOBOPHYLLIIDAE,Lobophyllia,grandis,,,,"Latypov, 2006",DD,,3.1,Unknown,Global
+219836810,219646684,Pachyseris inattesa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,NOT ASSIGNED,Pachyseris,inattesa,,,,"Benzoni & Terraneo, 2014",LC,,3.1,Decreasing,Global
+244936956,244933041,Enallopsammia profunda,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,DENDROPHYLLIIDAE,Enallopsammia,profunda,,,,"(Pourtalès, 1867)",NT,A2b,3.1,Decreasing,Global
+250270389,250270380,Cyphastrea salae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Cyphastrea,salae,,,,"Baird, Hoogenboom & Huang, 2017",DD,,3.1,Unknown,Global
+254315757,254257555,Plesiastrea peroni,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,PLESIASTREIDAE,Plesiastrea,peroni,,,,"Milne Edwards & Haime, 1857",LC,,3.1,Decreasing,Global
+254315767,254256661,Leptoseris kalayaanensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Leptoseris,kalayaanensis,,,,"Licuanan & Alino, 2009",NT,B2ab(iii),3.1,Decreasing,Global
+254315772,254256613,Leptoseris glabra,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Leptoseris,glabra,,,,"Dinesen, 1980",LC,,3.1,Decreasing,Global
+254315777,254254010,Leptoseris fragilis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,AGARICIIDAE,Leptoseris,fragilis,,,,"Milne Edwards & Haime, 1849",DD,,3.1,Unknown,Global
+254315782,254256760,Leptastrea gibbosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LEPTASTREIDAE,Leptastrea,gibbosa,,,,"Benzoni & Arrigoni, 2020",DD,,3.1,Unknown,Global
+254315787,254257010,Leptastrea magaloni,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,LEPTASTREIDAE,Leptastrea,magaloni,,,,"Benzoni & Arrigoni, 2020",DD,,3.1,Unknown,Global
+254315792,254253765,Acropora kenti,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,kenti,,,,"(Brook, 1892)",DD,,3.1,Unknown,Global
+254315797,254252554,Acropora bifaria,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,bifaria,,,,"(Brook, 1892)",DD,,3.1,Unknown,Global
+254315802,254251669,Acropora africana,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,africana,,,,"(Brook, 1893)",DD,,3.1,Unknown,Global
+254315807,254253943,Acropora rongoi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,rongoi,,,,"Bridge & Cowman, 2023",DD,,3.1,Unknown,Global
+254315812,254253956,Acropora tenuissima,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,tenuissima,,,,"Bonito, Bridge, Fenner & Baird, 2023",DD,,3.1,Unknown,Global
+254316966,133062,Mycetophyllia lamarckiana,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,FAVIIDAE,Mycetophyllia,lamarckiana,,,,"Milne Edwards & Haime, 1848",NT,A3c,3.1,Unknown,Global
+254871105,219409385,Acropora eibli,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,eibli,,,,"Pillai & Scheer, 1976",DD,,3.1,Unknown,Global
+255279299,133655,Acropora akajimensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,akajimensis,,,,"Veron, 1990",DD,,3.1,Unknown,Global
+255283316,132950,Acropora macrostoma,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,ACROPORIDAE,Acropora,macrostoma,,,,"(Brook, 1891)",DD,,3.1,Unknown,Global
+269630571,254257301,Astrea rotulosa,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Astrea,rotulosa,,,,"(Ellis & Solander, 1786)",LC,,3.1,Decreasing,Global
+269635056,133627,Paramontastraea peresi,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,MERULINIDAE,Paramontastraea,peresi,,,,"(Faure & Pichon, 1978)",LC,,3.1,Decreasing,Global
+269645634,133663,Madracis decactis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Madracis,decactis,,,,"(Lyman, 1859)",CR,A3c,3.1,Decreasing,Global
+269646882,133135,Madracis pharensis,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Madracis,pharensis,,,,"(Heller, 1868)",LC,,3.1,Unknown,Global
+269720727,133435,Seriatopora dendritica,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Seriatopora,dendritica,,,,"Veron, 2000",VU,A3ce,3.1,Decreasing,Global
+280384359,219555879,Pocillopora aliciae,ANIMALIA,CNIDARIA,ANTHOZOA,SCLERACTINIA,POCILLOPORIDAE,Pocillopora,aliciae,,,,"Schmidt-Roach, Miller & Andreakis, 2013",EN,A3ce; B2ab(iii),3.1,Decreasing,Global

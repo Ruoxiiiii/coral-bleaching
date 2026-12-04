@@ -1,0 +1,203 @@
+internalTaxonId,scientificName,name,language,main
+63579,Rhizopsammia wellingtoni,Wellington's Solitary Coral,English,TRUE
+63580,Tubastraea floreana,Floreana Coral,English,FALSE
+132869,Acropora florida,Branch Coral,English,TRUE
+132874,Scolymia lacera,Atlantische Pilzkoralle,German,FALSE
+132874,Scolymia lacera,Atlantic Mushroom Coral,English,TRUE
+132884,Colpophyllia natans,Boulder Brain Coral,English,TRUE
+132890,Catalaphyllia jardinei,Elegance Coral,English,TRUE
+132915,Siderastrea stellata,Coral Estrela,Portuguese,FALSE
+132915,Siderastrea stellata,Coral Estrellita del Sur,Spanish; Castilian,FALSE
+132915,Siderastrea stellata,Brazilian Starlet,English,TRUE
+132920,Echinopora ashmorensis,Hedgehog Coral,English,TRUE
+132921,Porites branneri,Coral Crustoso Azul,Spanish; Castilian,FALSE
+132921,Porites branneri,Coraux à Pores,French,FALSE
+132921,Porites branneri,Blue Crust Coral,English,TRUE
+132928,Pectinia lactuca,Lettuce Coral,English,TRUE
+132945,Porites colonensis,Honeycomb Plate Coral,English,TRUE
+132961,Oculina tenella,Oculine Délicate,French,FALSE
+132961,Oculina tenella,Delicate Ivory Bush Coral,English,TRUE
+132963,Manicina areolata,Coral Rosal,Spanish; Castilian,FALSE
+132963,Manicina areolata,Rose de corail,French,FALSE
+132963,Manicina areolata,Rose Coral,English,TRUE
+132965,Boninastrea boninensis,Merulina Coral,English,TRUE
+132970,Agaricia lamarcki,Lamarck's Sheet Coral,English,TRUE
+133006,Acropora palmata,Coral Cacho de Alce,Spanish; Castilian,FALSE
+133006,Acropora palmata,Elkhorn Coral,English,TRUE
+133027,Siderastrea radians,Coral Estrellita Chica,Spanish; Castilian,FALSE
+133027,Siderastrea radians,Petit Corail Starlette,French,FALSE
+133027,Siderastrea radians,Lesser Starlet Coral,English,TRUE
+133028,Seriatopora caliendrum,Birdsnest Coral,English,TRUE
+133037,Mycetophyllia reesi,Corail cactus à bulbes,French,FALSE
+133037,Mycetophyllia reesi,Micetocoral Liso,Spanish; Castilian,FALSE
+133037,Mycetophyllia reesi,Ridgeless Cactus Coral,English,TRUE
+133041,Pavona decussata,Cactus Coral,English,TRUE
+133047,Mycetophyllia aliciae,Corail cactus à bosses,French,FALSE
+133047,Mycetophyllia aliciae,Micetocoral Noduloso,Spanish; Castilian,FALSE
+133047,Mycetophyllia aliciae,Knobby Cactus Coral,English,TRUE
+133053,Scolymia cubensis,Artichoke Coral,English,TRUE
+133062,Mycetophyllia lamarckiana,Corail cactus ridé,French,FALSE
+133062,Mycetophyllia lamarckiana,Micetocoral Crestado,Spanish; Castilian,FALSE
+133062,Mycetophyllia lamarckiana,Ridged Cactus Coral,English,TRUE
+133063,Polyphyllia talpina,Feather Coral,English,TRUE
+133085,Balanophyllia europaea,Dent de Cochon,French,FALSE
+133085,Balanophyllia europaea,Madrepora Solitaria,Spanish; Castilian,FALSE
+133085,Balanophyllia europaea,Scarlet Coral,English,FALSE
+133085,Balanophyllia europaea,Warzenkoralle,German,FALSE
+133085,Balanophyllia europaea,Tooth Coral,English,TRUE
+133100,Agaricia undata,Agarice à spires,French,FALSE
+133100,Agaricia undata,Coral Enrollado,Spanish; Castilian,FALSE
+133100,Agaricia undata,Scroll Coral,English,TRUE
+133102,Dichocoenia stokesii,Corail Étoilé Elliptique,French,FALSE
+133102,Dichocoenia stokesii,Coral Estrella Elíptica,Spanish; Castilian,FALSE
+133102,Dichocoenia stokesii,Coral Piña,Spanish; Castilian,FALSE
+133102,Dichocoenia stokesii,Elliptical Star Coral,English,FALSE
+133102,Dichocoenia stokesii,Pineapple Coral,English,TRUE
+133107,Porites attenuata,Finger Coral,English,FALSE
+133107,Porites attenuata,Mustard Branched Coral,English,FALSE
+133107,Porites attenuata,Hump Coral,English,TRUE
+133114,Duncanopsammia axifuga,Duncan Coral,English,FALSE
+133114,Duncanopsammia axifuga,Whisker Coral,English,TRUE
+133120,Acropora latistella,Bali Shortcake,English,FALSE
+133120,Acropora latistella,Staghorn Coral,English,TRUE
+133124,Dendrogyra cylindrus,Caramujo,Spanish; Castilian,FALSE
+133124,Dendrogyra cylindrus,Corail de Pilaires,French,FALSE
+133124,Dendrogyra cylindrus,Coral Pilar,Spanish; Castilian,FALSE
+133124,Dendrogyra cylindrus,Pillar Coral,English,TRUE
+133134,Orbicella annularis,Corail-étoilé Lobé,French,FALSE
+133134,Orbicella annularis,Coral de Estrella Rocoso,Spanish; Castilian,FALSE
+133134,Orbicella annularis,Coral de Puños,Spanish; Castilian,FALSE
+133134,Orbicella annularis,Boulder Star Coral,English,TRUE
+133135,Madracis pharensis,Star Coral,English,TRUE
+133139,Isopora palifera,Catch Bowl Coral,English,TRUE
+133142,Cladocora caespitosa,Bushy Coral,English,FALSE
+133142,Cladocora caespitosa,Madrépora Mediterránea,Spanish; Castilian,FALSE
+133142,Cladocora caespitosa,Thin Tube Coral,English,FALSE
+133142,Cladocora caespitosa,Mediterranean Pillow Coral,English,TRUE
+133153,Agaricia fragilis,Agarice Fragile,French,FALSE
+133153,Agaricia fragilis,Coral Fragil,Spanish; Castilian,FALSE
+133153,Agaricia fragilis,Fragile Saucer Coral,English,TRUE
+133155,Pseudodiploria strigosa,Corail-cerveau Symétrique,French,FALSE
+133155,Pseudodiploria strigosa,Coral Cerebro,Spanish; Castilian,FALSE
+133155,Pseudodiploria strigosa,Symmetrical Brain Coral,English,TRUE
+133165,Oculina varicosa,Large Ivory Coral,English,TRUE
+133166,Halomitra pileus,Bowl Coral,English,TRUE
+133169,Stylophora mamillata,Hood Coral,English,TRUE
+133171,Coeloseris mayeri,Tombstone Coral,English,TRUE
+133176,Psammocora exesa,Wrinkle Coral,English,TRUE
+133200,Oulophyllia crispa,Intermediate Valley Coral,English,TRUE
+133212,Oculina diffusa,Diffuse Ivory Bush Coral,English,TRUE
+133217,Meandrina danae,Stony Coral,English,TRUE
+133222,Pocillopora damicornis,Corail Choufleur,French,FALSE
+133222,Pocillopora damicornis,Coral Coliflor,Spanish; Castilian,FALSE
+133222,Pocillopora damicornis,Cauliflower Coral,English,TRUE
+133224,Meandrina meandrites,Maze Coral,English,TRUE
+133226,Lobophyllia serrata,Lobed Cactus Coral,English,TRUE
+133237,Montastraea cavernosa,Coral Cavernoso Macizo,Spanish; Castilian,FALSE
+133237,Montastraea cavernosa,Fruta-pão,Portuguese,FALSE
+133237,Montastraea cavernosa,Gran Coral de Estrellas,Spanish; Castilian,FALSE
+133237,Montastraea cavernosa,Grand Corail Étoilé,French,FALSE
+133237,Montastraea cavernosa,Great Star Coral,English,FALSE
+133237,Montastraea cavernosa,Cavernous Star Coral,English,TRUE
+133253,Blastomussa wellsi,Branched Cup Coral,English,TRUE
+133255,Agaricia humilis,Lowrelief Lettuce Coral,English,TRUE
+133256,Euphyllia glabrescens,Torch Coral,English,TRUE
+133257,Diploria labyrinthiformis,Corail-cerveau de Neptune,French,FALSE
+133257,Diploria labyrinthiformis,Coral Cerebro Estriado,Spanish; Castilian,FALSE
+133257,Diploria labyrinthiformis,Grooved Brain Coral,English,TRUE
+133258,Plerogyra sinuosa,Bubble Coral,English,TRUE
+133270,Porites myrmidonensis,Hump Coral,English,TRUE
+133281,Madracis formosa,Coral de Ocho Rayos,Spanish; Castilian,FALSE
+133281,Madracis formosa,Eight-ray Finger Coral,English,TRUE
+133288,Agaricia grahamae,Graham's Sheet Coral,English,TRUE
+133321,Cyphastrea ocellina,Ocellated Brain Coral,English,TRUE
+133347,Plerogyra diabolotus,Rounded Bubblegum Coral,English,TRUE
+133356,Mycetophyllia ferox,Corail cactus rugueux,French,FALSE
+133356,Mycetophyllia ferox,Micetocoral Espinoso áspero,Spanish; Castilian,FALSE
+133356,Mycetophyllia ferox,Rough Cactus Coral,English,TRUE
+133365,Goniastrea edwardsi,Lesser Star Coral,English,TRUE
+133371,Cycloseris distorta,Wedge Coral,English,FALSE
+133371,Cycloseris distorta,Distorted Mushroom Coral,English,TRUE
+133373,Orbicella faveolata,Corail-étoilé à Bosses,French,FALSE
+133373,Orbicella faveolata,Coral Estrella Montaña,Spanish; Castilian,FALSE
+133373,Orbicella faveolata,Mountainous Star Coral,English,TRUE
+133377,Pseudodiploria clivosa,Corail-cerveau Bosselé,French,FALSE
+133377,Pseudodiploria clivosa,Coral Cerebro Nudoso,Spanish; Castilian,FALSE
+133377,Pseudodiploria clivosa,Knobby Brain Coral,English,TRUE
+133381,Acropora cervicornis,Coral Cuerno de Venado,Spanish; Castilian,FALSE
+133381,Acropora cervicornis,Staghorn Coral,English,TRUE
+133389,Siderastrea siderea,Corail Starlette Massif,French,FALSE
+133389,Siderastrea siderea,Coral Estrellita Macizo,Spanish; Castilian,FALSE
+133389,Siderastrea siderea,Massive Starlet Coral,English,TRUE
+133390,Seriatopora hystrix,Thin Birdsnest Coral,English,TRUE
+133395,Porites porites,Finger Coral,English,TRUE
+133398,Pavona varians,False Brain Coral,English,FALSE
+133398,Pavona varians,Corrugated Coral,English,TRUE
+133400,Eusmilia fastigiata,Smooth Flower Coral,English,TRUE
+133419,Lobophyllia hemprichii,Largebrain Root Coral,English,TRUE
+133425,Solenastrea hyades,Knobby Star Coral,English,TRUE
+133439,Agaricia tenuifolia,Thin Leaf Lettuce Coral,English,TRUE
+133444,Oculina valenciennesi,Ivory Tree Coral,English,TRUE
+133446,Astrangia poculata,Northern Star Coral,English,TRUE
+133457,Mussa angulosa,Spiny Flower Coral,English,TRUE
+133461,Meandrina brasiliensis,Brazilian Rose Coral,English,TRUE
+133468,Platygyra daedalea,Brain Coral,English,TRUE
+133473,Merulina cylindrica,Columniform Crust Coral,English,TRUE
+133476,Madracis asperula,Pointed Pencil Coral,English,TRUE
+133503,Fungia fungites,Common Mushroom Coral,English,TRUE
+133504,Porites furcata,Branched Finger Coral,English,TRUE
+133508,Platygyra acuta,Lesser Valley Coral,English,TRUE
+133512,Porites sverdrupi,Saffron Coral,English,TRUE
+133519,Mycetophyllia danaana,Corail Cactus à Crêtes Basses,French,FALSE
+133519,Mycetophyllia danaana,Micetocoral de Poca Cresta,Spanish; Castilian,FALSE
+133519,Mycetophyllia danaana,Lowridge Cactus Coral,English,TRUE
+133521,Stephanocoenia intersepta,Corail étoile rougissant,French,FALSE
+133521,Stephanocoenia intersepta,Coral Estrella Sonrojado,Spanish; Castilian,FALSE
+133521,Stephanocoenia intersepta,Blushing Star Coral,English,TRUE
+133522,Helioseris cucullata,Sunray Lettuce Coral,English,TRUE
+133527,Mussismilia harttii,Coral-couve-flor,Portuguese,FALSE
+133527,Mussismilia harttii,Coral-vela,Portuguese,FALSE
+133527,Mussismilia harttii,Brain Coral,English,TRUE
+133533,Oculina robusta,Robust Ivory Tree Coral,English,TRUE
+133535,Agaricia agaricites,Lettuce Coral,English,TRUE
+133537,Heterocyathus alternatus,Striped Bum Coral,English,TRUE
+133551,Lobophyllia corymbosa,Brain Root Coral,English,TRUE
+133564,Isophyllia rigida,Rough Star Coral,English,TRUE
+133569,Dipsastraea favus,Head Coral,English,TRUE
+133575,Cladocora arbuscula,Tube Coral,English,TRUE
+133584,Porites divaricata,Thin Fingers Coral,English,TRUE
+133586,Mussismilia braziliensis,Coral Cérebro da Bahia,Portuguese,FALSE
+133586,Mussismilia braziliensis,Bahia Brain Coral,English,TRUE
+133591,Isophyllia sinuosa,Sinuous Cactus Coral,English,TRUE
+133594,Favia fragum,Golfball Coral,English,TRUE
+133605,Scolymia wellsii,Solitary Disk Coral,English,TRUE
+133611,Madracis senaria,Coral de Seis Rayos,Spanish; Castilian,FALSE
+133611,Madracis senaria,Six-ray Star Coral,English,TRUE
+133614,Seriatopora guttata,Bush Coral,English,TRUE
+133618,Madracis auretenra,Yellow Pencil Coral,English,TRUE
+133619,Lobophyllia diminuta,Lobed Cactus Coral,English,TRUE
+133657,Solenastrea bournoni,Smooth Star Coral,English,TRUE
+133663,Madracis decactis,Coral de Diez Rayos,Spanish; Castilian,FALSE
+133663,Madracis decactis,Coral Estrela,Portuguese,FALSE
+133663,Madracis decactis,Green Cactus Coral,English,FALSE
+133663,Madracis decactis,Madrace à Dix Rayons,French,FALSE
+133663,Madracis decactis,Ten-ray Star Coral,English,TRUE
+133673,Pleuractis paumotensis,Elongate Mushroom Coral,English,TRUE
+133679,Heteropsammia cochlea,Walking Dendro,English,TRUE
+133680,Porites astreoides,Coral Mostaza,Spanish; Castilian,FALSE
+133680,Porites astreoides,Porite étoile,French,FALSE
+133680,Porites astreoides,Mustard Hill Coral,English,TRUE
+133685,Stylophora pistillata,Smooth Cauliflower Coral,English,TRUE
+133686,Leptoseris cailleti,Lacy Lettuce Coral,English,TRUE
+133693,Sandalolitha robusta,Basket Coral,English,FALSE
+133693,Sandalolitha robusta,Irregular Boomerang Coral,English,TRUE
+133701,Ctenella chagius,Chagos Brain Coral,English,TRUE
+195215,Desmophyllum pertusum,Coral de Aguas Profundas,Spanish; Castilian,FALSE
+195215,Desmophyllum pertusum,White Coral,English,TRUE
+50149087,Desmophyllum dianthus,Coral cresta de gallo,Spanish; Castilian,FALSE
+50149087,Desmophyllum dianthus,Cockscomb cup coral,English,TRUE
+50160898,Cladopsammia rolandi,Madrepora gialla coloniale,Italian,TRUE
+218756835,Astreopora explanata,Starflower Coral,English,TRUE
+218764304,Acropora hyacinthus,Brush Coral,English,TRUE
+219365839,Cycloseris boschmai,Boschma’s Mushroom Coral,English,TRUE
+254273303,Acropora humilis,Finger Coral,English,TRUE
