@@ -82,6 +82,68 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
 <script>
 {
+// ==================== TIMING CONFIG ====================
+// All timing values in one place for easy adjustment.
+// Durations are in SECONDS unless marked (ms) for milliseconds.
+
+const CONFIG = {
+  // --- THREAT WORD FORMATION ---
+  THREAT_AUTO_FORM_TIME: 10,      // Seconds before threat auto-forms if user doesn't wipe enough
+  THREAT_VISIBLE_DURATION: 10,    // Seconds word stays visible after fully formed
+  THREAT_DOTS_NEEDED_RATIO: 0.6,  // Fraction of dots needed to consider word "formed" (0.6 = 60%)
+
+  // --- DOT MOVEMENT ---
+  DOT_BASE_SPEED: 4,              // Base speed of gathering dots moving toward word
+  DOT_SPEED_BOOST: 5,             // Additional speed when close to target
+  DOT_SETTLE_DISTANCE: 6,         // How close dot must be to settle into position
+  DOT_CONVERGENCE_RATE: 0.4,      // How fast settled dots snap to exact position (0-1)
+
+  // --- WIPING INTERACTION ---
+  WIPE_SPEED_THRESHOLD: 1.5,      // Minimum cursor speed to trigger dot detachment
+  WIPE_DETACH_RATE_ZOOMED: 18,    // Detach rate when zoomed in (higher = more dots)
+  WIPE_DETACH_RATE_REEF: 12,      // Detach rate when zoomed out on reef
+
+  // --- EVENT SEQUENCE TIMING (milliseconds) ---
+  EVENT_BLEACH_DELAY: 500,        // Delay before bleaching starts after event begins
+  EVENT_THREAT_BASE_DELAY: 800,   // Initial delay before first threat queues
+  EVENT_THREAT_STAGGER: 400,      // Delay between each threat word queuing
+  EVENT_GUIDE_DELAY: 1500,        // Delay before "touch the white coral" guide appears
+  EVENT_MIN_DURATION: 2.5,        // Minimum seconds before moving to next event (seconds)
+
+  // --- INTRO/STORY TIMING (milliseconds) ---
+  INTRO_EXPLORE_GUIDE: 1500,      // "explore with your light"
+  INTRO_ZOOM_START: 3000,         // When to start zooming in
+  INTRO_SPECIES_MSG: 6000,        // "275 species of coral"
+  INTRO_FIRST_EVENT_MSG: 10000,   // "1998" message
+  INTRO_START_RECORD: 12000,      // When record phase actually begins
+
+  // --- LOW/ACTIONS PHASE TIMING (milliseconds) ---
+  LOW_LISTEN_MSG: 1000,           // "listen" message delay
+  LOW_SILENCE_MSG: 3500,          // "this is what silence sounds like"
+  LOW_RECOVERY_MSG: 7000,         // "but the algae can come back"
+  LOW_START_ACTIONS: 10000,       // When action phase starts
+
+  // --- ENDING TIMING (milliseconds) ---
+  END_ZOOM_OUT: 1000,             // Zoom out delay at end
+  END_COLOUR_MSG: 2500,           // "the colour comes back"
+  END_DEGREE_MSG: 6500,           // "every tenth of a degree"
+  END_RESTART: 12000,             // When to restart loop
+
+  // --- WORD DISPLAY ---
+  WORD_HOLD_DURATION: 1.2,        // Seconds word stays solid before dispersing
+  WORD_FADE_DURATION: 0.6,        // Seconds for word to fade out
+  ACTION_IDLE_TIMEOUT: 4,         // Seconds before "nothing comes back on its own" prompt
+  ACTION_SLOT_REUSE_DELAY: 0.8,   // Seconds before slot can show next action word
+
+  // --- UI MESSAGE DURATIONS (milliseconds) ---
+  WHISPER_SHORT: 1500,
+  WHISPER_MEDIUM: 2000,
+  WHISPER_LONG: 3000,
+  WHISPER_EXTRA: 4000,
+  GUIDE_DURATION: 3000,
+};
+// ==================== END CONFIG ====================
+
 const WF="\"Space Mono\",monospace", WS="700";
 const THREATS = [["heat", 275], ["industry on the coast", 257], ["shipping", 257], ["coastal housing", 257], ["sewage & urban runoff", 257], ["storms", 256], ["recreation", 255], ["disease & predators", 255], ["industrial pollution", 255], ["tourism development", 255], ["invasive species", 255], ["air pollution", 254], ["farm runoff & sediment", 254], ["fishing & harvesting", 247], ["disease", 6], ["other climate impacts", 2]];
 const ACTIONS = [["every tenth of a degree", 275, "IPCC \u00b7 IUCN \u00b7 answers heat, listed for 275 of 275"], ["site management", 259, "IUCN action for 259 of 275 species"], ["clean water", 257, "Gove et al. 2023 \u00b7 answers sewage, 257 species"], ["protected areas", 259, "IUCN action for 259 of 275 species"], ["less runoff from the land", 254, "Gove et al. 2023 \u00b7 answers farm runoff, 254 species"], ["habitat restoration", 255, "IUCN action for 255 of 275 species"], ["let the fish come back", 247, "Gove et al. 2023 \u00b7 answers fishing, 247 species"], ["species recovery", 255, "IUCN action for 255 of 275 species"], ["gene bank", 255, "IUCN action for 255 of 275 species"], ["captive breeding", 254, "IUCN action for 254 of 275 species"], ["international agreements", 8, "IUCN action for 8 of 275 species"], ["policies & regulations", 4, "IUCN action for 4 of 275 species"], ["resource & habitat protection", 2, "IUCN action for 2 of 275 species"], ["formal education", 1, "IUCN action for 1 of 275 species"], ["awareness & communications", 1, "IUCN action for 1 of 275 species"], ["national level", 1, "IUCN action for 1 of 275 species"], ["training", 1, "IUCN action for 1 of 275 species"], ["trade management", 1, "IUCN action for 1 of 275 species"]];
@@ -168,8 +230,8 @@ function spawn(kind,label,weight,note,x,y,wait,squeeze){
   const side=Math.random()<.5?-1:1; words.push({kind,label,note,x:squeeze?(side<0?-s.w*.2:W+s.w*.2):x,y,gx:x,sq:squeeze?0:1,vx:(Math.random()-.5)*.3,size,w:s.w,h:s.h,age:0,wait:!!wait,released:!wait,ink,dots});
 }
 function tapAt(x,y){ if(phase!=="actions") return; for(const w of words) if(w.kind==="action"&&!w.released&&Math.abs(x-w.x)<w.w/2+10&&Math.abs(y-w.y)<w.h/2+10){ w.released=true; w.age=HOLD-.3; if(AC&&soundOn) chime(AC.currentTime,true); return; } }
-const HOLD=1.2;
-function wForm(w){ if(w.sq<1) return Math.min(1,w.sq*5); const warp=w.age-HOLD; return !w.released?1:warp<=0?Math.min(1,w.age*3+(w.kind==="action"?1:0)+.5):Math.max(0,1-warp/0.6); }
+const HOLD=CONFIG.WORD_HOLD_DURATION;
+function wForm(w){ if(w.sq<1) return Math.min(1,w.sq*5); const warp=w.age-HOLD; return !w.released?1:warp<=0?Math.min(1,w.age*3+(w.kind==="action"?1:0)+.5):Math.max(0,1-warp/CONFIG.WORD_FADE_DURATION); }
 function pickNear(kind,h,x,y){ let best=null,bv=-1e9; for(let k=0;k<40;k++){ const q=lensPolyps[Math.floor(Math.random()*lensPolyps.length)]; if(!q) continue;
     const ok=kind==="threat"?q.e<=h:q.e>h, d=Math.hypot(q.x+q.dx-x,q.y+q.dy-y), v=-d-(ok?0:400); if(v>bv){bv=v;best=q;} } return best; }
 function pickPolyp(kind,h){ let best=null,bv=-9; for(let k=0;k<24;k++){ const q=lensPolyps[Math.floor(Math.random()*lensPolyps.length)]; if(!q||q.x<0||q.x>W||q.y<0||q.y>H) continue;
@@ -310,15 +372,15 @@ function reelSet(lines){ reelT.innerHTML=lines.map((l,i)=>i===0?`<b>${esc(l)}</b
 function reelOff(){ reelBox.style.opacity=0; reelOn=false; }
 function reelStep(dt){ if(!reelOn) return; reelX-=dt*100; const half=reelT.scrollWidth/2; if(reelX<-half) reelX+=half; reelT.style.transform=`translateX(${reelX}px)`; }
 let ei=0, et=0;
-function startActions(){ phase="actions"; actionIdle=0; guideOn("touch or swipe a word to spread its colour",3000); said.wait=0; actionQueue=ACTIONS.slice(); slotFree=[0,0,0];
+function startActions(){ phase="actions"; actionIdle=0; guideOn("touch or swipe a word to spread its colour",CONFIG.GUIDE_DURATION); said.wait=0; actionQueue=ACTIONS.slice(); slotFree=[0,0,0];
   reelSet(["endangered and critically endangered reef-building corals · IUCN Red List"].concat(SPECIES)); }
-function startEvent(i){ ei=i; et=0; const e=EVS[i]; yearEl.textContent=e.label; whisperOn(e.label,e.title,2000); reelSet(REELS[i]);
+function startEvent(i){ ei=i; et=0; const e=EVS[i]; yearEl.textContent=e.label; whisperOn(e.label,e.title,CONFIG.WHISPER_MEDIUM); reelSet(REELS[i]);
   // First bleach coral, then queue threats to be revealed by interaction
   const targetBleach=cumFrac(i+1);
-  later(500,()=>{ bleachTo(targetBleach); if(AC&&soundOn) bleachSound(AC.currentTime); });
+  later(CONFIG.EVENT_BLEACH_DELAY,()=>{ bleachTo(targetBleach); if(AC&&soundOn) bleachSound(AC.currentTime); });
   // Queue threats as pending - revealed when user wipes over bleached coral
-  e.th.forEach((t,k)=>later(800+k*400,()=>{ if(phase==="record"&&ei===i) queueThreat(t,TW[t]); }));
-  later(1500,()=>guideOn("touch the white coral",3000)); }
+  e.th.forEach((t,k)=>later(CONFIG.EVENT_THREAT_BASE_DELAY+k*CONFIG.EVENT_THREAT_STAGGER,()=>{ if(phase==="record"&&ei===i) queueThreat(t,TW[t]); }));
+  later(CONFIG.EVENT_GUIDE_DELAY,()=>guideOn("touch the white coral",CONFIG.GUIDE_DURATION)); }
 // Queue a threat word to be revealed by interaction
 function queueThreat(label,weight){
   let size=Math.round(U*(.05+.075*Math.pow(weight/N,3)))+12, s=sample(label,size); if(s.w>W*.8){ size=Math.floor(size*W*.8/s.w); s=sample(label,size); }
@@ -330,7 +392,7 @@ function queueThreat(label,weight){
     if(ok){ bx=cx; by=cy; break; } }
   // Create target dots for this word
   const dots=s.pts.map(([ox,oy])=>({ox,oy,x:bx+ox,y:by+oy,arrived:false,ph:Math.random()*6.28}));
-  pendingThreats.push({label,weight,x:bx,y:by,w:s.w,h:s.h,dots,dotsNeeded:Math.ceil(dots.length*.6),dotsArrived:0,revealed:false,age:0,size});
+  pendingThreats.push({label,weight,x:bx,y:by,w:s.w,h:s.h,dots,dotsNeeded:Math.ceil(dots.length*CONFIG.THREAT_DOTS_NEEDED_RATIO),dotsArrived:0,revealed:false,age:0,size});
 }
 let story=0;
 function bleachTo(f){ polypsTo(f); const order=pts.slice().sort((a,b)=>b.v-a.v), n=Math.round(f*pts.length); order.forEach((p,i)=>{ p.state=i<n?"white":"colour"; p.claimed=false; p.weed=i<n?Math.min(1,f*.6):0; }); }
@@ -338,9 +400,9 @@ function cumFrac(ev){ let a=0; for(let k=0;k<ev;k++) a+=EVS[k].w; return a/EVW; 
 function jump(ch,ev){ muteCrack=T+.5; story++; timers=[]; words=[]; actionQueue=[]; fleeingAlgae=[]; gatheringDots=[]; pendingThreats=[]; said={}; clock=0; fx=W*.5; fy=floorY-H*.2; whisper.style.opacity=0; reelOff();
   if(ch===0){ restart(); return; }
   if(ch===1){ bleachTo(cumFrac(ev)); phase="record"; zoom=zoomWant=1; startEvent(ev); }
-  if(ch===2){ bleachTo(1); phase="low"; zoom=zoomWant=0; yearEl.textContent=""; whisperOn("listen","a white reef goes quiet",2000); later(2000,()=>{ zoomWant=1; whisperOn("what we can do","",1500); }); later(3000,()=>startActions()); }
-  if(ch===3){ bleachTo(1); phase="low"; zoom=zoomWant=1; yearEl.textContent=""; whisperOn("what we can do","",1500); later(500,()=>startActions()); }
-  if(ch===4){ bleachTo(.08); phase="actions"; said.end=1; zoom=zoomWant=1; yearEl.textContent=""; later(300,()=>{ zoomWant=0; }); later(1000,()=>whisperOn("the colour comes back from the inside","every tenth of a degree",4000)); later(6000,restart); } }
+  if(ch===2){ bleachTo(1); phase="low"; zoom=zoomWant=0; yearEl.textContent=""; whisperOn("listen","a white reef goes quiet",CONFIG.WHISPER_MEDIUM); later(CONFIG.WHISPER_MEDIUM,()=>{ zoomWant=1; whisperOn("what we can do","",CONFIG.WHISPER_SHORT); }); later(CONFIG.WHISPER_LONG,()=>startActions()); }
+  if(ch===3){ bleachTo(1); phase="low"; zoom=zoomWant=1; yearEl.textContent=""; whisperOn("what we can do","",CONFIG.WHISPER_SHORT); later(500,()=>startActions()); }
+  if(ch===4){ bleachTo(.08); phase="actions"; said.end=1; zoom=zoomWant=1; yearEl.textContent=""; later(300,()=>{ zoomWant=0; }); later(CONFIG.LOW_LISTEN_MSG,()=>whisperOn("the colour comes back from the inside","every tenth of a degree",CONFIG.WHISPER_EXTRA)); later(CONFIG.INTRO_SPECIES_MSG,restart); } }
 const bar=document.getElementById("bar"), pp=document.getElementById("pp");
 function chapterNow(){ return phase==="open"||phase==="intro"||phase==="healthy"?0:phase==="record"?1:phase==="low"?(zoomWant?3:2):said.end?4:3; }
 function syncBar(){ const c=chapterNow(); bar.querySelectorAll("[data-ch]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.ch===c?"true":"false"));
@@ -354,11 +416,11 @@ let timers=[], speed=1, paused=false; const YR=.8;
 function later(ms,f){ timers.push({at:T+ms/1000,f,id:story}); }
 function restart(){ story++; polypsTo(0); for(const p of pts){p.state="colour";p.claimed=false;p.weed=0;p.flash=0;} for(const q of lensPolyps) q.flash=0; words=[]; actionQueue=[]; fleeingAlgae=[]; gatheringDots=[]; pendingThreats=[]; year=Y0; clock=0; said={}; phase="healthy"; zoomWant=0; yearEl.textContent=""; reelOff();
   // ACT 1: Fall in love with the reef
-  whisperOn("a reef at night","full of colour",4000); later(1500,()=>guideOn("explore with your light",3000));
-  later(3000,()=>{ fx=W*.5; fy=floorY-H*.2; zoomWant=1; });
-  later(6000,()=>whisperOn("275 species of coral","endangered or worse",4000));
-  later(10000,()=>{ whisperOn("1998","the first global bleaching event",3000); });
-  later(12000,()=>{ phase="record"; startEvent(0); }); }
+  whisperOn("a reef at night","full of colour",CONFIG.WHISPER_EXTRA); later(CONFIG.INTRO_EXPLORE_GUIDE,()=>guideOn("explore with your light",CONFIG.GUIDE_DURATION));
+  later(CONFIG.INTRO_ZOOM_START,()=>{ fx=W*.5; fy=floorY-H*.2; zoomWant=1; });
+  later(CONFIG.INTRO_SPECIES_MSG,()=>whisperOn("275 species of coral","endangered or worse",CONFIG.WHISPER_EXTRA));
+  later(CONFIG.INTRO_FIRST_EVENT_MSG,()=>{ whisperOn("1998","the first global bleaching event",CONFIG.WHISPER_LONG); });
+  later(CONFIG.INTRO_START_RECORD,()=>{ phase="record"; startEvent(0); }); }
 
 function frame(now){ requestAnimationFrame(frame); try{ tick(now); }catch(e){ console.error(e); } }
 function tick(now){ if((innerWidth&&Math.abs(innerWidth-W)>2)||(innerHeight&&Math.abs(innerHeight-H)>2)||!pts.length) layout(); if(!W||!H) return;
@@ -367,17 +429,17 @@ function tick(now){ if((innerWidth&&Math.abs(innerWidth-W)>2)||(innerHeight&&Mat
   syncBar(); reelStep(dt);
   if(phase==="record"){ et+=dt;
     // Move to next event when all threats revealed and faded (no pending, no gathered words)
-    if(et>2.5&&pendingThreats.length===0&&!words.some(w=>w.kind==="threat")){ if(ei<EVS.length-1) startEvent(ei+1); else { phase="low"; yearEl.textContent=""; reelOff(); zoomWant=0; year=2027;
-      later(1000,()=>whisperOn("listen","",3000));
-      later(3500,()=>whisperOn("this is what silence sounds like","",3500));
-      later(7000,()=>{ zoomWant=1; whisperOn("but the algae can come back","if we act",3000); });
-      later(10000,()=>startActions()); } } }
+    if(et>CONFIG.EVENT_MIN_DURATION&&pendingThreats.length===0&&!words.some(w=>w.kind==="threat")){ if(ei<EVS.length-1) startEvent(ei+1); else { phase="low"; yearEl.textContent=""; reelOff(); zoomWant=0; year=2027;
+      later(CONFIG.LOW_LISTEN_MSG,()=>whisperOn("listen","",CONFIG.WHISPER_LONG));
+      later(CONFIG.LOW_SILENCE_MSG,()=>whisperOn("this is what silence sounds like","",CONFIG.LOW_SILENCE_MSG));
+      later(CONFIG.LOW_RECOVERY_MSG,()=>{ zoomWant=1; whisperOn("but the algae can come back","if we act",CONFIG.WHISPER_LONG); });
+      later(CONFIG.LOW_START_ACTIONS,()=>startActions()); } } }
   if(phase==="actions"){ actionIdle+=dt; if(down){ actionIdle=0; said.wait=0; }
     for(let sl=0;sl<3;sl++){ if(!actionQueue.length) break; if(T<slotFree[sl]||words.some(w=>w.slot===sl&&!w.released)) continue;
       const [l,wt,src]=actionQueue.shift(); spawn("action",l,wt,src,W/2+(sl-1)*W*.05,H*(.17+sl*.24),true); words[words.length-1].slot=sl; slotFree[sl]=T+1e9; }
-    for(const w of words) if(w.slot!=null&&w.released&&slotFree[w.slot]>T+1e8) slotFree[w.slot]=T+0.8;
-    if(actionIdle>4&&!said.wait&&words.some(w=>w.kind==="action"&&!w.released)){ said.wait=1; whisperOn("nothing comes back on its own","",2000); guideOn("touch or swipe a word to act",3000); }
-    if(!words.length&&!actionQueue.length&&!said.end){ said.end=1; reelOff(); later(1000,()=>{ zoomWant=0; }); later(2500,()=>whisperOn("the colour comes back","from the inside out",4000)); later(6500,()=>whisperOn("every tenth of a degree matters","",4000)); later(12000,restart); } }
+    for(const w of words) if(w.slot!=null&&w.released&&slotFree[w.slot]>T+1e8) slotFree[w.slot]=T+CONFIG.ACTION_SLOT_REUSE_DELAY;
+    if(actionIdle>CONFIG.ACTION_IDLE_TIMEOUT&&!said.wait&&words.some(w=>w.kind==="action"&&!w.released)){ said.wait=1; whisperOn("nothing comes back on its own","",CONFIG.WHISPER_MEDIUM); guideOn("touch or swipe a word to act",CONFIG.GUIDE_DURATION); }
+    if(!words.length&&!actionQueue.length&&!said.end){ said.end=1; reelOff(); later(CONFIG.END_ZOOM_OUT,()=>{ zoomWant=0; }); later(CONFIG.END_COLOUR_MSG,()=>whisperOn("the colour comes back","from the inside out",CONFIG.WHISPER_EXTRA)); later(CONFIG.END_DEGREE_MSG,()=>whisperOn("every tenth of a degree matters","",CONFIG.WHISPER_EXTRA)); later(CONFIG.END_RESTART,restart); } }
   zoom+=(zoomWant-zoom)*Math.min(1,dt*2.5); step(dt,h); soundStep(dt,h); draw(h); }
 
 function step(dt,h){ const k=dt*60;
@@ -430,7 +492,7 @@ function step(dt,h){ const k=dt*60;
   const svx=ptx>=0&&lastPX>=0?ptx-lastPX:0, svy=ptx>=0&&lastPX>=0?pty-lastPY:0;
   // Wiping over WHITE coral detaches white algae dots that flow to form threat words
   const cursorSpeed=Math.hypot(svx,svy);
-  if(pendingThreats.length>0&&ptx>=0&&cursorSpeed>1.5){
+  if(pendingThreats.length>0&&ptx>=0&&cursorSpeed>CONFIG.WIPE_SPEED_THRESHOLD){
     const threat=pendingThreats[0];
     // Zoomed in - detach algae from white polyps
     if(zoom>.35){
@@ -442,7 +504,7 @@ function step(dt,h){ const k=dt*60;
         for(const t of q.tent){
           for(const al of t.algae){
             if(al.gone>.5||al.detached) continue; // already leaving or detached
-            if(Math.random()>dt*18) continue; // random chance per frame
+            if(Math.random()>dt*CONFIG.WIPE_DETACH_RATE_ZOOMED) continue; // random chance per frame
             // Detach this algae dot - it will flow to threat word
             al.detached=true;
             const angle=t.a+al.o*.5, dist=q.r*(.3+al.t*.6);
@@ -458,7 +520,7 @@ function step(dt,h){ const k=dt*60;
       for(const p of pts){
         if(p.state!=="white"||p.detachedDots>=5) continue; // max 5 dots per coral point
         if(Math.hypot(p.x-ptx,p.y-pty)>20) continue;
-        if(Math.random()>dt*12) continue;
+        if(Math.random()>dt*CONFIG.WIPE_DETACH_RATE_REEF) continue;
         p.detachedDots=(p.detachedDots||0)+1;
         // Pick a random unarrived dot for even word formation
         const unarrived=threat.dots.filter(d=>!d.arrived);
@@ -472,15 +534,15 @@ function step(dt,h){ const k=dt*60;
     const g=gatheringDots[i];
     if(g.settled){
       // Settled dots snap to their target position (they ARE the word)
-      g.x+=(g.tx-g.x)*.4; g.y+=(g.ty-g.y)*.4;
+      g.x+=(g.tx-g.x)*CONFIG.DOT_CONVERGENCE_RATE; g.y+=(g.ty-g.y)*CONFIG.DOT_CONVERGENCE_RATE;
       // Remove if threat is gone
       if(!pendingThreats.includes(g.threat)) gatheringDots.splice(i,1);
       continue;
     }
     const dx=g.tx-g.x, dy=g.ty-g.y, d=Math.hypot(dx,dy)||1;
-    const spd=4+Math.max(0,1-d/80)*5; // faster movement toward word
+    const spd=CONFIG.DOT_BASE_SPEED+Math.max(0,1-d/80)*CONFIG.DOT_SPEED_BOOST; // faster movement toward word
     g.x+=dx/d*spd*k; g.y+=dy/d*spd*k;
-    if(d<6){ // close enough - settle into position (dot becomes part of the word)
+    if(d<CONFIG.DOT_SETTLE_DISTANCE){ // close enough - settle into position (dot becomes part of the word)
       g.settled=true;
       if(!g.targetDot.arrived){ g.targetDot.arrived=true; g.threat.dotsArrived++; }
       // Check if word is fully formed
@@ -493,12 +555,12 @@ function step(dt,h){ const k=dt*60;
   // Age pending threats
   for(let i=pendingThreats.length-1;i>=0;i--){
     const t=pendingThreats[i]; t.age+=dt;
-    // Auto-form after 10 seconds if user doesn't interact enough
-    if(!t.formed&&t.age>10){ t.formed=true; t.formedAt=T; for(const d of t.dots) d.arrived=true; }
+    // Auto-form after timeout if user doesn't interact enough
+    if(!t.formed&&t.age>CONFIG.THREAT_AUTO_FORM_TIME){ t.formed=true; t.formedAt=T; for(const d of t.dots) d.arrived=true; }
     // Mark when formed
     if(t.formed&&!t.formedAt) t.formedAt=T;
-    // Remove after being visible for 10 seconds (allows event to progress)
-    if(t.formed&&t.formedAt&&T-t.formedAt>10) pendingThreats.splice(i,1);
+    // Remove after being visible for set duration (allows event to progress)
+    if(t.formed&&t.formedAt&&T-t.formedAt>CONFIG.THREAT_VISIBLE_DURATION) pendingThreats.splice(i,1);
   }
   const nCr=crN; crN=0;
   for(const q of lensPolyps){
