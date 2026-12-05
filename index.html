@@ -447,7 +447,9 @@ function step(dt,h){ const k=dt*60;
             al.detached=true;
             const angle=t.a+al.o*.5, dist=q.r*(.3+al.t*.6);
             const ax=qx+Math.cos(angle)*dist, ay=qy+Math.sin(angle)*dist;
-            const targetDot=threat.dots.find(d=>!d.arrived)||threat.dots[Math.floor(Math.random()*threat.dots.length)];
+            // Pick a random unarrived dot for even word formation
+            const unarrived=threat.dots.filter(d=>!d.arrived);
+            const targetDot=unarrived.length>0?unarrived[Math.floor(Math.random()*unarrived.length)]:threat.dots[Math.floor(Math.random()*threat.dots.length)];
             gatheringDots.push({x:ax,y:ay,tx:targetDot.x,ty:targetDot.y,threat,targetDot,size:1.2+Math.random()*.6,ph:al.ph});
           }
         }
@@ -458,7 +460,9 @@ function step(dt,h){ const k=dt*60;
         if(Math.hypot(p.x-ptx,p.y-pty)>20) continue;
         if(Math.random()>dt*12) continue;
         p.detachedDots=(p.detachedDots||0)+1;
-        const targetDot=threat.dots.find(d=>!d.arrived)||threat.dots[Math.floor(Math.random()*threat.dots.length)];
+        // Pick a random unarrived dot for even word formation
+        const unarrived=threat.dots.filter(d=>!d.arrived);
+        const targetDot=unarrived.length>0?unarrived[Math.floor(Math.random()*unarrived.length)]:threat.dots[Math.floor(Math.random()*threat.dots.length)];
         gatheringDots.push({x:p.x+(Math.random()-.5)*6,y:p.y+(Math.random()-.5)*6,tx:targetDot.x,ty:targetDot.y,threat,targetDot,size:1+Math.random()*.5,ph:Math.random()*6.28});
       }
     }
@@ -466,16 +470,23 @@ function step(dt,h){ const k=dt*60;
   // Update gathering dots - white particles flowing toward threat word positions
   for(let i=gatheringDots.length-1;i>=0;i--){
     const g=gatheringDots[i];
+    if(g.settled){
+      // Settled dots snap to their target position (they ARE the word)
+      g.x+=(g.tx-g.x)*.4; g.y+=(g.ty-g.y)*.4;
+      // Remove if threat is gone
+      if(!pendingThreats.includes(g.threat)) gatheringDots.splice(i,1);
+      continue;
+    }
     const dx=g.tx-g.x, dy=g.ty-g.y, d=Math.hypot(dx,dy)||1;
-    const spd=3+Math.max(0,1-d/80)*4; // accelerate as approaching
+    const spd=4+Math.max(0,1-d/80)*5; // faster movement toward word
     g.x+=dx/d*spd*k; g.y+=dy/d*spd*k;
-    if(d<4){ // arrived at target - dot stays at this position forming the word
+    if(d<6){ // close enough - settle into position (dot becomes part of the word)
+      g.settled=true;
       if(!g.targetDot.arrived){ g.targetDot.arrived=true; g.threat.dotsArrived++; }
-      gatheringDots.splice(i,1);
       // Check if word is fully formed
       if(!g.threat.formed&&g.threat.dotsArrived>=g.threat.dotsNeeded){
-        g.threat.formed=true; g.threat.formedAt=T; // word is now complete - dots stay as the word
-        if(AC&&soundOn){ shake=.3; threatFlash=.6; bleachSound(AC.currentTime); }
+        g.threat.formed=true; g.threat.formedAt=T;
+        if(AC&&soundOn){ shake=.25; threatFlash=.5; bleachSound(AC.currentTime); }
       }
     }
   }
@@ -486,8 +497,8 @@ function step(dt,h){ const k=dt*60;
     if(!t.formed&&t.age>10){ t.formed=true; t.formedAt=T; for(const d of t.dots) d.arrived=true; }
     // Mark when formed
     if(t.formed&&!t.formedAt) t.formedAt=T;
-    // Remove after being visible for 4 seconds (allows event to progress)
-    if(t.formed&&t.formedAt&&T-t.formedAt>4) pendingThreats.splice(i,1);
+    // Remove after being visible for 10 seconds (allows event to progress)
+    if(t.formed&&t.formedAt&&T-t.formedAt>10) pendingThreats.splice(i,1);
   }
   const nCr=crN; crN=0;
   for(const q of lensPolyps){
@@ -610,30 +621,29 @@ function drawLens(lh,full){ const g=ctx; if(!full&&lensR<4) return; const tx_=tx
     // fleeing algae - colored particles escaping dying coral
     g.globalCompositeOperation="lighter";
     for(const a of fleeingAlgae){ const [r,gg,b]=a.c; g.fillStyle=`rgba(${r},${gg},${b},${a.life*.8})`; g.beginPath(); g.arc(a.x,a.y,a.size*a.life,0,6.283); g.fill(); }
-    // gathering dots - white particles flowing from bleached coral toward threat word positions
-    if(full) for(const dot of gatheringDots){
-      const tw=.6+.4*Math.sin(T*4+dot.ph);
-      // Soft glow
-      g.fillStyle=`rgba(238,244,242,${.15*tw})`; g.beginPath(); g.arc(dot.x,dot.y,dot.size*3,0,6.283); g.fill();
-      // Core dot
-      g.fillStyle=`rgba(255,255,255,${.8*tw})`; g.beginPath(); g.arc(dot.x,dot.y,dot.size,0,6.283); g.fill();
-    }
-    // Draw pending threats - dots that arrived stay as the word shape
-    if(full) for(const t of pendingThreats){
-      const progress=Math.min(1,t.dotsArrived/t.dotsNeeded);
-      for(const d of t.dots){
-        const tw=.6+.4*Math.sin(T*2.5+d.ph);
-        if(d.arrived){
-          // Arrived dots form the word - solid white, slight movement
-          const x=d.x+Math.sin(T*1.5+d.ph)*.4, y=d.y+Math.cos(T*1.2+d.ph)*.4;
-          g.fillStyle=`rgba(238,244,242,${.12*tw})`; g.beginPath(); g.arc(x,y,2.5,0,6.283); g.fill();
-          g.fillStyle=`rgba(255,255,255,${.85*tw})`; g.beginPath(); g.arc(x,y,1.2,0,6.283); g.fill();
-        } else {
-          // Not yet arrived - faint ghost showing where dots will go
-          const a=.06+progress*.08;
+    // Gathering dots ARE the word - they flow from coral and settle into letter positions
+    if(full){
+      // First draw faint ghost outlines for dots that haven't arrived yet
+      for(const t of pendingThreats){
+        const progress=Math.min(1,t.dotsArrived/t.dotsNeeded);
+        for(const d of t.dots){
+          if(d.arrived) continue; // arrived dots are drawn as gathering dots
+          const tw=.5+.5*Math.sin(T*2+d.ph);
+          const a=.04+progress*.06;
           g.fillStyle=`rgba(238,244,242,${a*tw})`;
-          g.beginPath(); g.arc(d.x,d.y,.8,0,6.283); g.fill();
+          g.beginPath(); g.arc(d.x,d.y,.7,0,6.283); g.fill();
         }
+      }
+      // Draw all gathering dots (moving and settled) - they form the word
+      for(const dot of gatheringDots){
+        const tw=.65+.35*Math.sin(T*3+dot.ph);
+        // Settled dots sway gently in place, moving dots still flowing
+        const sway=dot.settled?1:.2;
+        const x=dot.x+Math.sin(T*1.2+dot.ph)*.4*sway;
+        const y=dot.y+Math.cos(T+dot.ph)*.4*sway;
+        // Brighter, larger dots for visibility
+        g.fillStyle=`rgba(238,244,242,${.18*tw})`; g.beginPath(); g.arc(x,y,3.5,0,6.283); g.fill();
+        g.fillStyle=`rgba(255,255,255,${.9*tw})`; g.beginPath(); g.arc(x,y,1.5,0,6.283); g.fill();
       }
     }
     g.globalCompositeOperation="source-over";
@@ -675,27 +685,24 @@ function draw(h){ const g=ctx, z=ez(zoom); shake=Math.max(0,shake-1/60); threatF
   if(caughtTot>0){ const r=14+Math.sqrt(caughtTot)*2.2, gl=g.createRadialGradient(tx,ty,0,tx,ty,r*2); gl.addColorStop(0,`rgba(238,244,242,${Math.min(.35,caughtTot/600)})`); gl.addColorStop(1,"rgba(238,244,242,0)"); g.globalCompositeOperation="lighter"; g.fillStyle=gl; g.beginPath(); g.arc(tx,ty,r*2,0,6.283); g.fill(); g.globalCompositeOperation="source-over"; }
   // Draw gathering dots and pending threat targets when zoomed out
   if(m<=0&&(gatheringDots.length>0||pendingThreats.length>0)){ g.globalCompositeOperation="lighter";
-    // Gathering white dots
-    for(const dot of gatheringDots){
-      const tw=.6+.4*Math.sin(T*4+dot.ph);
-      g.fillStyle=`rgba(238,244,242,${.12*tw})`; g.beginPath(); g.arc(dot.x,dot.y,dot.size*2.5,0,6.283); g.fill();
-      g.fillStyle=`rgba(255,255,255,${.75*tw})`; g.beginPath(); g.arc(dot.x,dot.y,dot.size,0,6.283); g.fill();
-    }
-    // Draw pending threats - dots form the word shape as they arrive
+    // First draw faint ghost outlines for dots that haven't arrived yet
     for(const t of pendingThreats){
       const progress=Math.min(1,t.dotsArrived/t.dotsNeeded);
       for(const d of t.dots){
-        const tw=.6+.4*Math.sin(T*2.5+d.ph);
-        if(d.arrived){
-          // Arrived dots form the word
-          const x=d.x+Math.sin(T*1.5+d.ph)*.3, y=d.y+Math.cos(T*1.2+d.ph)*.3;
-          g.fillStyle=`rgba(238,244,242,${.1*tw})`; g.beginPath(); g.arc(x,y,2,0,6.283); g.fill();
-          g.fillStyle=`rgba(255,255,255,${.8*tw})`; g.beginPath(); g.arc(x,y,1,0,6.283); g.fill();
-        } else {
-          const a=.05+progress*.06;
-          g.fillStyle=`rgba(238,244,242,${a*tw})`; g.beginPath(); g.arc(d.x,d.y,.7,0,6.283); g.fill();
-        }
+        if(d.arrived) continue;
+        const tw=.5+.5*Math.sin(T*2+d.ph);
+        const a=.03+progress*.05;
+        g.fillStyle=`rgba(238,244,242,${a*tw})`; g.beginPath(); g.arc(d.x,d.y,.6,0,6.283); g.fill();
       }
+    }
+    // Gathering dots (moving and settled) ARE the word
+    for(const dot of gatheringDots){
+      const tw=.65+.35*Math.sin(T*3+dot.ph);
+      const sway=dot.settled?1:.2;
+      const x=dot.x+Math.sin(T*1.2+dot.ph)*.3*sway;
+      const y=dot.y+Math.cos(T+dot.ph)*.3*sway;
+      g.fillStyle=`rgba(238,244,242,${.15*tw})`; g.beginPath(); g.arc(x,y,2.5,0,6.283); g.fill();
+      g.fillStyle=`rgba(255,255,255,${.85*tw})`; g.beginPath(); g.arc(x,y,1.2,0,6.283); g.fill();
     }
     g.globalCompositeOperation="source-over"; }
   if(m<=0) drawWords(); g.restore(); }
