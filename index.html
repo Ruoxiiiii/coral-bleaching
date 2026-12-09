@@ -6,6 +6,7 @@
 <title>Algae Language</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a night dive: hushed, close, grieving, then hopeful.
    IDEA: a reef at night seen by torchlight; the torch is a lens into the living coral, where you can watch the algae leave and return.
@@ -21,14 +22,34 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 #whisper{position:fixed;left:50%;top:7%;transform:translateX(-50%);z-index:2;width:min(780px,92vw);text-align:center;pointer-events:none;font-size:clamp(24px,3vw,38px);line-height:1.1;opacity:0;transition:opacity 0.6s;font-style:italic;text-shadow:0 0 16px #01050a}
 #whisper small{display:block;font-size:.55em;opacity:.75;margin-top:6px;font-style:normal}
 #guide{position:fixed;left:50%;bottom:98px;transform:translateX(-50%);z-index:2;pointer-events:none;font-size:18px;opacity:0;transition:opacity 0.5s;font-style:italic;color:rgba(233,241,239,.75);text-align:center;width:min(640px,92vw)}
-.over{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:rgba(1,5,10,.9);padding:24px;text-align:center;overflow:auto;cursor:auto}
-.over>div{max-width:600px}
-.over h1{margin:0;font-weight:300;font-size:clamp(36px,6vw,72px);line-height:1;letter-spacing:.08em;white-space:nowrap}
-.over p{font-size:clamp(16px,2.5vw,21px);opacity:.85;white-space:nowrap}
-button{font:400 22px var(--wf);background:none;color:var(--ink);border:1px solid rgba(233,241,239,.6);border-radius:999px;padding:8px 28px;min-height:44px;cursor:pointer;margin:6px}
-button:hover{background:rgba(233,241,239,.08)}
+.over{position:fixed;top:0;left:0;width:100%;height:100%;z-index:5;display:grid;place-items:center;background:#01050a;padding:24px;text-align:center;overflow:hidden;cursor:auto}
+.over>div{max-width:700px;position:relative;z-index:10}
+.over h1{margin:0;font-family:'Nunito',sans-serif;font-weight:700;font-size:clamp(42px,8vw,88px);line-height:1.1;letter-spacing:.02em;white-space:nowrap;text-transform:uppercase}
+.over p{font-family:'Nunito',sans-serif;font-size:clamp(16px,2.5vw,22px);opacity:.9;font-weight:400;line-height:1.6}
+#intro{background:#01050a;position:relative}
+.color-letter{display:inline-block;animation:colorPulse 3s ease-in-out infinite}
+.color-letter:nth-child(1){color:#FF6B9D;animation-delay:0s}
+.color-letter:nth-child(2){color:#FF8E72;animation-delay:0.1s}
+.color-letter:nth-child(3){color:#FFC145;animation-delay:0.2s}
+.color-letter:nth-child(4){color:#7ED957;animation-delay:0.3s}
+.color-letter:nth-child(5){color:#5CE1E6;animation-delay:0.4s}
+.color-letter:nth-child(6){color:#38B6FF;animation-delay:0.5s}
+.color-letter:nth-child(7){color:#CB6CE6;animation-delay:0.6s}
+.color-letter:nth-child(8){color:#FF66C4;animation-delay:0.7s}
+.color-letter:nth-child(9){color:#FF6B9D;animation-delay:0.8s}
+.color-letter:nth-child(10){color:#FF8E72;animation-delay:0.9s}
+.color-letter:nth-child(11){color:#FFC145;animation-delay:1s}
+.color-letter:nth-child(12){color:#7ED957;animation-delay:1.1s}
+.color-letter:nth-child(13){color:#5CE1E6;animation-delay:1.2s}
+@keyframes colorPulse{0%,100%{filter:brightness(1);transform:translateY(0)}50%{filter:brightness(1.3);transform:translateY(-2px)}}
+.algae-dots{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.dot{position:absolute;border-radius:50%}
+@keyframes floatUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+button{font:400 22px var(--wf);background:none;color:var(--ink);border:1px solid rgba(233,241,239,.6);border-radius:999px;padding:8px 28px;min-height:44px;cursor:pointer;margin:6px;transition:all .3s ease}
+button:hover{background:rgba(233,241,239,.15);transform:scale(1.02);box-shadow:0 4px 20px rgba(255,255,255,.1)}
 button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .quiet{border:none;text-decoration:underline;font-size:17px;opacity:.7}
+#start:hover{background:linear-gradient(135deg,rgba(255,107,157,.2),rgba(56,182,255,.2));border-color:rgba(255,255,255,.5)}
 #ctl{position:fixed;left:14px;top:14px;z-index:3;display:flex;gap:6px}
 #bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 20px);padding:6px 10px;border-radius:14px;background:rgba(2,8,14,.62);border:1px solid rgba(233,241,239,.14);opacity:.35;transition:opacity .4s}
 #bar:hover,#bar:focus-within{opacity:1}
@@ -60,13 +81,15 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 <button data-sp="1" aria-pressed="true">1×</button><button data-sp="2">2×</button><button data-sp="4">4×</button>
 </div>
 
-<section class="over" id="intro"><div>
-<h1>algae language</h1>
-<p>a night dive on a reef.</p>
-<p>a coral's colour is the algae living inside it.</p>
-<p style="font-size:17px;opacity:.65">move close to a word to hear it · hold to catch its algae · sound on</p>
-<button id="start">dive</button>
-<p><button class="quiet" data-about>about the data</button></p>
+<section class="over" id="intro">
+<div class="algae-dots" id="algaeDots"></div>
+<div>
+<h1><span class="color-letter">A</span><span class="color-letter">L</span><span class="color-letter">G</span><span class="color-letter">A</span><span class="color-letter">E</span><span class="color-letter" style="margin-right:.3em"> </span><span class="color-letter">L</span><span class="color-letter">A</span><span class="color-letter">N</span><span class="color-letter">G</span><span class="color-letter">U</span><span class="color-letter">A</span><span class="color-letter">G</span><span class="color-letter">E</span></h1>
+<p style="margin-top:1.5em">A night dive on a reef.</p>
+<p>A coral's colour is the algae living inside it.</p>
+<p style="font-size:17px;opacity:.7;margin-top:2em">Move close to a word to hear it · hold to catch its algae · sound on</p>
+<button id="start" style="margin-top:1.5em;font-family:'Nunito',sans-serif;font-weight:600;font-size:20px;padding:12px 40px;border-radius:50px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);transition:all .3s ease">dive</button>
+<p style="margin-top:1em"><button class="quiet" data-about style="font-family:'Nunito',sans-serif">about the data</button></p>
 </div></section>
 
 <section class="over hide" id="about"><div>
@@ -82,6 +105,30 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 </div></section>
 
 <script>
+// ==================== INTRO ALGAE DOTS ====================
+(function(){
+  const container = document.getElementById('algaeDots');
+  if(!container) return;
+  const colors = ['#FF6B9D','#FF8E72','#FFC145','#7ED957','#5CE1E6','#38B6FF','#CB6CE6','#FF66C4'];
+
+  for(let i = 0; i < 60; i++){
+    const dot = document.createElement('div');
+    dot.className = 'dot';
+    const size = Math.random() * 5 + 2;
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    dot.style.width = size + 'px';
+    dot.style.height = size + 'px';
+    dot.style.left = Math.random() * 100 + '%';
+    dot.style.top = Math.random() * 100 + '%';
+    dot.style.background = color;
+    dot.style.boxShadow = `0 0 ${size}px ${color}, 0 0 ${size*2}px ${color}`;
+    dot.style.animation = `floatUp ${2 + Math.random()*3}s ease-in-out infinite`;
+    dot.style.animationDelay = Math.random() * -4 + 's';
+    container.appendChild(dot);
+  }
+})();
+// ==================== END INTRO ALGAE DOTS ====================
+
 {
 // ==================== TIMING CONFIG ====================
 // All timing values in one place for easy adjustment.
