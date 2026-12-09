@@ -23,8 +23,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 #guide{position:fixed;left:50%;bottom:98px;transform:translateX(-50%);z-index:2;pointer-events:none;font-size:18px;opacity:0;transition:opacity 0.5s;font-style:italic;color:rgba(233,241,239,.75);text-align:center;width:min(640px,92vw)}
 .over{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:rgba(1,5,10,.9);padding:24px;text-align:center;overflow:auto;cursor:auto}
 .over>div{max-width:600px}
-.over h1{margin:0;font-weight:400;font-size:clamp(54px,9vw,96px);line-height:.9;font-style:italic}
-.over p{font-size:21px;opacity:.85}
+.over h1{margin:0;font-weight:300;font-size:clamp(36px,6vw,72px);line-height:1;letter-spacing:.08em;white-space:nowrap}
+.over p{font-size:clamp(16px,2.5vw,21px);opacity:.85;white-space:nowrap}
 button{font:400 22px var(--wf);background:none;color:var(--ink);border:1px solid rgba(233,241,239,.6);border-radius:999px;padding:8px 28px;min-height:44px;cursor:pointer;margin:6px}
 button:hover{background:rgba(233,241,239,.08)}
 button:focus-visible{outline:2px solid #fff;outline-offset:3px}
@@ -62,7 +62,8 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
 <section class="over" id="intro"><div>
 <h1>algae language</h1>
-<p>a night dive on a reef.<br>a coral's colour is the algae living inside it.<br>your light shows them up close.</p>
+<p>a night dive on a reef.</p>
+<p>a coral's colour is the algae living inside it.</p>
 <p style="font-size:17px;opacity:.65">move close to a word to hear it · hold to catch its algae · sound on</p>
 <button id="start">dive</button>
 <p><button class="quiet" data-about>about the data</button></p>
@@ -88,8 +89,8 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
 const CONFIG = {
   // --- THREAT WORD FORMATION ---
-  THREAT_AUTO_FORM_TIME: 10,      // Seconds before threat auto-forms if user doesn't wipe enough
-  THREAT_VISIBLE_DURATION: 10,    // Seconds word stays visible after fully formed
+  THREAT_AUTO_FORM_TIME: 6,       // Seconds before threat auto-forms if user doesn't wipe enough
+  THREAT_VISIBLE_DURATION: 18,    // Seconds word stays visible after fully formed (overlaps with next)
   THREAT_DOTS_NEEDED_RATIO: 0.6,  // Fraction of dots needed to consider word "formed" (0.6 = 60%)
 
   // --- DOT MOVEMENT ---
@@ -132,8 +133,11 @@ const CONFIG = {
   // --- WORD DISPLAY ---
   WORD_HOLD_DURATION: 1.2,        // Seconds word stays solid before dispersing
   WORD_FADE_DURATION: 0.6,        // Seconds for word to fade out
-  ACTION_IDLE_TIMEOUT: 4,         // Seconds before "nothing comes back on its own" prompt
-  ACTION_SLOT_REUSE_DELAY: 0.8,   // Seconds before slot can show next action word
+  ACTION_IDLE_TIMEOUT: 6,         // Seconds before "nothing comes back on its own" prompt
+  ACTION_SLOT_REUSE_DELAY: 2.5,   // Seconds before slot can show next action word
+  ACTION_SPAWN_STAGGER: 1.8,      // Seconds between spawning each action (allows 2-3 visible at once)
+  ACTION_HOLD_DURATION: 8,        // Seconds action word stays visible (longer than threats)
+  ACTION_FADE_DURATION: 2.5,      // Seconds for action word to fade out (slower than threats)
 
   // --- UI MESSAGE DURATIONS (milliseconds) ---
   WHISPER_SHORT: 1500,
@@ -193,8 +197,8 @@ function build(){
   motes=[]; for(let i=0;i<120;i++) motes.push({x:R()*W,y:R()*H,z:.3+R()*.7,ph:R()*6.28});
   lensPolyps=[]; const sp=Math.max(46,Math.min(W,H)/9);
   for(let y=-sp;y<H+sp;y+=sp*.86) for(let x=(Math.round(y/sp)%2?sp*.5:0)-sp;x<W+sp;x+=sp){
-    const tent=[]; for(let k=0;k<8;k++){ const algae=[]; for(let j=0;j<8;j++) algae.push({t:.2+R()*.75,o:(R()-.5)*.6,c:COL[Math.floor(R()*COL.length)],gone:0,vx:(R()-.5)*.4,vy:-.3-R()*.5,ph:R()*6.28}); tent.push({a:k/8*6.283+R()*.2,algae}); }
-    lensPolyps.push({white:false,load:0,wh:false,dx:0,dy:0,x:x+(R()-.5)*sp*.3,y:y+(R()-.5)*sp*.3,r:sp*.42,c:COL[Math.floor(R()*COL.length)],tent,ph:R()*6.28,e:R()}); }
+    const tent=[]; for(let k=0;k<8;k++){ const algae=[]; for(let j=0;j<8;j++) algae.push({t:.15+R()*.85,o:(R()-.5)*1.2,c:COL[Math.floor(R()*COL.length)],gone:0,vx:(R()-.5)*.6,vy:-.3-R()*.6,ph:R()*6.28}); tent.push({a:k/8*6.283+R()*.4,algae}); }
+    lensPolyps.push({white:false,load:0,wh:false,dx:0,dy:0,x:x+(R()-.5)*sp*.6,y:y+(R()-.5)*sp*.6,r:sp*.45,c:COL[Math.floor(R()*COL.length)],tent,ph:R()*6.28,e:R()}); }
   lensFish=[]; for(let i=0;i<26;i++) lensFish.push({x:R()*W,y:R()*H,a:R()*6.28,v:1+R(),c:COL[Math.floor(R()*COL.length)],k:R(),s:7+R()*6,ph:R()*6.28,vis:1});
 }
 function layout(){ DPR=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; U=Math.min(W,H); cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
@@ -216,22 +220,33 @@ function localHealth(x,y,r){ let c=0,n=0; for(const p of pts){ const dx=p.x-x,dy
 function sample(text,size){ const c=document.createElement("canvas"),g=c.getContext("2d"),font=`${WS} ${size}px ${WF}`; g.font=font;
   const w=Math.ceil(g.measureText(text).width)+12; c.width=w; c.height=Math.ceil(size*1.5); g.font=font; g.textBaseline="middle"; g.fillText(text,6,c.height/2);
   const d=g.getImageData(0,0,c.width,c.height).data,o=[],st=Math.max(2,Math.round(size/30)); for(let y=0;y<c.height;y+=st) for(let x=0;x<w;x+=st) if(d[(y*w+x)*4+3]>120) o.push([x-w/2,y-c.height/2]); return {pts:o,w,h:c.height}; }
-let threatScale=1, actionScale=1, colonies=[], actionQueue=[], slotFree=[0,0,0];
+let threatScale=1, actionScale=1, colonies=[], actionQueue=[], currentActionWord=null;
 function spawn(kind,label,weight,note,x,y,wait,squeeze){
-  let size=Math.round(U*(.05+.075*Math.pow(weight/N,3)))+12, s=sample(label,size); if(s.w>W*.8){ size=Math.floor(size*W*.8/s.w); s=sample(label,size); }
-  const n=Math.max(10,Math.round((kind==="threat"?threatScale:actionScale)*weight/N)), ink=[];
+  // Adjust size based on both weight AND word length - longer words get smaller font but more dots
+  const lenFactor=Math.max(.6,Math.min(1,12/label.length)); // shorter words up to 1x, longer words down to .6x
+  // Size based on weight (species count) - both threats and actions scale visibly
+  const weightFactor=kind==="action"?(.7+.6*(weight/N)):(.6+.7*(weight/N));
+  let size=Math.round(U*(.05+.075*weightFactor)*lenFactor)+12, s=sample(label,size); if(s.w>W*.8){ size=Math.floor(size*W*.8/s.w); s=sample(label,size); }
+  // More dots for longer words so they're visible longer
+  const lengthBoost=Math.max(1,label.length/10);
+  const n=Math.max(15,Math.round((kind==="threat"?threatScale:actionScale)*weight/N*lengthBoost)), ink=[];
   for(let i=0;i<n;i++){ const q=s.pts[Math.floor(Math.random()*s.pts.length)]||[0,0]; ink.push({ox:q[0]+(Math.random()-.5)*2,oy:q[1]+(Math.random()-.5)*2,x:0,y:0,vx:0,vy:0,home:null,done:false,col:COL[Math.floor(Math.random()*COL.length)],ph:Math.random()*6.28}); }
-  x=Math.max(s.w/2+12,Math.min(W-s.w/2-12,x));
-  if(kind==="threat"){ let best=null,bs=-1e9; const lo=s.h*.5+50, hi=H-s.h*.5-100;
+  // Clamp position to keep words fully on screen
+  const margin=20;
+  x=Math.max(s.w/2+margin,Math.min(W-s.w/2-margin,x));
+  y=Math.max(s.h/2+margin+50,Math.min(H-s.h/2-margin-80,y));
+  if(kind==="threat"){ let best=null,bs=-1e9; const lo=s.h*.5+60, hi=H-s.h*.5-90;
     for(let k=0;k<40;k++){ const cx=Math.max(s.w*.55+10,Math.min(W-s.w*.55-10,W*(.1+Math.random()*.8))), cy=lo+Math.random()*Math.max(1,hi-lo);
       let sc=1e9; for(const o of words){ if(o.age>HOLD+.4) continue; const ox=Math.abs((o.gx??o.x)-cx)-(o.w+s.w)/2, oy=Math.abs(o.y-cy)-(o.h+s.h)/2; sc=Math.min(sc,Math.max(ox,oy)); }
       if(sc>bs){bs=sc;best=[cx,cy];} if(sc>40) break; } x=best[0]; y=best[1]; }
   const dots=s.pts.filter((_,i)=>i%Math.max(1,Math.ceil(s.pts.length/2600))===0).map(([ox,oy])=>({ox,oy,ph:Math.random()*6.28,c:COL[Math.floor(Math.random()*COL.length)],dx:(Math.random()-.5),dy:-.2-Math.random()*.8}));
   const side=Math.random()<.5?-1:1; words.push({kind,label,note,x:squeeze?(side<0?-s.w*.2:W+s.w*.2):x,y,gx:x,sq:squeeze?0:1,vx:(Math.random()-.5)*.3,size,w:s.w,h:s.h,age:0,wait:!!wait,released:!wait,ink,dots});
 }
-function tapAt(x,y){ if(phase!=="actions") return; for(const w of words) if(w.kind==="action"&&!w.released&&Math.abs(x-w.x)<w.w/2+10&&Math.abs(y-w.y)<w.h/2+10){ w.released=true; w.age=HOLD-.3; if(AC&&soundOn) chime(AC.currentTime,true); return; } }
+function tapAt(x,y){ if(phase!=="actions") return; for(const w of words) if(w.kind==="action"&&!w.released&&Math.abs(x-w.x)<w.w/2+10&&Math.abs(y-w.y)<w.h/2+10){ w.released=true; w.age=0; if(AC&&soundOn){ wordTouchSound(AC.currentTime,true); chime(AC.currentTime,true); } return; } }
 const HOLD=CONFIG.WORD_HOLD_DURATION;
-function wForm(w){ if(w.sq<1) return Math.min(1,w.sq*5); const warp=w.age-HOLD; return !w.released?1:warp<=0?Math.min(1,w.age*3+(w.kind==="action"?1:0)+.5):Math.max(0,1-warp/CONFIG.WORD_FADE_DURATION); }
+function holdFor(w){ return w.kind==="action"?CONFIG.ACTION_HOLD_DURATION:HOLD; }
+function fadeFor(w){ return w.kind==="action"?CONFIG.ACTION_FADE_DURATION:CONFIG.WORD_FADE_DURATION; }
+function wForm(w){ if(w.sq<1) return Math.min(1,w.sq*5); const h=holdFor(w), warp=w.age-h; return !w.released?1:warp<=0?Math.min(1,w.age*3+(w.kind==="action"?1:0)+.5):Math.max(0,1-warp/fadeFor(w)); }
 function pickNear(kind,h,x,y){ let best=null,bv=-1e9; for(let k=0;k<40;k++){ const q=lensPolyps[Math.floor(Math.random()*lensPolyps.length)]; if(!q) continue;
     const ok=kind==="threat"?q.e<=h:q.e>h, d=Math.hypot(q.x+q.dx-x,q.y+q.dy-y), v=-d-(ok?0:400); if(v>bv){bv=v;best=q;} } return best; }
 function pickPolyp(kind,h){ let best=null,bv=-9; for(let k=0;k<24;k++){ const q=lensPolyps[Math.floor(Math.random()*lensPolyps.length)]; if(!q||q.x<0||q.x>W||q.y<0||q.y>H) continue;
@@ -242,7 +257,10 @@ function landOn(q,kind){ if(!q) return;
     // Spawn fleeing algae - the color leaving
     for(let i=0;i<6;i++) fleeingAlgae.push({x:q.x+q.dx,y:q.y+q.dy,vx:(Math.random()-.5)*3,vy:-1-Math.random()*2,c:q.c,life:1,size:2+Math.random()*2});
     if(AC&&soundOn) bleachSound(AC.currentTime); } }
-  else { q.load=Math.max(0,q.load-1.15); if(q.white&&q.load<PTHR*.2){ q.white=false; q.flash=1; q.cr=0; if(AC&&soundOn&&Math.random()<.2) chime(AC.currentTime,true); } else q.flash=Math.max(q.flash,.5); } }
+  else { q.load=Math.max(0,q.load-1.15); if(q.white&&q.load<PTHR*.2){ q.white=false; q.flash=1; q.cr=0;
+    // Restore algae dots when color returns
+    for(const t of q.tent) for(const al of t.algae){ al.detached=false; al.gone=0; }
+    if(AC&&soundOn&&Math.random()<.4) chime(AC.currentTime,true); } else q.flash=Math.max(q.flash,.5); } }
 function polypsTo(f){ for(const q of lensPolyps){ q.white=q.e>=1-f; q.load=q.white?PTHR:0; q.flash=0; q.cr=0; q.wh=q.white;
   for(const t of q.tent) for(const al of t.algae){ al.detached=false; al.gone=0; } }
   for(const p of pts) p.detachedDots=0; }
@@ -310,6 +328,70 @@ function bleachSound(t){
   g2.gain.setValueAtTime(0,t); g2.gain.linearRampToValueAtTime(.03,t+.01); g2.gain.exponentialRampToValueAtTime(.001,t+.35);
   o2.connect(g2); g2.connect(out); o2.start(t); o2.stop(t+.4);
 }
+let lastWipeSound=0;
+function wipeSound(t){
+  // Clear crystal crack - sharp, bright, crispy
+  if(t-lastWipeSound<.035) return; lastWipeSound=t;
+
+  const pan=AC.createStereoPanner?AC.createStereoPanner():null;
+  const out=pan||master;
+  if(pan){ pan.pan.value=Math.random()*1.4-.7; pan.connect(master); }
+
+  // Sharp initial crack - very crisp attack
+  const crackLen=Math.floor(AC.sampleRate*.015);
+  const crackBuf=AC.createBuffer(1,crackLen,AC.sampleRate);
+  const crackData=crackBuf.getChannelData(0);
+  for(let i=0;i<crackLen;i++){
+    const env=Math.exp(-i/(crackLen*.015));
+    crackData[i]=(Math.random()*2-1)*env*1.2;
+  }
+  const crack=AC.createBufferSource(); crack.buffer=crackBuf;
+  const crackHP=AC.createBiquadFilter(); crackHP.type="highpass"; crackHP.frequency.value=3500+Math.random()*1500;
+  const crackG=AC.createGain(); crackG.gain.value=.2;
+  crack.connect(crackHP); crackHP.connect(crackG); crackG.connect(out); crack.start(t);
+
+  // Crystal resonances - clear ringing tones
+  const resonances=[
+    {f:2400+Math.random()*400, dur:.12, vol:.08},
+    {f:3600+Math.random()*800, dur:.09, vol:.065},
+    {f:5200+Math.random()*1200, dur:.06, vol:.055},
+    {f:7000+Math.random()*1600, dur:.045, vol:.04},
+    {f:9000+Math.random()*2000, dur:.03, vol:.025},
+    {f:11000+Math.random()*2500, dur:.02, vol:.015}
+  ];
+  for(const res of resonances){
+    const o=AC.createOscillator(),g=AC.createGain();
+    o.type="sine"; o.frequency.setValueAtTime(res.f,t);
+    o.frequency.exponentialRampToValueAtTime(res.f*.75,t+res.dur);
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(res.vol,t+.0003);
+    g.gain.exponentialRampToValueAtTime(.00001,t+res.dur);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t+res.dur+.01);
+  }
+
+  // Crispy shimmer - bright sparkling decay
+  const shimLen=Math.floor(AC.sampleRate*.1);
+  const shimBuf=AC.createBuffer(1,shimLen,AC.sampleRate);
+  const shimData=shimBuf.getChannelData(0);
+  for(let i=0;i<shimLen;i++){
+    const env=Math.exp(-i/(shimLen*.06))*(1-i/shimLen);
+    shimData[i]=(Math.random()*2-1)*env*.35;
+  }
+  const shim=AC.createBufferSource(); shim.buffer=shimBuf;
+  const shimHP=AC.createBiquadFilter(); shimHP.type="highpass"; shimHP.frequency.value=4000;
+  const shimG=AC.createGain(); shimG.gain.value=.12;
+  shim.connect(shimHP); shimHP.connect(shimG); shimG.connect(out); shim.start(t);
+}
+function wordTouchSound(t,isAction){
+  // Sound when touching/releasing a word
+  const f=isAction?[659,784,880,1047][Math.floor(Math.random()*4)]:[440,494,523,587][Math.floor(Math.random()*4)];
+  const o=AC.createOscillator(),g=AC.createGain();
+  o.type="sine"; o.frequency.setValueAtTime(f,t); o.frequency.exponentialRampToValueAtTime(f*(isAction?1.1:.9),t+.15);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(isAction?.04:.025,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+.2);
+  const pan=AC.createStereoPanner?AC.createStereoPanner():null; const out=pan||master;
+  if(pan){ pan.pan.value=Math.random()*.6-.3; pan.connect(master); }
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+.25);
+}
 function soundStep(dt,h){ if(!AC||!soundOn) return; const t=AC.currentTime;
   const isHealthy=phase==="healthy"||phase==="open"||phase==="intro";
   const isDying=phase==="record";
@@ -372,8 +454,16 @@ function reelSet(lines){ reelT.innerHTML=lines.map((l,i)=>i===0?`<b>${esc(l)}</b
 function reelOff(){ reelBox.style.opacity=0; reelOn=false; }
 function reelStep(dt){ if(!reelOn) return; reelX-=dt*100; const half=reelT.scrollWidth/2; if(reelX<-half) reelX+=half; reelT.style.transform=`translateX(${reelX}px)`; }
 let ei=0, et=0;
-function startActions(){ phase="actions"; actionIdle=0; guideOn("touch or swipe a word to spread its colour",CONFIG.GUIDE_DURATION); said.wait=0; actionQueue=ACTIONS.slice(); slotFree=[0,0,0];
-  reelSet(["endangered and critically endangered reef-building corals · IUCN Red List"].concat(SPECIES)); }
+function startActions(){
+  phase="actions"; actionIdle=0;
+  // Clear any remaining words/state from previous phases
+  words=[]; gatheringDots=[]; pendingThreats=[];
+  // Ensure zoomed in for actions
+  zoomWant=1;
+  guideOn("touch or swipe a word to spread its colour",CONFIG.GUIDE_DURATION);
+  said.wait=0; actionQueue=ACTIONS.slice(); currentActionWord=null;
+  reelSet(["endangered and critically endangered reef-building corals · IUCN Red List"].concat(SPECIES));
+}
 function startEvent(i){ ei=i; et=0; const e=EVS[i]; yearEl.textContent=e.label; whisperOn(e.label,e.title,CONFIG.WHISPER_MEDIUM); reelSet(REELS[i]);
   // First bleach coral, then queue threats to be revealed by interaction
   const targetBleach=cumFrac(i+1);
@@ -383,21 +473,46 @@ function startEvent(i){ ei=i; et=0; const e=EVS[i]; yearEl.textContent=e.label; 
   later(CONFIG.EVENT_GUIDE_DELAY,()=>guideOn("touch the white coral",CONFIG.GUIDE_DURATION)); }
 // Queue a threat word to be revealed by interaction
 function queueThreat(label,weight){
-  let size=Math.round(U*(.05+.075*Math.pow(weight/N,3)))+12, s=sample(label,size); if(s.w>W*.8){ size=Math.floor(size*W*.8/s.w); s=sample(label,size); }
-  // Find good position
-  let bx=W/2,by=H*.4;
-  for(let k=0;k<40;k++){ const cx=W*(.15+Math.random()*.7), cy=H*(.15+Math.random()*.5);
-    let ok=true; for(const p of pendingThreats){ if(Math.abs(p.x-cx)<(p.w+s.w)/2+20&&Math.abs(p.y-cy)<(p.h+s.h)/2+20) ok=false; }
-    for(const w of words){ if(Math.abs(w.x-cx)<(w.w+s.w)/2+20&&Math.abs(w.y-cy)<(w.h+s.h)/2+20) ok=false; }
-    if(ok){ bx=cx; by=cy; break; } }
-  // Create target dots for this word
+  // Adjust size based on word length - longer words get smaller font but need more dots
+  const lenFactor=Math.max(.6,Math.min(1,12/label.length));
+  let size=Math.round(U*(.05+.075*Math.pow(weight/N,3))*lenFactor)+12, s=sample(label,size); if(s.w>W*.8){ size=Math.floor(size*W*.8/s.w); s=sample(label,size); }
+  // Find good position - keep words fully on screen with better spacing
+  const margin=30, minX=s.w/2+margin, maxX=W-s.w/2-margin, minY=s.h/2+margin+60, maxY=H-s.h/2-margin-100;
+  let bx=W/2,by=H*.4,bestScore=-1e9;
+  // Try many positions, pick the one with best separation from existing words
+  for(let k=0;k<60;k++){
+    const cx=Math.max(minX,Math.min(maxX,W*(.08+Math.random()*.84)));
+    const cy=Math.max(minY,Math.min(maxY,H*(.1+Math.random()*.6)));
+    // Calculate minimum distance to any existing word
+    let minDist=1e9;
+    for(const p of pendingThreats){
+      const dx=Math.abs(p.x-cx)-(p.w+s.w)/2;
+      const dy=Math.abs(p.y-cy)-(p.h+s.h)/2;
+      minDist=Math.min(minDist,Math.max(dx,dy));
+    }
+    for(const w of words){
+      const dx=Math.abs(w.x-cx)-(w.w+s.w)/2;
+      const dy=Math.abs(w.y-cy)-(w.h+s.h)/2;
+      minDist=Math.min(minDist,Math.max(dx,dy));
+    }
+    // Score this position - prefer larger separation
+    const score=minDist;
+    if(score>bestScore){ bestScore=score; bx=cx; by=cy; }
+    // Perfect position found
+    if(score>80) break;
+  }
+  // Clamp final position
+  bx=Math.max(minX,Math.min(maxX,bx)); by=Math.max(minY,Math.min(maxY,by));
+  // Create target dots for this word - more dots for longer words
   const dots=s.pts.map(([ox,oy])=>({ox,oy,x:bx+ox,y:by+oy,arrived:false,ph:Math.random()*6.28}));
-  pendingThreats.push({label,weight,x:bx,y:by,w:s.w,h:s.h,dots,dotsNeeded:Math.ceil(dots.length*CONFIG.THREAT_DOTS_NEEDED_RATIO),dotsArrived:0,revealed:false,age:0,size});
+  // Longer words need proportionally fewer dots to form (so they appear faster)
+  const dotsNeededRatio=Math.max(.4,CONFIG.THREAT_DOTS_NEEDED_RATIO*(12/Math.max(12,label.length)));
+  pendingThreats.push({label,weight,x:bx,y:by,w:s.w,h:s.h,dots,dotsNeeded:Math.ceil(dots.length*dotsNeededRatio),dotsArrived:0,revealed:false,age:0,size});
 }
 let story=0;
 function bleachTo(f){ polypsTo(f); const order=pts.slice().sort((a,b)=>b.v-a.v), n=Math.round(f*pts.length); order.forEach((p,i)=>{ p.state=i<n?"white":"colour"; p.claimed=false; p.weed=i<n?Math.min(1,f*.6):0; }); }
 function cumFrac(ev){ let a=0; for(let k=0;k<ev;k++) a+=EVS[k].w; return a/EVW; }
-function jump(ch,ev){ muteCrack=T+.5; story++; timers=[]; words=[]; actionQueue=[]; fleeingAlgae=[]; gatheringDots=[]; pendingThreats=[]; said={}; clock=0; fx=W*.5; fy=floorY-H*.2; whisper.style.opacity=0; reelOff();
+function jump(ch,ev){ muteCrack=T+.5; story++; timers=[]; words=[]; actionQueue=[]; currentActionWord=null; fleeingAlgae=[]; gatheringDots=[]; pendingThreats=[]; said={}; clock=0; fx=W*.5; fy=floorY-H*.2; whisper.style.opacity=0; reelOff();
   if(ch===0){ restart(); return; }
   if(ch===1){ bleachTo(cumFrac(ev)); phase="record"; zoom=zoomWant=1; startEvent(ev); }
   if(ch===2){ bleachTo(1); phase="low"; zoom=zoomWant=0; yearEl.textContent=""; whisperOn("listen","a white reef goes quiet",CONFIG.WHISPER_MEDIUM); later(CONFIG.WHISPER_MEDIUM,()=>{ zoomWant=1; whisperOn("what we can do","",CONFIG.WHISPER_SHORT); }); later(CONFIG.WHISPER_LONG,()=>startActions()); }
@@ -414,7 +529,7 @@ pp.onclick=()=>{ paused=!paused; pp.textContent=paused?"▶":"❚❚"; pp.setAtt
 addEventListener("keydown",e=>{ if(e.code==="Space"&&e.target===document.body){ e.preventDefault(); pp.click(); } });
 let timers=[], speed=1, paused=false; const YR=.8;
 function later(ms,f){ timers.push({at:T+ms/1000,f,id:story}); }
-function restart(){ story++; polypsTo(0); for(const p of pts){p.state="colour";p.claimed=false;p.weed=0;p.flash=0;} for(const q of lensPolyps) q.flash=0; words=[]; actionQueue=[]; fleeingAlgae=[]; gatheringDots=[]; pendingThreats=[]; year=Y0; clock=0; said={}; phase="healthy"; zoomWant=0; yearEl.textContent=""; reelOff();
+function restart(){ story++; polypsTo(0); for(const p of pts){p.state="colour";p.claimed=false;p.weed=0;p.flash=0;} for(const q of lensPolyps) q.flash=0; words=[]; actionQueue=[]; currentActionWord=null; fleeingAlgae=[]; gatheringDots=[]; pendingThreats=[]; year=Y0; clock=0; said={}; phase="healthy"; zoomWant=0; yearEl.textContent=""; reelOff();
   // ACT 1: Fall in love with the reef
   whisperOn("a reef at night","full of colour",CONFIG.WHISPER_EXTRA); later(CONFIG.INTRO_EXPLORE_GUIDE,()=>guideOn("explore with your light",CONFIG.GUIDE_DURATION));
   later(CONFIG.INTRO_ZOOM_START,()=>{ fx=W*.5; fy=floorY-H*.2; zoomWant=1; });
@@ -435,9 +550,25 @@ function tick(now){ if((innerWidth&&Math.abs(innerWidth-W)>2)||(innerHeight&&Mat
       later(CONFIG.LOW_RECOVERY_MSG,()=>{ zoomWant=1; whisperOn("but the algae can come back","if we act",CONFIG.WHISPER_LONG); });
       later(CONFIG.LOW_START_ACTIONS,()=>startActions()); } } }
   if(phase==="actions"){ actionIdle+=dt; if(down){ actionIdle=0; said.wait=0; }
-    for(let sl=0;sl<3;sl++){ if(!actionQueue.length) break; if(T<slotFree[sl]||words.some(w=>w.slot===sl&&!w.released)) continue;
-      const [l,wt,src]=actionQueue.shift(); spawn("action",l,wt,src,W/2+(sl-1)*W*.05,H*(.17+sl*.24),true); words[words.length-1].slot=sl; slotFree[sl]=T+1e9; }
-    for(const w of words) if(w.slot!=null&&w.released&&slotFree[w.slot]>T+1e8) slotFree[w.slot]=T+CONFIG.ACTION_SLOT_REUSE_DELAY;
+    // Spawn only ONE action at a time - wait until user clicks before showing next
+    // 6 positions with UNIQUE Y values - spread diagonally across screen
+    const positions=[
+      [W*.75,H*.12],  // top right
+      [W*.20,H*.28],  // upper left
+      [W*.80,H*.44],  // middle right
+      [W*.25,H*.58],  // middle left
+      [W*.72,H*.72],  // lower right
+      [W*.22,H*.85]   // bottom left
+    ];
+    // Only spawn new action if no unreleased action exists
+    const hasUnreleasedAction=words.some(w=>w.kind==="action"&&!w.released);
+    if(actionQueue.length&&!hasUnreleasedAction){
+      const [l,wt,src]=actionQueue.shift();
+      const idx=6-actionQueue.length;
+      const [px,py]=positions[(idx-1)%positions.length];
+      spawn("action",l,wt,src,px,py,true);
+      currentActionWord=words[words.length-1];
+    }
     if(actionIdle>CONFIG.ACTION_IDLE_TIMEOUT&&!said.wait&&words.some(w=>w.kind==="action"&&!w.released)){ said.wait=1; whisperOn("nothing comes back on its own","",CONFIG.WHISPER_MEDIUM); guideOn("touch or swipe a word to act",CONFIG.GUIDE_DURATION); }
     if(!words.length&&!actionQueue.length&&!said.end){ said.end=1; reelOff(); later(CONFIG.END_ZOOM_OUT,()=>{ zoomWant=0; }); later(CONFIG.END_COLOUR_MSG,()=>whisperOn("the colour comes back","from the inside out",CONFIG.WHISPER_EXTRA)); later(CONFIG.END_DEGREE_MSG,()=>whisperOn("every tenth of a degree matters","",CONFIG.WHISPER_EXTRA)); later(CONFIG.END_RESTART,restart); } }
   zoom+=(zoomWant-zoom)*Math.min(1,dt*2.5); step(dt,h); soundStep(dt,h); draw(h); }
@@ -454,11 +585,12 @@ function step(dt,h){ const k=dt*60;
     if(w.gathered){ words.splice(i,1); continue; } // gathered threats are handled via pendingThreats
     if(w.sq<1){ w.sq=Math.min(1,w.sq+dt*2.5); w.x+=(w.gx-w.x)*Math.min(1,dt*8); if(w.sq>=1){ w.x=w.gx; w.hit=1; if(w.kind==="threat"){ shake=Math.max(shake,.6); threatFlash=1; } } continue; }
     if(w.hit) w.hit=Math.max(0,w.hit-dt*2.5);
-    if(w.age<HOLD){ w.y=Math.max(w.h*.5+50,Math.min(H-w.h*.5-100,w.y)); w.x=Math.max(w.w*.55+10,Math.min(W-w.w*.55-10,w.x)); }
+    const wHold=holdFor(w);
+    if(w.age<wHold){ w.y=Math.max(w.h*.5+50,Math.min(H-w.h*.5-100,w.y)); w.x=Math.max(w.w*.55+10,Math.min(W-w.w*.55-10,w.x)); }
     if(w.released) w.age+=dt;
     if(!w.released){ w.y+=Math.sin(T*.8+w.size)*.15; continue; }
-    if(w.kind==="threat"){ w.x+=w.vx*k+Math.sin(T*.6+w.size)*.3; w.x=Math.max(w.w/2+8,Math.min(W-w.w/2-8,w.x)); w.y+=.08*k; }
-    const warp=w.age-HOLD; let alive=0;
+    if(w.kind==="threat"){ w.x+=w.vx*k+Math.sin(T*.6+w.size)*.3; w.x=Math.max(w.w/2+20,Math.min(W-w.w/2-20,w.x)); w.y+=.08*k; w.y=Math.max(w.h/2+60,Math.min(H-w.h/2-90,w.y)); }
+    const warp=w.age-wHold; let alive=0;
     for(const p of w.ink){ if(p.done) continue; alive++;
       if(warp<=0){ p.x=w.x+p.ox; p.y=w.y+p.oy; continue; }
       if(!p.home){ p.home=takeHome(w.kind); if(!p.home){p.done=true;continue;} const sp=w.spray; p.poly=sp?pickNear(w.kind,h,sp.x+sp.vx*(3+Math.random()*16)+(Math.random()-.5)*60,sp.y+sp.vy*(3+Math.random()*16)+(Math.random()-.5)*60):pickPolyp(w.kind,h); if(w.kind==="action") p.col=p.home.c; p.vx=(Math.random()-.5)*2+(sp?sp.vx*.35:0); p.vy=(Math.random()-.5)*2+(sp?sp.vy*.35:0); }
@@ -492,8 +624,20 @@ function step(dt,h){ const k=dt*60;
   const svx=ptx>=0&&lastPX>=0?ptx-lastPX:0, svy=ptx>=0&&lastPX>=0?pty-lastPY:0;
   // Wiping over WHITE coral detaches white algae dots that flow to form threat words
   const cursorSpeed=Math.hypot(svx,svy);
+  let wipedAny=false;
   if(pendingThreats.length>0&&ptx>=0&&cursorSpeed>CONFIG.WIPE_SPEED_THRESHOLD){
-    const threat=pendingThreats[0];
+    // Distribute dots across all pending threats, prioritizing those that need more dots
+    const pickThreat=()=>{
+      // Find threats that still need dots, prefer those with fewer arrived
+      const incomplete=pendingThreats.filter(t=>t.dotsArrived<t.dotsNeeded);
+      if(incomplete.length===0) return pendingThreats[Math.floor(Math.random()*pendingThreats.length)];
+      // Weight by how many dots still needed
+      const weights=incomplete.map(t=>t.dotsNeeded-t.dotsArrived);
+      const total=weights.reduce((a,b)=>a+b,0);
+      let r=Math.random()*total;
+      for(let i=0;i<incomplete.length;i++){ r-=weights[i]; if(r<=0) return incomplete[i]; }
+      return incomplete[0];
+    };
     // Zoomed in - detach algae from white polyps
     if(zoom>.35){
       for(const q of lensPolyps){
@@ -505,14 +649,15 @@ function step(dt,h){ const k=dt*60;
           for(const al of t.algae){
             if(al.gone>.5||al.detached) continue; // already leaving or detached
             if(Math.random()>dt*CONFIG.WIPE_DETACH_RATE_ZOOMED) continue; // random chance per frame
-            // Detach this algae dot - it will flow to threat word
-            al.detached=true;
+            // Detach this algae dot - it will flow to a threat word
+            al.detached=true; wipedAny=true;
             const angle=t.a+al.o*.5, dist=q.r*(.3+al.t*.6);
             const ax=qx+Math.cos(angle)*dist, ay=qy+Math.sin(angle)*dist;
-            // Pick a random unarrived dot for even word formation
+            // Pick a threat to send this dot to (distributes across multiple words)
+            const threat=pickThreat();
             const unarrived=threat.dots.filter(d=>!d.arrived);
             const targetDot=unarrived.length>0?unarrived[Math.floor(Math.random()*unarrived.length)]:threat.dots[Math.floor(Math.random()*threat.dots.length)];
-            gatheringDots.push({x:ax,y:ay,tx:targetDot.x,ty:targetDot.y,threat,targetDot,size:1.2+Math.random()*.6,ph:al.ph});
+            gatheringDots.push({x:ax,y:ay,tx:targetDot.x,ty:targetDot.y,threat,targetDot,size:1.2+Math.random()*.6,ph:al.ph,born:T});
           }
         }
       }
@@ -521,13 +666,16 @@ function step(dt,h){ const k=dt*60;
         if(p.state!=="white"||p.detachedDots>=5) continue; // max 5 dots per coral point
         if(Math.hypot(p.x-ptx,p.y-pty)>20) continue;
         if(Math.random()>dt*CONFIG.WIPE_DETACH_RATE_REEF) continue;
-        p.detachedDots=(p.detachedDots||0)+1;
-        // Pick a random unarrived dot for even word formation
+        p.detachedDots=(p.detachedDots||0)+1; wipedAny=true;
+        // Pick a threat to send this dot to (distributes across multiple words)
+        const threat=pickThreat();
         const unarrived=threat.dots.filter(d=>!d.arrived);
         const targetDot=unarrived.length>0?unarrived[Math.floor(Math.random()*unarrived.length)]:threat.dots[Math.floor(Math.random()*threat.dots.length)];
-        gatheringDots.push({x:p.x+(Math.random()-.5)*6,y:p.y+(Math.random()-.5)*6,tx:targetDot.x,ty:targetDot.y,threat,targetDot,size:1+Math.random()*.5,ph:Math.random()*6.28});
+        gatheringDots.push({x:p.x+(Math.random()-.5)*6,y:p.y+(Math.random()-.5)*6,tx:targetDot.x,ty:targetDot.y,threat,targetDot,size:1+Math.random()*.5,ph:Math.random()*6.28,born:T});
       }
     }
+    // Play wipe sound when algae detaches
+    if(wipedAny&&AC&&soundOn) wipeSound(AC.currentTime);
   }
   // Update gathering dots - white particles flowing toward threat word positions
   for(let i=gatheringDots.length-1;i>=0;i--){
@@ -556,7 +704,19 @@ function step(dt,h){ const k=dt*60;
   for(let i=pendingThreats.length-1;i>=0;i--){
     const t=pendingThreats[i]; t.age+=dt;
     // Auto-form after timeout if user doesn't interact enough
-    if(!t.formed&&t.age>CONFIG.THREAT_AUTO_FORM_TIME){ t.formed=true; t.formedAt=T; for(const d of t.dots) d.arrived=true; }
+    if(!t.formed&&t.age>CONFIG.THREAT_AUTO_FORM_TIME){
+      t.formed=true; t.formedAt=T;
+      // Create gathering dots at target positions so the word is visible
+      for(const d of t.dots){
+        if(!d.arrived){
+          d.arrived=true;
+          // Spawn a settled gathering dot at this position
+          gatheringDots.push({x:d.x,y:d.y,tx:d.x,ty:d.y,threat:t,targetDot:d,settled:true,size:1.2,ph:d.ph,born:T});
+        }
+      }
+      t.dotsArrived=t.dots.length;
+      if(AC&&soundOn){ shake=.25; threatFlash=.5; bleachSound(AC.currentTime); }
+    }
     // Mark when formed
     if(t.formed&&!t.formedAt) t.formedAt=T;
     // Remove after being visible for set duration (allows event to progress)
@@ -572,8 +732,10 @@ function step(dt,h){ const k=dt*60;
   caughtTot=caughtN; if(dropped){ dropped=0; shake=Math.max(shake,Math.min(.4,.1+caughtTot*.001)); }
   // swipe through a word to spread its algae where you swipe
   lastPX=ptx; lastPY=pty;
-  if(zoom>.9&&Math.hypot(svx,svy)>4) for(const w of words){ if(w.sq<1||w.age>HOLD&&w.released) continue;
-    if(Math.abs(ptx-w.x)<w.w/2&&Math.abs(pty-w.y)<w.h*.55){ if(!w.released){ w.released=true; } w.age=Math.max(w.age,HOLD); w.spray={x:ptx,y:pty,vx:svx*1.5,vy:svy*1.5};
+  if(zoom>.9&&Math.hypot(svx,svy)>4) for(const w of words){ const wHold=holdFor(w); if(w.sq<1||w.age>wHold&&w.released) continue;
+    // Actions only release on click (tapAt), NOT on swipe - skip them here
+    if(w.kind==="action"&&!w.released) continue;
+    if(Math.abs(ptx-w.x)<w.w/2&&Math.abs(pty-w.y)<w.h*.55){ const wasReleased=w.released; if(!w.released){ w.released=true; w.age=0; if(AC&&soundOn){ wordTouchSound(AC.currentTime,w.kind==="action"); if(w.kind==="action") chime(AC.currentTime,true); } } else { w.age=Math.max(w.age,wHold); } w.spray={x:ptx,y:pty,vx:svx*1.5,vy:svy*1.5};
       for(const d of w.dots){ d.dx=svx*.08+(Math.random()-.5)*1.2; d.dy=svy*.08+(Math.random()-.5)*.8; } } }
   for(const f of lensFish){ f.vis+=((f.k<h*1.05?1:0)-f.vis)*dt*.6; const sp=f.v*(f.vis<.5?2.2:.9+.3*h); f.a+=Math.sin(T*.7+f.ph)*.05; f.x+=Math.cos(f.a)*sp*k; f.y+=Math.sin(f.a)*sp*k*.6; if(f.x<-20)f.x=W+20; if(f.x>W+20)f.x=-20; if(f.y<-20)f.y=H+20; if(f.y>H+20)f.y=-20; }
 }
@@ -611,12 +773,18 @@ function drawReef(h,lit){ const g=ctx;
   for(const C of colonies) C.wh=0; for(const p of pts) if(p.state==="white") colonies[p.ci].wh++; for(const C of colonies) C.wf=C.n?C.wh/C.n:0;
   // the algae themselves: little flashing dots on living coral, still white dots on bleached
   for(const p of pts){ const dx=p.x-tx,dy=p.y-ty, near=Math.max(0,1-Math.hypot(dx,dy)/(lensR*2.4)), night=.5+.5*near;
+    // Push algae away from threat words - create dark space around text
+    let wordFade=1;
+    for(const w of words){ if(w.kind!=="threat"||w.age>HOLD+1) continue;
+      const wd=Math.hypot(p.x-w.x,p.y-w.y), wrad=Math.max(w.w,w.h)*.7;
+      if(wd<wrad){ wordFade=Math.min(wordFade,Math.max(0,wd/wrad)); } }
+    if(wordFade<.1) continue; // skip dots inside word area
     const white=p.state==="white", sway=Math.sin(T*1.2+p.ph+p.y*.02)*(white?.15:1.2)*p.e;
-    if(white){ g.fillStyle=`rgba(238,244,242,${.55*night})`; g.fillRect(p.x+sway-.6,p.y-.6,1.3,1.3); continue; }
-    const wf=colonies[p.ci].wf, tw=.5+.5*Math.sin(T*(2+p.ph)+p.ph*3), a=(.45+.55*tw*tw)*night*(1-.45*wf), c=mix(p.c,[238,244,242],wf*.5);
+    if(white){ g.fillStyle=`rgba(238,244,242,${.55*night*wordFade})`; g.fillRect(p.x+sway-.6,p.y-.6,1.3,1.3); continue; }
+    const wf=colonies[p.ci].wf, tw=.5+.5*Math.sin(T*(2+p.ph)+p.ph*3), a=(.45+.55*tw*tw)*night*(1-.45*wf)*wordFade, c=mix(p.c,[238,244,242],wf*.5);
     g.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${a*.25})`; g.beginPath(); g.arc(p.x+sway,p.y,p.s*1.9*(1-.3*wf),0,6.283); g.fill();
     g.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${a})`; g.fillRect(p.x+sway-p.s*.55,p.y-p.s*.55,p.s+.6,p.s+.6);
-    if(tw>.97){ g.fillStyle=`rgba(255,255,255,${.7*night})`; g.fillRect(p.x+sway-.5,p.y-.5,1.1,1.1); } }
+    if(tw>.97){ g.fillStyle=`rgba(255,255,255,${.7*night*wordFade})`; g.fillRect(p.x+sway-.5,p.y-.5,1.1,1.1); } }
   // the wet highlight along living tissue
   g.lineWidth=.7; g.strokeStyle="rgba(255,255,255,.22)"; g.beginPath();
   for(const p of hi){ const sway=Math.sin(T*1.2+p.ph+p.y*.02)*1.2*p.e, cx=Math.cos(p.ang)*3, cy=Math.sin(p.ang)*3; g.moveTo(p.x+sway-cx-.8,p.y-cy-.8); g.lineTo(p.x+sway+cx-.8,p.y+cy-.8); } g.stroke();
@@ -644,36 +812,38 @@ function drawReef(h,lit){ const g=ctx;
 function drawLens(lh,full){ const g=ctx; if(!full&&lensR<4) return; const tx_=tx,ty_=ty;
   g.save(); if(!full){ g.beginPath(); g.arc(tx,ty,lensR,0,6.283); g.clip(); }
   g.fillStyle=`rgb(${mix([20,10,22],[40,46,50],1-Math.max(0,lh))})`; if(full) g.fillRect(-W,-H,W*3,H*3); else g.fillRect(tx-lensR,ty-lensR,lensR*2,lensR*2);
-  if(lh<0){ // open water: plankton only
-    g.globalCompositeOperation="lighter"; for(const m of motes){ g.fillStyle=`rgba(190,225,230,${.35*m.z})`; g.beginPath(); g.arc(tx+(m.x-W/2)*.6,ty+(m.y-H/2)*.6,1.6*m.z,0,6.283); g.fill(); } }
-  else {
+  // Draw plankton motes in open water areas
+  if(lh<0&&!full){ g.globalCompositeOperation="lighter"; for(const m of motes){ g.fillStyle=`rgba(190,225,230,${.25*m.z})`; g.beginPath(); g.arc(tx+(m.x-W/2)*.6,ty+(m.y-H/2)*.6,1.4*m.z,0,6.283); g.fill(); } }
+  // Always draw polyps - they provide the microscopic view
+  {
     g.globalCompositeOperation="lighter";
     // Simple colored dots - same visual language as the reef view
     for(const p of lensPolyps){ const x=p.x+p.dx, y=p.y+p.dy; if(!full&&(Math.abs(x-tx)>lensR+p.r||Math.abs(y-ty)>lensR+p.r)) continue;
-      const bleached=full?p.white:p.e>lh;
+      // Use polyp's white state, or for lens view check exposure vs local health
+      const bleached=p.white||(full?false:(lh>=0&&p.e>lh));
       // Flash effect when state changes
       if(p.flash>.02){ const fc=p.cr?WHITE:p.c; g.fillStyle=`rgba(${fc[0]},${fc[1]},${fc[2]},${p.flash*.4})`; g.beginPath(); g.arc(x,y,p.r*(1+p.flash*.5),0,6.283); g.fill(); if(p.flash<.05) p.cr=0; }
-      // Draw algae dots scattered around this polyp position
+      // Draw algae dots spread across the polyp area
       for(const t of p.tent){
         for(const al of t.algae){
           // Detached dots disappear fast, bleached dots turn white and stay, healthy dots stay colored
-          if(al.detached) al.gone=Math.min(1,al.gone+.08); // fast disappear when detached
-          else if(bleached) al.gone=0; // WHITE dots stay on bleached coral (waiting to be wiped)
-          else al.gone=Math.max(0,al.gone-.015); // healthy coral keeps colored dots
+          if(al.detached) al.gone=Math.min(1,al.gone+.08);
+          else if(bleached) al.gone=0;
+          else al.gone=Math.max(0,al.gone-.015);
           if(al.gone>.99) continue;
-          // Position dots in a cluster around the polyp center
-          const angle=t.a+al.o*.5, dist=p.r*(.3+al.t*.6);
-          const dx=Math.cos(angle)*dist+(al.detached?al.vx*al.gone*120:0);
-          const dy=Math.sin(angle)*dist+(al.detached?al.vy*al.gone*150:0);
-          const dotX=x+dx+Math.sin(T*1.5+al.ph)*.8, dotY=y+dy+Math.cos(T*1.2+al.ph)*.8;
-          const tw=.5+.5*Math.sin(T*2.5+al.ph);
-          const dotSize=1.5+al.t*1.2; // slightly smaller dots
+          // Spread dots across the polyp area
+          const angle=t.a+al.o*2+al.ph*.5, dist=p.r*(.05+al.t*.95);
+          const adx=Math.cos(angle)*dist+(al.detached?al.vx*al.gone*120:0);
+          const ady=Math.sin(angle)*dist+(al.detached?al.vy*al.gone*150:0);
+          const dotX=x+adx+Math.sin(T*1.5+al.ph)*2, dotY=y+ady+Math.cos(T*1.2+al.ph)*2;
+          const tw=.6+.4*Math.sin(T*2.5+al.ph);
+          const dotSize=2+al.t*1.2;
           // Use WHITE for bleached coral, original color otherwise
-          const [r,gg,b]=bleached?[238,244,242]:al.c;
-          // Glow
-          g.fillStyle=`rgba(${r},${gg},${b},${(1-al.gone)*.15*tw})`; g.beginPath(); g.arc(dotX,dotY,dotSize*2,0,6.283); g.fill();
-          // Core dot
-          g.fillStyle=`rgba(${r},${gg},${b},${(1-al.gone)*.85*tw})`; g.beginPath(); g.arc(dotX,dotY,dotSize,0,6.283); g.fill();
+          const [cr,cg,cb]=bleached?[255,255,255]:al.c;
+          const alpha=(1-al.gone)*tw;
+          // Draw dot - solid white for bleached, colored otherwise
+          g.fillStyle=`rgba(${cr},${cg},${cb},${alpha*.2})`; g.beginPath(); g.arc(dotX,dotY,dotSize*1.4,0,6.283); g.fill();
+          g.fillStyle=`rgba(${cr},${cg},${cb},${alpha*.95})`; g.beginPath(); g.arc(dotX,dotY,dotSize,0,6.283); g.fill();
         }
       }
     }
@@ -696,16 +866,17 @@ function drawLens(lh,full){ const g=ctx; if(!full&&lensR<4) return; const tx_=tx
           g.beginPath(); g.arc(d.x,d.y,.7,0,6.283); g.fill();
         }
       }
-      // Draw all gathering dots (moving and settled) - they form the word
+      // Draw all gathering dots (moving and settled) - visible on dark background
       for(const dot of gatheringDots){
-        const tw=.65+.35*Math.sin(T*3+dot.ph);
-        // Settled dots sway gently in place, moving dots still flowing
+        const tw=.6+.4*Math.sin(T*3+dot.ph);
         const sway=dot.settled?1:.2;
         const x=dot.x+Math.sin(T*1.2+dot.ph)*.4*sway;
         const y=dot.y+Math.cos(T+dot.ph)*.4*sway;
-        // Brighter, larger dots for visibility
-        g.fillStyle=`rgba(238,244,242,${.18*tw})`; g.beginPath(); g.arc(x,y,3.5,0,6.283); g.fill();
-        g.fillStyle=`rgba(255,255,255,${.9*tw})`; g.beginPath(); g.arc(x,y,1.5,0,6.283); g.fill();
+        const dotAge=T-(dot.born||0);
+        const fadeIn=Math.min(1,dotAge/1.5);
+        const brightness=fadeIn*fadeIn;
+        g.fillStyle=`rgba(245,252,250,${.12*tw*brightness})`; g.beginPath(); g.arc(x,y,2.5,0,6.283); g.fill();
+        g.fillStyle=`rgba(255,255,255,${.8*tw*brightness})`; g.beginPath(); g.arc(x,y,1.2,0,6.283); g.fill();
       }
     }
     g.globalCompositeOperation="source-over";
@@ -719,17 +890,13 @@ function drawWords(){ const g=ctx; g.globalCompositeOperation="lighter";
     if(w.gathered) continue; // gathered words are drawn as pendingThreats dots
     const warp=w.age-HOLD, form=wForm(w), spread=Math.max(0,warp), near=w.kind==="threat"&&ptx>=0?Math.max(0,1-Math.hypot(w.x-tx,w.y-ty)/(U*.5)):0, jit=near*near*5;
 
-    // Action words glow - they're calling to you
-    if(w.kind==="action"&&!w.released&&form>.5){ const pulse=.5+.5*Math.sin(T*3); const glowR=w.w*.3+pulse*10;
-      const grd=g.createRadialGradient(w.x,w.y,0,w.x,w.y,glowR);
-      grd.addColorStop(0,`rgba(120,255,180,${.15*pulse})`); grd.addColorStop(1,"rgba(120,255,180,0)");
-      g.fillStyle=grd; g.beginPath(); g.arc(w.x,w.y,glowR,0,6.283); g.fill(); }
+    // Action words - no glow, clean text
 
     if(form>0) for(const d of w.dots){
       const jx=jit?(Math.random()-.5)*jit:0, jy=jit?(Math.random()-.5)*jit:0, sqz=w.sq<1?.2+.9*ez(w.sq):1+.1*Math.sin((1-(w.hit||0))*12)*(w.hit||0), x=w.x+d.ox*sqz*(1+spread*.3)+d.dx*spread*50+Math.sin(T*1.8+d.ph)*.8+jx, y=w.y+d.oy*(1+spread*.3)+d.dy*spread*50+Math.cos(T*1.5+d.ph)*.8+jy;
-      if(w.kind==="threat"){ const a=(.75+.25*Math.sin(T*2+d.ph))*form; g.fillStyle=`rgba(238,244,242,${a*.12})`; g.beginPath(); g.arc(x,y,2.5,0,6.283); g.fill(); g.fillStyle=`rgba(255,255,255,${a*.85})`; g.beginPath(); g.arc(x,y,1.2,0,6.283); g.fill(); }
+      if(w.kind==="threat"){ const a=(.6+.2*Math.sin(T*2+d.ph))*form; g.fillStyle=`rgba(245,252,250,${a*.12})`; g.beginPath(); g.arc(x,y,2.2,0,6.283); g.fill(); g.fillStyle=`rgba(255,255,255,${a*.85})`; g.beginPath(); g.arc(x,y,1.1,0,6.283); g.fill(); }
       else { const tw=.5+.5*Math.sin(T*(4+d.ph)+d.ph*3), a=(.5+.5*tw*tw)*form*(w.released?1:.9), [r,gg,b]=d.c;
-        g.fillStyle=`rgba(${r},${gg},${b},${a*.3})`; g.fillRect(x-4,y-4,8,8); g.fillStyle=`rgba(${r},${gg},${b},${a})`; g.fillRect(x-1.8,y-1.8,3.6,3.6); } }
+        g.fillStyle=`rgba(${r},${gg},${b},${a*.25})`; g.fillRect(x-3.5,y-3.5,7,7); g.fillStyle=`rgba(${r},${gg},${b},${a*.95})`; g.fillRect(x-1.6,y-1.6,3.2,3.2); } }
 
 
     if(warp>0) for(const p of w.ink){ if(p.done) continue;
@@ -757,14 +924,17 @@ function draw(h){ const g=ctx, z=ez(zoom); shake=Math.max(0,shake-1/60); threatF
         g.fillStyle=`rgba(238,244,242,${a*tw})`; g.beginPath(); g.arc(d.x,d.y,.6,0,6.283); g.fill();
       }
     }
-    // Gathering dots (moving and settled) ARE the word
+    // Gathering dots (moving and settled) ARE the word - visible on dark background
     for(const dot of gatheringDots){
-      const tw=.65+.35*Math.sin(T*3+dot.ph);
+      const tw=.6+.4*Math.sin(T*3+dot.ph);
       const sway=dot.settled?1:.2;
       const x=dot.x+Math.sin(T*1.2+dot.ph)*.3*sway;
       const y=dot.y+Math.cos(T+dot.ph)*.3*sway;
-      g.fillStyle=`rgba(238,244,242,${.15*tw})`; g.beginPath(); g.arc(x,y,2.5,0,6.283); g.fill();
-      g.fillStyle=`rgba(255,255,255,${.85*tw})`; g.beginPath(); g.arc(x,y,1.2,0,6.283); g.fill();
+      const dotAge=T-(dot.born||0);
+      const fadeIn=Math.min(1,dotAge/1.5);
+      const brightness=fadeIn*fadeIn;
+      g.fillStyle=`rgba(245,252,250,${.1*tw*brightness})`; g.beginPath(); g.arc(x,y,2,0,6.283); g.fill();
+      g.fillStyle=`rgba(255,255,255,${.75*tw*brightness})`; g.beginPath(); g.arc(x,y,1,0,6.283); g.fill();
     }
     g.globalCompositeOperation="source-over"; }
   if(m<=0) drawWords(); g.restore(); }
