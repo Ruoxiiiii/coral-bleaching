@@ -65,6 +65,15 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #ctl button:hover{opacity:1}
 .notes{font:13px/1.5 system-ui,sans-serif;opacity:.82;text-align:left}
 .notes li{margin:5px 0}
+/* Bleach statement styling */
+#bleachStatement{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;text-align:center;pointer-events:auto;opacity:0;transition:opacity 0.8s,transform 0.8s;cursor:pointer}
+#bleachStatement.visible{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#bleachStatement.entering{opacity:0;transform:translate(-50%,-20%) scale(0.8)}
+#bleachStatement .year{font-family:'Nunito',sans-serif;font-weight:700;font-size:clamp(48px,10vw,96px);color:#fff;text-shadow:0 0 40px rgba(255,255,255,.3)}
+#bleachStatement .percent{font-family:'Space Mono',monospace;font-size:clamp(24px,4vw,42px);color:rgba(238,244,242,.8);margin-top:8px}
+#bleachStatement .hint{font-size:16px;color:rgba(233,241,239,.5);margin-top:20px;font-style:italic}
+@keyframes bleachPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.02)}}
+#bleachStatement.waiting{animation:bleachPulse 2s ease-in-out infinite}
 .hide{display:none!important}
 </style>
 </head>
@@ -74,6 +83,11 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 <div id="whisper" aria-live="polite"></div>
 <div id="guide"></div>
 <div id="reel" aria-live="off"><div id="reelT"></div></div>
+<div id="bleachStatement" class="hide">
+  <div class="year"></div>
+  <div class="percent"></div>
+  <div class="hint">touch to witness</div>
+</div>
 <div id="ctl"><button id="snd">sound on</button><button data-about>about</button></div>
 <div id="bar" class="hide" role="toolbar" aria-label="playback">
 <button id="pp" aria-label="pause">❚❚</button><span class="sep"></span>
@@ -162,7 +176,7 @@ const CONFIG = {
   INTRO_EXPLORE_GUIDE: 1500,      // "explore with your light"
   INTRO_ZOOM_START: 3000,         // When to start zooming in
   INTRO_SPECIES_MSG: 6000,        // "275 species of coral"
-  INTRO_FIRST_EVENT_MSG: 10000,   // "1998" message
+  INTRO_FIRST_EVENT_MSG: 4000,   // "1998" message - shortened for new sequence
   INTRO_START_RECORD: 12000,      // When record phase actually begins
 
   // --- LOW/ACTIONS PHASE TIMING (milliseconds) ---
@@ -198,6 +212,25 @@ const CONFIG = {
 const WF="\"Space Mono\",monospace", WS="700";
 const THREATS = [["the heat", 275], ["the cities on the coast", 257], ["the ships", 257], ["what we put in their water", 257], ["the storms grow stronger", 256], ["our fins", 255], ["our anchors", 255], ["our touch", 255], ["the disease that follows", 255], ["where we vacation", 255], ["the starfish that eat them", 255], ["the acid in the sea", 254], ["the soil from our farms", 254], ["the nets", 247]];
 const ACTIONS = [["every emission we stop", 275, "IPCC \u00b7 answers the heat"], ["clean the water", 257, "Gove et al. 2023 \u00b7 answers disease & pollution"], ["build further back", 257, "answers coastal development"], ["protect the land", 254, "Gove et al. 2023 \u00b7 answers sediment runoff"], ["let the fish return", 247, "Gove et al. 2023 \u00b7 answers overfishing"], ["tread lightly", 255, "answers tourism & recreation"]];
+
+// Threat-to-action groupings: which threats merge into which action
+const THREAT_ACTION_GROUPS = [
+  { action: "every emission we stop", threats: ["the heat", "the storms grow stronger", "the acid in the sea"] },
+  { action: "clean the water", threats: ["what we put in their water", "the disease that follows"] },
+  { action: "build further back", threats: ["the cities on the coast", "the ships"] },
+  { action: "protect the land", threats: ["the soil from our farms"] },
+  { action: "let the fish return", threats: ["the nets", "the starfish that eat them"] },
+  { action: "tread lightly", threats: ["where we vacation", "our fins", "our anchors", "our touch"] }
+];
+
+// Bleaching events with cumulative percentages (from data)
+const BLEACH_EVENTS = [
+  { label: "1998", percent: 21, title: "the first global bleaching event" },
+  { label: "2010", percent: 35, title: "the second" },
+  { label: "2014–17", percent: 64, title: "the third, the longest" },
+  { label: "2023–25", percent: 100, title: "the fourth: 84% of reef area" }
+];
+
 const YEARS = [[1980, 1.0, 1], [1981, 0.0, 2], [1982, 1.0, 8], [1983, 1.0, 31], [1985, 1.0, 1], [1986, 1.0, 6], [1987, 0.629, 35], [1988, 0.724, 29], [1989, 0.0, 2], [1990, 0.5, 8], [1991, 0.692, 13], [1992, 0.125, 32], [1993, 0.5, 12], [1994, 0.209, 91], [1995, 0.7, 20], [1996, 0.9, 40], [1997, 0.855, 55], [1998, 0.594, 1559], [1999, 0.425, 275], [2000, 0.595, 153], [2001, 0.396, 149], [2002, 0.362, 932], [2003, 0.157, 625], [2004, 0.168, 708], [2005, 0.58, 2476], [2006, 0.303, 1333], [2007, 0.216, 870], [2008, 0.113, 949], [2009, 0.236, 969], [2010, 0.378, 1464], [2011, 0.269, 888], [2012, 0.105, 798], [2013, 0.142, 830], [2014, 0.334, 4224], [2015, 0.41, 3535], [2016, 0.499, 6335], [2017, 0.332, 3195]];
 const REELS = [["severe bleaching, as reported", "AUSTRALIA \u00b7 Torres Strait & Great Barrier Reef \u00b7 severe bleaching \u00b7 Apr 1998", "PHILIPPINES \u00b7 Palawan area \u00b7 severe bleaching \u00b7 Aug 1998", "ECUADOR \u00b7 Gal\u00e1pagos \u00b7 severe bleaching \u00b7 May 1998", "MALDIVES \u00b7 South Male \u00b7 severe bleaching \u00b7 Aug 1998", "PALAU \u00b7 Big Drop Off \u00b7 severe bleaching \u00b7 1998", "BELIZE \u00b7 Ranguana Cay \u00b7 severe bleaching \u00b7 Sep 1998", "JAPAN \u00b7 Okinawa \u00b7 severe bleaching \u00b7 Sep 1998", "SEYCHELLES \u00b7 St \u00b7 severe bleaching \u00b7 Apr 1998", "INDIA \u00b7 Lakshadweep Islands \u00b7 severe bleaching \u00b7 1998", "SRI LANKA \u00b7 Bar Reef Marine Sanctuary \u00b7 severe bleaching \u00b7 1998", "TANZANIA \u00b7 Chole Bay \u00b7 severe bleaching \u00b7 May 1998", "INDONESIA \u00b7 Lombok Island \u00b7 severe bleaching \u00b7 May 1998", "MEXICO \u00b7 Bahia Banderas \u00b7 severe bleaching \u00b7 Jun 1998", "BAHAMAS \u00b7 San Salvador \u00b7 severe bleaching \u00b7 Aug 1998", "MOZAMBIQUE \u00b7 Pemba Bay \u00b7 severe bleaching \u00b7 1998", "PANAMA \u00b7 Chiriqui Gulf (Golfo de Chiriqui) \u00b7 severe bleaching \u00b7 Apr 1998", "BAHRAIN \u00b7 Fasht al Adhom (Fasht Adhm) \u00b7 severe bleaching \u00b7 Aug 1998", "BRITISH INDIAN OCEAN TERRITORY \u00b7 Egmont \u00b7 severe bleaching \u00b7 1998", "CAMBODIA \u00b7 Koh Rong Samlem \u00b7 severe bleaching \u00b7 1998", "KENYA \u00b7 Mombasa \u00b7 severe bleaching \u00b7 May 1998", "MALAYSIA \u00b7 Pulau Payar \u00b7 severe bleaching \u00b7 Dec 1998", "THAILAND \u00b7 Narathiwat \u00b7 severe bleaching \u00b7 Apr 1998", "UNITED STATES \u00b7 Florida \u00b7 severe bleaching \u00b7 Aug 1998", "COMOROS \u00b7 Mayotte Island \u00b7 severe bleaching \u00b7 May 1998", "COSTA RICA \u00b7 Reef 2 \u00b7 severe bleaching \u00b7 May 1998", "UNITED ARAB EMIRATES \u00b7 Ras Hasyan \u00b7 severe bleaching \u00b7 Aug 1998", "VIETNAM \u00b7 Nha Trang \u00b7 severe bleaching \u00b7 Jul 1998", "BRAZIL \u00b7 Bahia \u00b7 severe bleaching \u00b7 Apr 1998", "U.S. PACIFIC ISLANDS \u00b7 Kingman Island \u00b7 severe bleaching \u00b7 1998", "BRITISH WEST INDIES \u00b7 Cayman Islands \u00b7 severe bleaching \u00b7 Sep 1998", "FRANCE (WEST INDIES) \u00b7 Guadeloupe \u00b7 severe bleaching \u00b7 1998", "OMAN \u00b7 Mirbat Peninsula \u00b7 severe bleaching \u00b7 May 1998", "QATAR \u00b7 Arabian Gulf \u00b7 severe bleaching \u00b7 1998", "SAUDI ARABIA \u00b7 Saudi Arabia \u00b7 severe bleaching \u00b7 Aug 1998", "CUBA \u00b7 Varadero \u00b7 severe bleaching \u00b7 Aug 1998", "MADAGASCAR \u00b7 Mananara Marine \u00b7 severe bleaching \u00b7 1998", "PUERTO RICO \u00b7 Culebra Island \u00b7 severe bleaching \u00b7 1998", "SINGAPORE \u00b7 Singapore \u00b7 severe bleaching \u00b7 Jun 1998", "ST. LUCIA \u00b7 Soufriere \u00b7 severe bleaching \u00b7 1998", "TAIWAN \u00b7 Posunotao \u00b7 severe bleaching \u00b7 1998", "U.S. VIRGIN ISLANDS \u00b7 Virgin Islands \u00b7 severe bleaching \u00b7 Sep 1998", "YEMEN \u00b7 Yemen \u00b7 severe bleaching \u00b7 1998", "ERITREA \u00b7 Eritrea \u00b7 severe bleaching \u00b7 Sep 1998", "HAITI \u00b7 Haiti \u00b7 severe bleaching \u00b7 Sep 1998", "ISRAEL \u00b7 Mediterranean Coast of Israel \u00b7 severe bleaching \u00b7 Jul 1998", "JAMAICA \u00b7 Discovery Bay \u00b7 severe bleaching \u00b7 Sep 1998", "PAPUA NEW GUINEA \u00b7 Normanby (Duau) \u00b7 severe bleaching \u00b7 Mar 1998", "SAMOA \u00b7 Palolo Deep \u00b7 severe bleaching \u00b7 Mar 1998"], ["severe bleaching, as reported", "CAMBODIA \u00b7 Koh Rong \u00b7 severe bleaching \u00b7 Jul 2010", "THAILAND \u00b7 Trad Province \u00b7 severe bleaching \u00b7 Feb 2010", "INDIA \u00b7 Tamilnadu \u00b7 severe bleaching \u00b7 May 2010", "INDONESIA \u00b7 Riau Islands \u00b7 severe bleaching \u00b7 May 2010", "CUBA \u00b7 Bahia de Ovando \u00b7 severe bleaching \u00b7 Oct 2010", "MALAYSIA \u00b7 Pulau Tioman \u00b7 severe bleaching \u00b7 Mar 2010", "PALAU \u00b7 patch reef \u00b7 severe bleaching \u00b7 Jul 2010", "KENYA \u00b7 Sii island corner \u00b7 severe bleaching \u00b7 Apr 2010", "UNITED STATES \u00b7 Florida Keys \u00b7 severe bleaching \u00b7 Sep 2010", "PUERTO RICO \u00b7 Southwest Puerto Rico \u00b7 severe bleaching \u00b7 Oct 2010", "BRAZIL \u00b7 Ilha da Barra \u00b7 severe bleaching \u00b7 May 2010", "COLOMBIA \u00b7 PNN Tayrona \u00b7 severe bleaching \u00b7 Nov 2010", "SINGAPORE \u00b7 Pulau Satumu \u00b7 severe bleaching \u00b7 May 2010", "U.S. PACIFIC ISLANDS \u00b7 Baker and Howland Islands \u00b7 severe bleaching \u00b7 Feb 2010", "VENEZUELA \u00b7 Sucra State \u00b7 severe bleaching \u00b7 Nov 2010", "BAHAMAS \u00b7 San Salvador \u00b7 severe bleaching \u00b7 Jun 2010", "PHILIPPINES \u00b7 Anilao \u00b7 severe bleaching \u00b7 May 2010", "QATAR \u00b7 Fasht el Hurabi \u00b7 severe bleaching \u00b7 Aug 2010", "SAUDI ARABIA \u00b7 Thuwal \u00b7 severe bleaching \u00b7 Sep 2010", "SRI LANKA \u00b7 Pigeon Island National Park \u00b7 severe bleaching \u00b7 May 2010"], ["severe bleaching, as reported", "UNITED STATES \u00b7 Kaneohe Bay \u00b7 severe bleaching \u00b7 Oct 2014", "AUSTRALIA \u00b7 Great Barrier Reef \u00b7 severe bleaching \u00b7 Apr 2016", "JAPAN \u00b7 Iriomote Island \u00b7 severe bleaching \u00b7 Nov 2015", "FRANCE (INDIAN OCEAN) \u00b7 Saint-Leu \u00b7 severe bleaching \u00b7 Apr 2016", "INDIA \u00b7 Gulf of Mannar \u00b7 severe bleaching \u00b7 May 2016", "GUAM \u00b7 Merizo \u00b7 severe bleaching \u00b7 Oct 2016", "PHILIPPINES \u00b7 Panoan Island \u00b7 severe bleaching \u00b7 Feb 2015", "SEYCHELLES \u00b7 Cousin Island Special Reserve \u00b7 severe bleaching \u00b7 Apr 2016", "KIRIBATI \u00b7 Kiritimati \u00b7 severe bleaching \u00b7 Apr 2015", "MEXICO \u00b7 Puerto Morelos \u00b7 severe bleaching \u00b7 Oct 2017", "TANZANIA \u00b7 Tanzania mainland \u00b7 severe bleaching \u00b7 Apr 2016", "MALDIVES \u00b7 Central \u00b7 severe bleaching \u00b7 May 2016", "MADAGASCAR \u00b7 Est_Madagascar_ \u00b7 severe bleaching \u00b7 May 2016", "MAURITIUS \u00b7 Mauritius Island \u00b7 severe bleaching \u00b7 Apr 2016", "COMOROS \u00b7 Ouest Mayotte \u00b7 severe bleaching \u00b7 Apr 2016", "NORTHERN MARIANA ISLANDS \u00b7 Pagan \u00b7 severe bleaching \u00b7 Jul 2014", "TAIWAN \u00b7 Dongsha Atoll \u00b7 severe bleaching \u00b7 Jul 2016", "FRENCH POLYNESIA \u00b7 Moorea \u00b7 severe bleaching \u00b7 May 2016", "INDONESIA \u00b7 West Nusa Tenggara \u00b7 severe bleaching \u00b7 Apr 2016", "THAILAND \u00b7 Western Gulf of Thailand \u00b7 severe bleaching \u00b7 Apr 2016", "EL SALVADOR \u00b7 Complejo Los C\u00f3banos Natural Prote \u00b7 severe bleaching \u00b7 Feb 2016", "CUBA \u00b7 Parque Nacional Cienaga de Zapata \u00b7 severe bleaching \u00b7 Sep 2015", "MALAYSIA \u00b7 Tenggol \u00b7 severe bleaching \u00b7 Jun 2016", "SAUDI ARABIA \u00b7 Al Lith \u00b7 severe bleaching \u00b7 Oct 2015", "FIJI \u00b7 Coral Coast \u00b7 severe bleaching \u00b7 Feb 2015", "BRAZIL \u00b7 Abrolhos Reefs \u00b7 severe bleaching \u00b7 Jun 2016", "SINGAPORE \u00b7 Sultan Shoal \u00b7 severe bleaching \u00b7 Jun 2016", "UNITED ARAB EMIRATES \u00b7 Southern Persian Gulf \u00b7 severe bleaching \u00b7 Aug 2017", "IRAN \u00b7 Persian Gulf \u00b7 severe bleaching \u00b7 Oct 2017", "PANAMA \u00b7 Canal de Afuera Island \u00b7 severe bleaching \u00b7 Aug 2015", "U.S. PACIFIC ISLANDS \u00b7 Jarvis Island National Wildlife Re \u00b7 severe bleaching \u00b7 Nov 2015", "NEW CALEDONIA \u00b7 Touho \u00b7 severe bleaching \u00b7 Mar 2016", "TURKS AND CAICOS ISLANDS \u00b7 South Caicos \u00b7 severe bleaching \u00b7 Oct 2015", "KENYA \u00b7 Mombasa \u00b7 severe bleaching \u00b7 Apr 2016", "MOZAMBIQUE \u00b7 Vamizi_Island \u00b7 severe bleaching \u00b7 Apr 2016", "SRI LANKA \u00b7 Kayankerni \u00b7 severe bleaching \u00b7 Jun 2016", "AMERICAN SAMOA \u00b7 Tutuila \u00b7 severe bleaching \u00b7 Mar 2017", "NETHERLANDS ANTILLES \u00b7 CIEE Research Station \u00b7 severe bleaching \u00b7 Sep 2017", "OMAN \u00b7 Strait of Hormuz \u00b7 severe bleaching \u00b7 Aug 2017", "VIETNAM \u00b7 Phu Quoc \u00b7 severe bleaching \u00b7 Jun 2016", "DOMINICAN REPUBLIC \u00b7 Saman\u00e1 Bay \u00b7 severe bleaching \u00b7 Sep 2015", "QATAR \u00b7 Southern Persian Gulf \u00b7 severe bleaching \u00b7 Aug 2017", "BAHAMAS \u00b7 Eleuthera \u00b7 severe bleaching \u00b7 Jan 2016", "BAHRAIN \u00b7 Southern Persian Gulf \u00b7 severe bleaching \u00b7 Sep 2017", "CAMBODIA \u00b7 Koh Rong Archipelago \u00b7 severe bleaching \u00b7 Jul 2016", "ISRAEL \u00b7 Mediterranean Sea \u00b7 severe bleaching \u00b7 Oct 2015", "KUWAIT \u00b7 Northern Persian Gulf \u00b7 severe bleaching \u00b7 Aug 2017", "MARSHALL ISLANDS \u00b7 east side of Calalin Pass \u00b7 severe bleaching \u00b7 Dec 2014"], ["no archive yet: the global database ends in 2017", "NOAA CORAL REEF WATCH \u00b7 bleaching-level heat over about 84% of the world's reef area", "the fourth global bleaching event, declared April 2024", "FLORIDA \u00b7 2023 \u00b7 record ocean heat; reefs bleached in July", "GREAT BARRIER REEF \u00b7 2024 \u00b7 another mass bleaching", "and the reef you dived: more white than in 2023"]], SPECIES = ["Acropora cervicornis \u00b7 CRITICALLY ENDANGERED \u00b7 Mexico \u00b7 Florida", "Acropora japonica \u00b7 CRITICALLY ENDANGERED \u00b7 Japan", "Acropora palmata \u00b7 CRITICALLY ENDANGERED \u00b7 Mexico \u00b7 Florida", "Agaricia humilis \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Agaricia lamarcki \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Agaricia tenuifolia \u00b7 CRITICALLY ENDANGERED \u00b7 Mexico \u00b7 Florida", "Alveopora japonica \u00b7 CRITICALLY ENDANGERED \u00b7 Japan", "Colpophyllia breviserialis \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Ctenella chagius \u00b7 CRITICALLY ENDANGERED \u00b7 Maldives \u00b7 Indian Ocean", "Dendrogyra cylindrus \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Diploria labyrinthiformis \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Eusmilia fastigiata \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Helioseris cucullata \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Madracis decactis \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Meandrina brasiliensis \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Brazil", "Meandrina jacksoni \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean", "Meandrina meandrites \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Montipora patula \u00b7 CRITICALLY ENDANGERED \u00b7 Hawai\u02bbi", "Mussismilia braziliensis \u00b7 CRITICALLY ENDANGERED \u00b7 Brazil", "Mussismilia leptophylla \u00b7 CRITICALLY ENDANGERED \u00b7 Brazil", "Mycetophyllia danaana \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Mycetophyllia ferox \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Porites duerdeni \u00b7 CRITICALLY ENDANGERED \u00b7 Hawai\u02bbi", "Porites hadramauti \u00b7 CRITICALLY ENDANGERED \u00b7 range not stated", "Porites sverdrupi \u00b7 CRITICALLY ENDANGERED \u00b7 Mexico", "Pseudodiploria strigosa \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Rhizopsammia wellingtoni \u00b7 CRITICALLY ENDANGERED \u00b7 Gal\u00e1pagos", "Scolymia cubensis \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Scolymia lacera \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Siderastrea siderea \u00b7 CRITICALLY ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Tubastraea floreana \u00b7 CRITICALLY ENDANGERED \u00b7 Gal\u00e1pagos", "Acropora abrolhosensis \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Japan", "Acropora abrotanoides \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora aculeus \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Acropora acuminata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora anthocercis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora arabensis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Madagascar", "Acropora aspera \u00b7 ENDANGERED \u00b7 Japan \u00b7 Madagascar", "Acropora austera \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora awi \u00b7 ENDANGERED \u00b7 Japan \u00b7 Indonesia", "Acropora bushyensis \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Australia", "Acropora carduus \u00b7 ENDANGERED \u00b7 Japan \u00b7 Indonesia", "Acropora cerealis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora chesterfieldensis \u00b7 ENDANGERED \u00b7 Australia \u00b7 Indo-Pacific", "Acropora clathrata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora cytherea \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora dendrum \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Acropora derawanensis \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Philippines", "Acropora digitifera \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora divaricata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora donei \u00b7 ENDANGERED \u00b7 Japan \u00b7 Madagascar", "Acropora downingi \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Persian Gulf", "Acropora echinata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Acropora elseyi \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora eurystoma \u00b7 ENDANGERED \u00b7 Red Sea", "Acropora fenneri \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Philippines", "Acropora filiformis \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Philippines", "Acropora florida \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Acropora gemmifera \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora glauca \u00b7 ENDANGERED \u00b7 Japan \u00b7 Indonesia", "Acropora globiceps \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Japan", "Acropora grandis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora halmaherae \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Philippines", "Acropora hemprichii \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora hoeksemai \u00b7 ENDANGERED \u00b7 Philippines \u00b7 Maldives", "Acropora horrida \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora humilis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora hyacinthus \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora indonesia \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Philippines", "Acropora intermedia \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora kimbeensis \u00b7 ENDANGERED \u00b7 Fiji \u00b7 Papua New Guinea", "Acropora kirstyae \u00b7 ENDANGERED \u00b7 Japan \u00b7 Indonesia", "Acropora kosurini \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Maldives", "Acropora latistella \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora listeri \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora loisetteae \u00b7 ENDANGERED \u00b7 Philippines \u00b7 Papua New Guinea", "Acropora lokani \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Fiji", "Acropora longicyathus \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Acropora loripes \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora lovelli \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Australia", "Acropora lutkeni \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora microclados \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora microphthalma \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora millepora \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora monticulosa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora mossambica \u00b7 ENDANGERED \u00b7 Maldives \u00b7 Australia", "Acropora multiacuta \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Papua New Guinea", "Acropora muricata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora nana \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Acropora nasuta \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora palmerae \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Japan", "Acropora paniculata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora papillare \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Madagascar", "Acropora pharaonis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Fiji", "Acropora plumosa \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Philippines", "Acropora polystoma \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora proximalis \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Papua New Guinea", "Acropora pruinosa \u00b7 ENDANGERED \u00b7 Japan \u00b7 Philippines", "Acropora pulchra \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Acropora retusa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Indian Ocean", "Acropora robusta \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora rongelapensis \u00b7 ENDANGERED \u00b7 Indonesia", "Acropora rudis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Indonesia", "Acropora samoensis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora sarmentosa \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Acropora secale \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora selago \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora solitaryensis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora sordiensis \u00b7 ENDANGERED \u00b7 Madagascar \u00b7 Indian Ocean", "Acropora spathulata \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Fiji", "Acropora spicifera \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Maldives", "Acropora squarrosa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Madagascar", "Acropora stoddarti \u00b7 ENDANGERED \u00b7 Japan \u00b7 Maldives", "Acropora striata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Great Barrier Reef", "Acropora subglabra \u00b7 ENDANGERED \u00b7 Japan \u00b7 Maldives", "Acropora subulata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora suharsonoi \u00b7 ENDANGERED \u00b7 Indonesia", "Acropora sukarnoi \u00b7 ENDANGERED \u00b7 Philippines \u00b7 Madagascar", "Acropora tenuis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora tortuosa \u00b7 ENDANGERED \u00b7 Australia \u00b7 Indo-Pacific", "Acropora tumida \u00b7 ENDANGERED \u00b7 Japan", "Acropora turaki \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Papua New Guinea", "Acropora valenciennesi \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora valida \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Acropora variolosa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Maldives", "Acropora vaughani \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Acropora verweyi \u00b7 ENDANGERED \u00b7 Japan \u00b7 Philippines", "Acropora walindii \u00b7 ENDANGERED \u00b7 Papua New Guinea \u00b7 Indo-Pacific", "Acropora willisae \u00b7 ENDANGERED \u00b7 Japan \u00b7 Fiji", "Acropora yongei \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Alveopora allingi \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Alveopora catalai \u00b7 ENDANGERED \u00b7 Australia \u00b7 Indian Ocean", "Alveopora daedalea \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Fiji", "Alveopora fenestrata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Australia", "Alveopora gigas \u00b7 ENDANGERED \u00b7 Philippines \u00b7 Fiji", "Alveopora marionensis \u00b7 ENDANGERED \u00b7 Australia \u00b7 Indo-Pacific", "Alveopora minuta \u00b7 ENDANGERED \u00b7 Indo-Pacific \u00b7 Pacific", "Alveopora ocellata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Indo-Pacific", "Alveopora verrilliana \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Anacropora puertogalerae \u00b7 ENDANGERED \u00b7 Japan \u00b7 Philippines", "Anacropora reticulata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Fiji", "Anacropora spinosa \u00b7 ENDANGERED \u00b7 Japan \u00b7 Indo-Pacific", "Anacropora spumosa \u00b7 ENDANGERED \u00b7 Red Sea", "Astreopora acroporina \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Pacific", "Astreopora cenderawasih \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Pacific", "Astreopora cucullata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Fiji", "Astreopora incrustans \u00b7 ENDANGERED \u00b7 Japan \u00b7 Philippines", "Astreopora listeri \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Astreopora macrostoma \u00b7 ENDANGERED \u00b7 Japan \u00b7 Philippines", "Astreopora monteporina \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Pacific", "Astreopora moretonensis \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Philippines", "Astreopora randalli \u00b7 ENDANGERED \u00b7 Papua New Guinea \u00b7 Australia", "Astreopora suggesta \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Great Barrier Reef", "Caulastraea echinulata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Fiji", "Cladocora caespitosa \u00b7 ENDANGERED \u00b7 Mediterranean", "Ctenactis albitentaculata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Danafungia scruposa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Dipsastraea laxa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Dipsastraea lizardensis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Euphyllia baliensis \u00b7 ENDANGERED \u00b7 Indonesia", "Favites valenciennesii \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Goniopora tantillus \u00b7 ENDANGERED \u00b7 range not stated", "Isopora brueggemanni \u00b7 ENDANGERED \u00b7 Japan \u00b7 Fiji", "Isopora crateriformis \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Madagascar", "Isopora cuneata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Indonesia", "Isopora palifera \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Isopora togianensis \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Papua New Guinea", "Lithophyllon concinna \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Great Barrier Reef", "Lithophyllon repanda \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Lobophyllia dentata \u00b7 ENDANGERED \u00b7 Australia \u00b7 Indo-Pacific", "Lobophyllia diminuta \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Philippines", "Lobophyllia hemprichii \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Lobophyllia serrata \u00b7 ENDANGERED \u00b7 Papua New Guinea \u00b7 Australia", "Merulina scabricula \u00b7 ENDANGERED \u00b7 Japan \u00b7 Maldives", "Micromussa lordhowensis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora aequituberculata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora altasepta \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Japan", "Montipora angulata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Papua New Guinea", "Montipora aspergillus \u00b7 ENDANGERED \u00b7 Red Sea", "Montipora australiensis \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Montipora cactus \u00b7 ENDANGERED \u00b7 Japan \u00b7 Papua New Guinea", "Montipora calcarea \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Philippines", "Montipora caliculata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Madagascar", "Montipora capitata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora capricornis \u00b7 ENDANGERED \u00b7 Australia \u00b7 Indo-Pacific", "Montipora carinata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Indonesia", "Montipora cebuensis \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Japan", "Montipora circumvallata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Persian Gulf", "Montipora cocosensis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Indo-Pacific", "Montipora confusa \u00b7 ENDANGERED \u00b7 Fiji \u00b7 Papua New Guinea", "Montipora corbettensis \u00b7 ENDANGERED \u00b7 Madagascar \u00b7 Fiji", "Montipora crassituberculata \u00b7 ENDANGERED \u00b7 Australia \u00b7 Indian Ocean", "Montipora cryptus \u00b7 ENDANGERED \u00b7 Red Sea", "Montipora danae \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora delicatula \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Philippines", "Montipora digitata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Maldives", "Montipora echinata \u00b7 ENDANGERED \u00b7 Red Sea", "Montipora efflorescens \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora effusa \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Montipora florida \u00b7 ENDANGERED \u00b7 Papua New Guinea \u00b7 Indo-Pacific", "Montipora floweri \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Australia", "Montipora foliosa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora foveolata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Maldives", "Montipora friabilis \u00b7 ENDANGERED \u00b7 Japan \u00b7 Madagascar", "Montipora gaimardi \u00b7 ENDANGERED \u00b7 Japan \u00b7 Indo-Pacific", "Montipora grisea \u00b7 ENDANGERED \u00b7 Japan \u00b7 Maldives", "Montipora hemispherica \u00b7 ENDANGERED \u00b7 Red Sea", "Montipora hispida \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora hodgsoni \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Philippines", "Montipora incrassata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Hawai\u02bbi", "Montipora informis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora lobulata \u00b7 ENDANGERED \u00b7 Indian Ocean \u00b7 Pacific", "Montipora mactanensis \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Japan", "Montipora maeandrina \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Madagascar", "Montipora malampaya \u00b7 ENDANGERED \u00b7 Japan \u00b7 Papua New Guinea", "Montipora mollis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Madagascar", "Montipora niugini \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Indo-Pacific", "Montipora nodosa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora orientalis \u00b7 ENDANGERED \u00b7 Madagascar \u00b7 Papua New Guinea", "Montipora pachytuberculata \u00b7 ENDANGERED \u00b7 Red Sea", "Montipora palawanensis \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Fiji", "Montipora peltiformis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora porites \u00b7 ENDANGERED \u00b7 Japan \u00b7 Indo-Pacific", "Montipora samarensis \u00b7 ENDANGERED \u00b7 Japan \u00b7 Indo-Pacific", "Montipora saudii \u00b7 ENDANGERED \u00b7 Red Sea", "Montipora setosa \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Philippines", "Montipora spongiosa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Indonesia", "Montipora spongodes \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora spumosa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora stellata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora stilosa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Persian Gulf", "Montipora taiwanensis \u00b7 ENDANGERED \u00b7 Japan \u00b7 Indonesia", "Montipora tuberculosa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora turgescens \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora turtlensis \u00b7 ENDANGERED \u00b7 Indonesia \u00b7 Papua New Guinea", "Montipora undata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora venosa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Montipora verruculosa \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Indonesia", "Montipora vietnamensis \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Papua New Guinea", "Mussismilia harttii \u00b7 ENDANGERED \u00b7 Brazil", "Orbicella annularis \u00b7 ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Orbicella faveolata \u00b7 ENDANGERED \u00b7 Caribbean \u00b7 Mexico", "Oulophyllia crispa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Pavona duerdeni \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Gal\u00e1pagos", "Pectinia alcicornis \u00b7 ENDANGERED \u00b7 Japan \u00b7 Maldives", "Pectinia lactuca \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Pleuractis paumotensis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Pocillopora acuta \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Great Barrier Reef", "Pocillopora aliciae \u00b7 ENDANGERED \u00b7 Australia", "Pocillopora ankeli \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Madagascar", "Pocillopora capitata \u00b7 ENDANGERED \u00b7 Fiji \u00b7 Mexico", "Pocillopora damicornis \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Gal\u00e1pagos", "Pocillopora elegans \u00b7 ENDANGERED \u00b7 Gal\u00e1pagos \u00b7 Papua New Guinea", "Pocillopora fungiformis \u00b7 ENDANGERED \u00b7 Madagascar \u00b7 Fiji", "Pocillopora indiania \u00b7 ENDANGERED \u00b7 Madagascar \u00b7 Indian Ocean", "Pocillopora kelleheri \u00b7 ENDANGERED \u00b7 Japan \u00b7 Philippines", "Pocillopora ligulata \u00b7 ENDANGERED \u00b7 Hawai\u02bbi \u00b7 Eastern Pacific", "Pocillopora meandrina \u00b7 ENDANGERED \u00b7 Gal\u00e1pagos \u00b7 Japan", "Pocillopora verrucosa \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Pocillopora woodjonesi \u00b7 ENDANGERED \u00b7 Australia \u00b7 Indian Ocean", "Pocillopora zelli \u00b7 ENDANGERED \u00b7 Pacific", "Porites attenuata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Madagascar", "Porites evermanni \u00b7 ENDANGERED \u00b7 Japan \u00b7 Madagascar", "Porites heronensis \u00b7 ENDANGERED \u00b7 Japan \u00b7 Indonesia", "Porites horizontalata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Papua New Guinea", "Porites mannarensis \u00b7 ENDANGERED \u00b7 Indian Ocean", "Porites randalli \u00b7 ENDANGERED \u00b7 range not stated", "Porites stephensoni \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Japan", "Porites superfusa \u00b7 ENDANGERED \u00b7 Pacific", "Seriatopora aculeata \u00b7 ENDANGERED \u00b7 Great Barrier Reef \u00b7 Indonesia", "Seriatopora guttata \u00b7 ENDANGERED \u00b7 Indian Ocean \u00b7 Indo-Pacific", "Seriatopora stellata \u00b7 ENDANGERED \u00b7 Japan \u00b7 Australia", "Stylophora mamillata \u00b7 ENDANGERED \u00b7 Red Sea", "Stylophora subseriata \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Persian Gulf", "Stylophora wellsi \u00b7 ENDANGERED \u00b7 Red Sea \u00b7 Madagascar"];
 // the four global bleaching events; each threat appears once, in one event
@@ -217,7 +250,7 @@ let pts=[],fish=[],parrots=[],sand=[],anemone=null,clowns=[],turtle=null,lensPol
 
 // ---------- the reef ----------
 function build(){
-  const R=rng(4); pts=[]; colonies=[]; floorY=H*.86; const span=H*.6;
+  const R=rng(4); pts=[]; colonies=[]; floorY=H*.82; const span=H*.65; // Lower floor, more height
   const PAT=["pale","pale","upper","mosaic","base"];
   const newCol=()=>{ const d=Math.floor(R()*COL.length); colonies.push({dom:COL[d],tol:R(),pat:PAT[Math.floor(R()*PAT.length)],fx:.02+R()*.03,fy:.02+R()*.03,top:1e9,bot:-1e9,n:0,wh:0,wf:0}); return colonies.length-1; };
   const add=(x,y,e,ci,ang)=>{ const C=colonies[ci]; C.top=Math.min(C.top,y); C.bot=Math.max(C.bot,y); C.n++;
@@ -225,14 +258,34 @@ function build(){
   const branch=(x,y,ang,len,depth,col)=>{ const n=Math.ceil(len/3); let px=x,py=y;
     for(let i=0;i<n;i++){ px+=Math.cos(ang)*3; py+=Math.sin(ang)*3; ang+=(R()-.5)*.12; add(px+(R()-.5)*3,py+(R()-.5)*3,(floorY-py)/span,col,ang); }
     if(depth<4) for(let k=0;k<2;k++) if(R()<.85) branch(px,py,ang+(k?.5:-.5)+(R()-.5)*.3,len*.68,depth+1,col); };
+
+  // TALLER center coral formations - reach higher into the frame
   const across=Math.max(3,Math.round(W/260));
-  for(let i=0;i<across;i++){ const fx=(i+.5)/across+(R()-.5)*.08, col=newCol(); for(let k=0;k<5;k++) branch(W*fx+(R()-.5)*30,floorY,-Math.PI/2+(R()-.5)*.9,H*.12,0,col); }
-  for(let i=0;i<Math.max(2,Math.round(W/520));i++){ const cx=W*(.2+R()*.6), cy=H*(.5+R()*.08), rw=W*(.07+R()*.05), col=newCol();
-    for(let y=cy;y<floorY;y+=4) add(cx+(R()-.5)*8,y,(floorY-y)/span,col,Math.PI/2);
-    for(let k=0;k<Math.round(rw*3.2);k++){ const u=R()*2-1, v=R()*.12; add(cx+u*rw,cy-v*H*.1-Math.abs(u)*6,(floorY-cy)/span+.05,col,(R()-.5)*.3);} }
-  for(let i=0;i<Math.max(3,Math.round(W/380));i++){ const cx=W*((i+.3+R()*.4)/Math.max(3,Math.round(W/380))), r=Math.min(W,H)*(.08+R()*.07), col=newCol();
-    for(let k=0;k<r*9;k++){ const a=Math.PI+R()*Math.PI, d=Math.sqrt(R()); const x=cx+Math.cos(a)*r*d, y=floorY+Math.sin(a)*r*.75*d; if(Math.sin(x*.18)*Math.cos(y*.16)>-.2) add(x,y,(floorY-y)/span+.1,col,a+Math.PI/2);} }
-  for(let i=0;i<2;i++){ const fx=.15+i*.62+R()*.1, col=newCol(); for(let k=0;k<7;k++) branch(W*fx,floorY,-Math.PI/2+(k-3)*.18,H*.085,2,col); }
+  for(let i=0;i<across;i++){ const fx=(i+.5)/across+(R()-.5)*.08, col=newCol(); for(let k=0;k<6;k++) branch(W*fx+(R()-.5)*30,floorY,-Math.PI/2+(R()-.5)*.8,H*.18,0,col); } // Taller branches
+
+  // Large fan coral in center - reaches high
+  for(let i=0;i<Math.max(2,Math.round(W/400));i++){ const cx=W*(.25+R()*.5), cy=H*(.35+R()*.1), rw=W*(.09+R()*.06), col=newCol();
+    for(let y=cy;y<floorY;y+=4) add(cx+(R()-.5)*10,y,(floorY-y)/span,col,Math.PI/2);
+    for(let k=0;k<Math.round(rw*4);k++){ const u=R()*2-1, v=R()*.15; add(cx+u*rw,cy-v*H*.12-Math.abs(u)*8,(floorY-cy)/span+.05,col,(R()-.5)*.3);} }
+
+  // LEFT SIDE - coral wall wrapping around viewer
+  { const col=newCol();
+    for(let k=0;k<8;k++) branch(-W*.02+(R()-.3)*20,floorY,-Math.PI/2+(R()-.5)*.5+.3,H*.22,0,col); // Taller, angled inward
+    for(let k=0;k<5;k++) branch(-W*.05+(R()-.2)*15,H*.5+R()*H*.2,0+(R()-.5)*.4,H*.12,1,col); // Mid-height reaching in
+  }
+
+  // RIGHT SIDE - coral wall wrapping around viewer
+  { const col=newCol();
+    for(let k=0;k<8;k++) branch(W*1.02+(R()-.7)*20,floorY,-Math.PI/2+(R()-.5)*.5-.3,H*.22,0,col); // Taller, angled inward
+    for(let k=0;k<5;k++) branch(W*1.05+(R()-.8)*15,H*.5+R()*H*.2,Math.PI+(R()-.5)*.4,H*.12,1,col); // Mid-height reaching in
+  }
+
+  // Bottom mound corals - fuller coverage
+  for(let i=0;i<Math.max(4,Math.round(W/320));i++){ const cx=W*((i+.2+R()*.6)/Math.max(4,Math.round(W/320))), r=Math.min(W,H)*(.1+R()*.08), col=newCol();
+    for(let k=0;k<r*10;k++){ const a=Math.PI+R()*Math.PI, d=Math.sqrt(R()); const x=cx+Math.cos(a)*r*d, y=floorY+Math.sin(a)*r*.7*d; if(Math.sin(x*.18)*Math.cos(y*.16)>-.3) add(x,y,(floorY-y)/span+.1,col,a+Math.PI/2);} }
+
+  // Extra branching formations for density
+  for(let i=0;i<3;i++){ const fx=.1+i*.35+R()*.15, col=newCol(); for(let k=0;k<8;k++) branch(W*fx,floorY,-Math.PI/2+(k-4)*.15,H*.1,2,col); }
   // how early each dot loses its algae: mostly the colony's own tolerance, then its pattern (whole colony pales, sun-facing tops, random patches, or the base)
   for(const p of pts){ const C=colonies[p.ci], hgt=(C.bot-p.y)/Math.max(1,C.bot-C.top), w=C.pat==="upper"?hgt:C.pat==="base"?1-hgt:C.pat==="mosaic"?.5+.5*Math.sin(p.x*C.fx)*Math.cos(p.y*C.fy):R();
     p.v=.62*(1-C.tol)+.38*(.75*w+.25*R()); }
@@ -289,7 +342,27 @@ function spawn(kind,label,weight,note,x,y,wait,squeeze){
   const dots=s.pts.filter((_,i)=>i%Math.max(1,Math.ceil(s.pts.length/2600))===0).map(([ox,oy])=>({ox,oy,ph:Math.random()*6.28,c:COL[Math.floor(Math.random()*COL.length)],dx:(Math.random()-.5),dy:-.2-Math.random()*.8}));
   const side=Math.random()<.5?-1:1; words.push({kind,label,note,x:squeeze?(side<0?-s.w*.2:W+s.w*.2):x,y,gx:x,sq:squeeze?0:1,vx:(Math.random()-.5)*.3,size,w:s.w,h:s.h,age:0,wait:!!wait,released:!wait,ink,dots});
 }
-function tapAt(x,y){ if(phase!=="actions") return; for(const w of words) if(w.kind==="action"&&!w.released&&Math.abs(x-w.x)<w.w/2+10&&Math.abs(y-w.y)<w.h/2+10){ w.released=true; w.age=0; if(AC&&soundOn){ wordTouchSound(AC.currentTime,true); chime(AC.currentTime,true); } return; } }
+function tapAt(x,y){
+  // Handle actions in both old "actions" phase and new "flipping" phase
+  if(phase==="actions"||phase==="flipping"){
+    for(const w of words){
+      if(w.kind==="action"&&Math.abs(x-w.x)<w.w/2+10&&Math.abs(y-w.y)<w.h/2+10){
+        // New flipping phase: use waitingForClick
+        if(phase==="flipping"&&w.waitingForClick){
+          onActionClicked(w);
+          if(AC&&soundOn){ wordTouchSound(AC.currentTime,true); }
+          return;
+        }
+        // Old actions phase
+        if(phase==="actions"&&!w.released){
+          w.released=true; w.age=0;
+          if(AC&&soundOn){ wordTouchSound(AC.currentTime,true); chime(AC.currentTime,true); }
+          return;
+        }
+      }
+    }
+  }
+}
 const HOLD=CONFIG.WORD_HOLD_DURATION;
 function holdFor(w){ return w.kind==="action"?CONFIG.ACTION_HOLD_DURATION:HOLD; }
 function fadeFor(w){ return w.kind==="action"?CONFIG.ACTION_FADE_DURATION:CONFIG.WORD_FADE_DURATION; }
@@ -441,9 +514,10 @@ function wordTouchSound(t,isAction){
 }
 function soundStep(dt,h){ if(!AC||!soundOn) return; const t=AC.currentTime;
   const isHealthy=phase==="healthy"||phase==="open"||phase==="intro";
-  const isDying=phase==="record";
+  const isBleaching=phase==="bleaching"||phase==="zooming";
+  const isDying=phase==="record"||phase==="threats";
   const isDead=phase==="low";
-  const isRecovering=phase==="actions";
+  const isRecovering=phase==="actions"||phase==="flipping"||phase==="ending";
 
   // Healthy reef: warm, alive sounds
   if(isHealthy){
@@ -453,6 +527,14 @@ function soundStep(dt,h){ if(!AC||!soundOn) return; const t=AC.currentTime;
     // Shrimp snaps - reef is alive
     lastSnap+=dt*25; while(lastSnap>1){lastSnap-=1;snap(t+Math.random()*dt,.06+Math.random()*.12,Math.random()*2-1);}
     lastFish+=dt*.8; if(lastFish>1){lastFish=0;grunt(t+.05);}
+  }
+  // Bleaching: sounds fading as coral bleaches
+  else if(isBleaching){
+    bio.gain.setTargetAtTime(h*.6,t,.4);
+    padGain.gain.setTargetAtTime(.04*h,t,.4);
+    padFilter.frequency.setTargetAtTime(300+600*h,t,.4);
+    lastSnap+=dt*(8+18*h*h); while(lastSnap>1){lastSnap-=1;snap(t+Math.random()*dt,(.05+Math.random()*.1)*h,Math.random()*2-1);}
+    lastFish+=dt*(.2+.6*h*h); if(lastFish>1){lastFish=0;grunt(t+.05);}
   }
   // Dying: sounds fading with health
   else if(isDying){
@@ -490,6 +572,8 @@ const pressure=y=>EVENT(y)?2.2:.35+.9*(YMAP[y]||.15);
 const EV={1998:["1998","the first global bleaching event"],2010:["2010","the second"],2014:["2014 – 2017","the third, the longest"],2018:["2018 – 2022","the reports have not reached the archive yet"],2023:["2023 – 2025","the fourth, the largest: about 84% of the world's reef area"]};
 const Y0=Math.min(2026,Math.max(1980,+new URLSearchParams(location.search).get("at")||1980));
 let phase="intro",year=Y0,T=0,last=performance.now(),clock=0,said={},actionIdle=0;
+// New state for bleaching phase and grouped actions
+let currentBleachIndex=0, bleachStatementEl=null, allThreatsRevealed=false, threatWords=[], flipGroupIndex=0, flipInProgress=false;
 function whisperOn(a,b,ms){whisper.innerHTML=esc(a)+(b?`<small>${esc(b)}</small>`:"");whisper.style.opacity=1;if(ms)setTimeout(()=>whisper.style.opacity=0,ms);}
 function guideOn(s,ms){guide.textContent=s;guide.style.opacity=1;if(ms)setTimeout(()=>guide.style.opacity=0,ms);}
 const TW=Object.fromEntries(THREATS); for(const e of EVS){ e.th=e.th.filter(t=>TW[t]!=null); e.w=e.th.reduce((a,t)=>a+TW[t],0); }
@@ -577,18 +661,62 @@ addEventListener("keydown",e=>{ if(e.code==="Space"&&e.target===document.body){ 
 let timers=[], speed=1, paused=false; const YR=.8;
 function later(ms,f){ timers.push({at:T+ms/1000,f,id:story}); }
 function restart(){ story++; polypsTo(0); for(const p of pts){p.state="colour";p.claimed=false;p.weed=0;p.flash=0;} for(const q of lensPolyps) q.flash=0; words=[]; actionQueue=[]; currentActionWord=null; fleeingAlgae=[]; gatheringDots=[]; pendingThreats=[]; year=Y0; clock=0; said={}; phase="healthy"; zoomWant=0; yearEl.textContent=""; reelOff();
-  // ACT 1: Fall in love with the reef
-  whisperOn("a reef at night","full of colour",CONFIG.WHISPER_EXTRA); later(CONFIG.INTRO_EXPLORE_GUIDE,()=>guideOn("explore with your light",CONFIG.GUIDE_DURATION));
-  later(CONFIG.INTRO_ZOOM_START,()=>{ fx=W*.5; fy=floorY-H*.2; zoomWant=1; });
+  // Reset new state
+  currentBleachIndex=0; allThreatsRevealed=false; threatWords=[]; flipGroupIndex=0; flipInProgress=false;
+  bleachStatementEl.classList.add("hide");
+  bleachStatementEl.classList.remove("visible","entering","waiting");
+
+  // ACT 1: Fall in love with the reef (macro view)
+  whisperOn("a reef at night","full of colour",CONFIG.WHISPER_EXTRA);
+  later(CONFIG.INTRO_EXPLORE_GUIDE,()=>guideOn("explore with your light",CONFIG.GUIDE_DURATION));
   later(CONFIG.INTRO_SPECIES_MSG,()=>whisperOn("275 species of coral","endangered or worse",CONFIG.WHISPER_EXTRA));
-  later(CONFIG.INTRO_FIRST_EVENT_MSG,()=>{ whisperOn("1998","the first global bleaching event",CONFIG.WHISPER_LONG); });
-  later(CONFIG.INTRO_START_RECORD,()=>{ phase="record"; startEvent(0); }); }
+
+  // ACT 2: Start bleaching sequence (stay in macro view)
+  later(CONFIG.INTRO_FIRST_EVENT_MSG,()=>{
+    phase="bleaching";
+    showBleachStatement(0);
+  });
+}
 
 function frame(now){ requestAnimationFrame(frame); try{ tick(now); }catch(e){ console.error(e); } }
 function tick(now){ if((innerWidth&&Math.abs(innerWidth-W)>2)||(innerHeight&&Math.abs(innerHeight-H)>2)||!pts.length) layout(); if(!W||!H) return;
   const dt=paused?0:Math.min((now-last)/1000,.1)*speed; last=now; T+=dt; const h=health();
   if(timers.length){ const due=timers.filter(t=>t.at<=T); timers=timers.filter(t=>t.at>T); for(const t of due) if(t.id===story) t.f(); }
   syncBar(); reelStep(dt);
+  // New phases: bleaching, zooming, threats, flipping, ending
+  if(phase==="bleaching"){
+    // Waiting for user to touch bleach statements - handled by click events
+  }
+  if(phase==="zooming"){
+    // Smooth zoom transition - handled by zoomWant
+  }
+  if(phase==="threats"){
+    // Check if all threats have been revealed
+    checkAllThreatsRevealed();
+  }
+  if(phase==="flipping"){
+    // Animate shaking and merging threats
+    for(const w of words){
+      if(w.shaking){
+        w.shakeOffset=(w.shakeOffset||0)+dt*20;
+      }
+      if(w.merging&&w.mergeTarget){
+        w.x+=(w.mergeTarget.x-w.x)*dt*3;
+        w.y+=(w.mergeTarget.y-w.y)*dt*3;
+      }
+    }
+    for(const t of pendingThreats){
+      if(t.shaking){
+        t.shakeOffset=(t.shakeOffset||0)+dt*20;
+      }
+      if(t.merging&&t.mergeTarget){
+        t.x+=(t.mergeTarget.x-t.x)*dt*3;
+        t.y+=(t.mergeTarget.y-t.y)*dt*3;
+      }
+    }
+  }
+
+  // Keep old record phase for compatibility with debug bar
   if(phase==="record"){ et+=dt;
     // Move to next event when all threats revealed and faded (no pending, no gathered words)
     if(et>CONFIG.EVENT_MIN_DURATION&&pendingThreats.length===0&&!words.some(w=>w.kind==="threat")){ if(ei<EVS.length-1) startEvent(ei+1); else { phase="low"; yearEl.textContent=""; reelOff(); zoomWant=0; year=2027;
@@ -658,7 +786,24 @@ function step(dt,h){ const k=dt*60;
     const tgx=f.target?f.target.x:W/2, tgy=f.target?f.target.y-6:floorY-H*.15; const dx=tgx-f.x,dy=tgy-f.y,d=Math.hypot(dx,dy)||1;
     f.x+=dx/d*Math.min(d,1.4*k); f.y+=dy/d*Math.min(d,1.4*k); f.dir=dx>0?1:-1;
     if(f.target&&d<10) for(const p of pts){ const ex=p.x-f.x,ey=p.y-f.y; if(ex*ex+ey*ey<400) p.weed=Math.max(0,p.weed-dt*.6); } }
-  for(const f of fish){ const leave=f.k>h*1.05; f.away=Math.max(0,Math.min(1,f.away+(leave?.008:-.006)*k)); f.x+=f.v*(1+f.away*3)*k*.6; if(f.x<-30)f.x=W+30; if(f.x>W+30)f.x=-30; }
+  for(const f of fish){
+    // During bleaching/threats, fish only leave. During flipping, they can return.
+    const isBleachingOrThreats=phase==="bleaching"||phase==="zooming"||phase==="threats";
+    const isRecovering=phase==="flipping"||phase==="ending";
+    const leave=f.k>h*1.05;
+    // Fish leave during bleaching, return during recovery based on health
+    let delta=0;
+    if(isBleachingOrThreats){
+      delta=leave?.01:0; // Only leave, don't return
+    } else if(isRecovering){
+      delta=leave?.004:-.012; // Return faster during recovery
+    } else {
+      delta=leave?.008:-.006; // Normal behavior
+    }
+    f.away=Math.max(0,Math.min(1,f.away+delta*k));
+    f.x+=f.v*(1+f.away*3)*k*.6;
+    if(f.x<-30)f.x=W+30; if(f.x>W+30)f.x=-30;
+  }
   const anH=anemone?localHealth(anemone.x,anemone.y,U*.25):-1; if(!anemone) return; anemone.h=anH<0?h:anH;
   for(const c of clowns) c.away=Math.max(0,Math.min(1,c.away+(anemone.h<.35?.006:-.006)*k));
   if(!turtle&&Math.random()<dt/35) turtle={x:-120,y:H*(.18+Math.random()*.25),v:.45,ph:0};
@@ -767,7 +912,10 @@ function step(dt,h){ const k=dt*60;
     // Mark when formed
     if(t.formed&&!t.formedAt) t.formedAt=T;
     // Remove after being visible for set duration (allows event to progress)
-    if(t.formed&&t.formedAt&&T-t.formedAt>CONFIG.THREAT_VISIBLE_DURATION) pendingThreats.splice(i,1);
+    // In "threats" phase, threats persist until all are revealed and we transition to flipping
+    if(phase!=="threats"&&phase!=="flipping"){
+      if(t.formed&&t.formedAt&&T-t.formedAt>CONFIG.THREAT_VISIBLE_DURATION) pendingThreats.splice(i,1);
+    }
   }
   const nCr=crN; crN=0;
   for(const q of lensPolyps){
@@ -990,6 +1138,201 @@ document.getElementById("start").onclick=()=>{ document.querySelectorAll(".over"
 document.querySelectorAll("[data-about]").forEach(b=>b.onclick=()=>document.getElementById("about").classList.remove("hide"));
 document.querySelector("[data-close]").onclick=()=>document.getElementById("about").classList.add("hide");
 const sb=document.getElementById("snd"); sb.onclick=()=>{ soundOn=!soundOn; sb.textContent=soundOn?"sound on":"sound off"; if(master) master.gain.setTargetAtTime(soundOn?.9:0,AC.currentTime,.2); };
+
+// Bleach statement element and interaction
+bleachStatementEl=document.getElementById("bleachStatement");
+function showBleachStatement(idx){
+  console.log("showBleachStatement called with idx:", idx, "phase:", phase);
+  if(idx>=BLEACH_EVENTS.length){ startThreatsPhase(); return; }
+  const ev=BLEACH_EVENTS[idx];
+  console.log("Showing bleach event:", ev);
+  bleachStatementEl.querySelector(".year").textContent=ev.label;
+  bleachStatementEl.querySelector(".percent").textContent=ev.percent+"% bleached";
+  bleachStatementEl.classList.remove("hide","visible","entering");
+  bleachStatementEl.classList.add("entering");
+  setTimeout(()=>{
+    bleachStatementEl.classList.remove("entering");
+    bleachStatementEl.classList.add("visible","waiting");
+    console.log("Bleach statement should now be visible, classes:", bleachStatementEl.className);
+  },50);
+  yearEl.textContent=ev.label;
+  whisperOn(ev.title,"",CONFIG.WHISPER_MEDIUM);
+  reelSet(REELS[idx]||[]);
+}
+function triggerBleach(){
+  if(phase!=="bleaching"||currentBleachIndex>=BLEACH_EVENTS.length) return;
+  bleachStatementEl.classList.remove("waiting");
+  const ev=BLEACH_EVENTS[currentBleachIndex];
+  const targetFrac=ev.percent/100;
+  // Bleach to this percentage
+  bleachTo(targetFrac);
+  // Spawn fleeing algae for visual effect
+  const numFleeing=Math.floor((targetFrac-(currentBleachIndex>0?BLEACH_EVENTS[currentBleachIndex-1].percent/100:0))*80);
+  for(let i=0;i<numFleeing;i++){
+    const p=pts[Math.floor(Math.random()*pts.length)];
+    if(p) fleeingAlgae.push({x:p.x,y:p.y,vx:(Math.random()-.5)*4,vy:-1.5-Math.random()*3,c:p.c,life:1,size:2+Math.random()*3});
+  }
+  if(AC&&soundOn) bleachSound(AC.currentTime);
+  shake=.4;
+  // Hide statement and show next after delay
+  setTimeout(()=>{
+    bleachStatementEl.classList.remove("visible");
+    bleachStatementEl.classList.add("hide");
+    currentBleachIndex++;
+    if(currentBleachIndex<BLEACH_EVENTS.length){
+      setTimeout(()=>showBleachStatement(currentBleachIndex),1500);
+    } else {
+      // All bleaching done - transition to zoom and threats
+      setTimeout(()=>startZoomTransition(),2000);
+    }
+  },1200);
+}
+bleachStatementEl.onclick=triggerBleach;
+bleachStatementEl.ontouchend=e=>{ e.preventDefault(); triggerBleach(); };
+
+function startZoomTransition(){
+  phase="zooming";
+  yearEl.textContent="";
+  reelOff();
+  whisperOn("look closer","into the coral",CONFIG.WHISPER_MEDIUM);
+  // Smooth zoom in
+  fx=W/2; fy=H/2;
+  zoomWant=1;
+  setTimeout(()=>startThreatsPhase(),3000);
+}
+
+function startThreatsPhase(){
+  phase="threats";
+  allThreatsRevealed=false;
+  threatWords=[];
+  words=[]; pendingThreats=[]; gatheringDots=[];
+  guideOn("wipe across the coral to reveal what threatens it",CONFIG.GUIDE_DURATION);
+  // Queue all 14 threats to be revealed by wiping
+  THREATS.forEach(([label,weight])=>queueThreat(label,weight));
+}
+
+function checkAllThreatsRevealed(){
+  if(phase!=="threats"||allThreatsRevealed) return;
+  // Count formed threats (visible on screen)
+  const formedCount=pendingThreats.filter(t=>t.formed).length + threatWords.length;
+  if(formedCount>=THREATS.length){
+    allThreatsRevealed=true;
+    // All threats visible - start the shake indication
+    setTimeout(()=>startFlipSequence(),2000);
+  }
+}
+
+function startFlipSequence(){
+  phase="flipping";
+  flipGroupIndex=0;
+  flipInProgress=false;
+  whisperOn("what can we do?","",CONFIG.WHISPER_MEDIUM);
+  setTimeout(()=>flipNextGroup(),1500);
+}
+
+function flipNextGroup(){
+  if(flipGroupIndex>=THREAT_ACTION_GROUPS.length){
+    // All groups flipped - end sequence
+    phase="ending";
+    setTimeout(()=>{
+      zoomWant=0;
+      whisperOn("the colour comes back","from the inside out",CONFIG.WHISPER_EXTRA);
+    },1000);
+    setTimeout(()=>whisperOn("every tenth of a degree matters","",CONFIG.WHISPER_EXTRA),5000);
+    setTimeout(()=>restart(),12000);
+    return;
+  }
+
+  flipInProgress=true;
+  const group=THREAT_ACTION_GROUPS[flipGroupIndex];
+
+  // Make threats in this group shake
+  for(const w of words){
+    if(w.kind==="threat"&&group.threats.includes(w.label)){
+      w.shaking=true;
+    }
+  }
+  for(const t of pendingThreats){
+    if(group.threats.includes(t.label)){
+      t.shaking=true;
+    }
+  }
+
+  // After shaking, merge them into action
+  setTimeout(()=>mergeThreatsToAction(group),1500);
+}
+
+function mergeThreatsToAction(group){
+  // Find center position for the action
+  let cx=W/2, cy=H/2, count=0;
+
+  // Collect all threat positions
+  for(const w of words){
+    if(w.kind==="threat"&&group.threats.includes(w.label)){
+      cx+=w.x; cy+=w.y; count++;
+      w.merging=true;
+      w.mergeTarget={x:W/2,y:H/2};
+    }
+  }
+  for(const t of pendingThreats){
+    if(group.threats.includes(t.label)){
+      cx+=t.x; cy+=t.y; count++;
+      t.merging=true;
+      t.mergeTarget={x:W/2,y:H/2};
+    }
+  }
+
+  if(count>0){ cx/=count+1; cy/=count+1; }
+
+  // After merge animation, spawn action word
+  setTimeout(()=>{
+    // Remove merged threats
+    words=words.filter(w=>!(w.kind==="threat"&&group.threats.includes(w.label)));
+    pendingThreats=pendingThreats.filter(t=>!group.threats.includes(t.label));
+    gatheringDots=gatheringDots.filter(d=>!group.threats.includes(d.threat?.label));
+
+    // Find action data
+    const actionData=ACTIONS.find(a=>a[0]===group.action);
+    if(actionData){
+      spawn("action",actionData[0],actionData[1],actionData[2],cx,cy,true);
+      const newAction=words[words.length-1];
+      newAction.waitingForClick=true;
+      guideOn("touch to bring colour back",CONFIG.GUIDE_DURATION);
+    }
+    flipInProgress=false;
+  },1000);
+}
+
+function onActionClicked(w){
+  if(!w.waitingForClick) return;
+  w.waitingForClick=false;
+  w.released=true;
+  w.age=0;
+
+  // Bring back some color
+  const restoreFrac=1/THREAT_ACTION_GROUPS.length;
+  const toRestore=Math.floor(pts.length*restoreFrac);
+  const whitePts=pts.filter(p=>p.state==="white");
+  for(let i=0;i<Math.min(toRestore,whitePts.length);i++){
+    const p=whitePts[Math.floor(Math.random()*whitePts.length)];
+    if(p.state==="white"){ p.state="colour"; p.flash=1; p.weed=0; }
+  }
+
+  // Also restore polyps
+  const whitePolyps=lensPolyps.filter(q=>q.white);
+  const polypsToRestore=Math.floor(whitePolyps.length*restoreFrac);
+  for(let i=0;i<polypsToRestore;i++){
+    const q=whitePolyps[Math.floor(Math.random()*whitePolyps.length)];
+    if(q&&q.white){ q.white=false; q.load=0; q.flash=1; }
+  }
+
+  if(AC&&soundOn) chime(AC.currentTime,true);
+
+  // Move to next group
+  flipGroupIndex++;
+  setTimeout(()=>flipNextGroup(),1500);
+}
+
 layout(); requestAnimationFrame(frame);
 }
 </script>
