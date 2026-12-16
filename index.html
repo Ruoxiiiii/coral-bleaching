@@ -38,6 +38,13 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 #whisper.fade-to-white span:nth-child(4){color:#69db7c;animation-delay:0.45s}
 #whisper.fade-to-white span:nth-child(5){color:#4dabf7;animation-delay:0.6s}
 @keyframes fadeToWhite{0%{color:inherit}100%{color:#eef4f2}}
+@keyframes attentionPulse{0%,100%{color:#eef4f2;text-shadow:0 0 10px rgba(255,255,255,0.3)}30%{color:var(--c);text-shadow:0 0 20px var(--c)}70%{color:var(--c);text-shadow:0 0 20px var(--c)}}
+#whisper.attention span{display:inline-block;animation:attentionPulse 2s ease-in-out infinite}
+#whisper.attention span:nth-child(1){--c:#ff6b9d;animation-delay:0s}
+#whisper.attention span:nth-child(2){--c:#ffa94d;animation-delay:0.1s}
+#whisper.attention span:nth-child(3){--c:#ffd43b;animation-delay:0.2s}
+#whisper.attention span:nth-child(4){--c:#69db7c;animation-delay:0.3s}
+#whisper.attention span:nth-child(5){--c:#4dabf7;animation-delay:0.4s}
 #guide{position:fixed;left:50%;bottom:98px;transform:translateX(-50%);z-index:2;pointer-events:none;font-size:18px;opacity:0;transition:opacity 0.5s;font-style:italic;color:rgba(233,241,239,.75);text-align:center;width:min(640px,92vw)}
 #clickExplain{position:fixed;z-index:1;pointer-events:none;font-size:clamp(24px,3vw,36px);line-height:1.2;opacity:0;transition:opacity 0.6s;color:#eef4f2;text-align:center;text-transform:uppercase;font-weight:700;transform:translate(-50%,-50%);padding:50px 80px;white-space:nowrap}
 #clickExplain>div{display:block;white-space:nowrap}
@@ -117,7 +124,17 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 <h1 style="font-size:54px">about</h1>
 <ul class="notes">
 <li><b>The coral.</b> Reef-building corals live with microscopic algae (zooxanthellae) that feed them and give most of their colour. In bleaching the coral expels them and its white skeleton shows. A bleached coral is alive but starving; if the algae do not return in time, it dies. Here each colony has its own heat tolerance and bleaches its own way (all at once, from the sunlit top, from the base, or in patches), paling before it turns white. The reef and polyps are drawn, not measured.</li>
-<li><b>Threat words → white algae.</b> The threats the IUCN Red List (2024 assessments) lists for the 275 Critically Endangered and Endangered reef-building corals; each word's size and the white it brings follow how many of the 275 species it is listed for (heat: 275). They arrive most heavily in the four global bleaching events (1998, 2010, 2014–17, 2023–25; NOAA Coral Reef Watch), otherwise in a lighter stream scaled by the yearly share of bleaching reports at moderate or worse (Virgen-Urcelay &amp; Donner 2023, Bleaching Database V2, PLOS ONE).</li>
+<li><b>Threat words → white algae.</b> The threats the IUCN Red List (2024) lists for 877 reef-building coral species. The percentage shows how many of these 877 species are affected by each threat. They arrive most heavily in the four global bleaching events (1998, 2010, 2014–17, 2023–25; NOAA Coral Reef Watch).
+<br><br><b>Data mapping (IUCN codes → threats → actions):</b><br>
+<small style="line-height:1.6;display:block;margin-top:4px">
+11.3 Temperature extremes (99%) → "the heat" → "the carbon we cut"<br>
+1.1 Housing &amp; urban areas (87%) → "the cities on the coast" → "the shoreline we protect"<br>
+4.3 Shipping lanes (87%) → "the vessels passing through" → "the moorings we use"<br>
+1.2 Commercial &amp; industrial (87%) → "the factories on shore" → "the discharge we clean"<br>
+6.1 Recreational activities (87%) → "the fins and touch" → "the distance we keep"<br>
+9.1 Sewage (87%) → "the sewage" → "the wastewater we treat"<br>
+9.3.2 Soil erosion (86%) → "the runoff from farms" → "the crops we cover"
+</small></li>
 <li><b>Action words → coloured algae.</b> The conservation actions IUCN lists for the same species, weighted by species count, plus: every tenth of a degree (IPCC SR1.5; IUCN), clean water, less runoff from the land, let the fish come back (Gove et al. 2023, Nature), each weighted by the species listing the threat it answers. Shielding and releasing words are the artwork, not a claim that a gesture heals a reef.</li>
 <li><b>Creatures.</b> Fish leave as the reef bleaches; degraded reefs attract far fewer young fish (Gordon et al. 2018). Anemones also host algae and bleach. Seaweed spreads over bleached and dead coral; parrotfish and other grazers keep it down so new coral can settle (NOAA; Australian Research Council). The turtle is a witness, not data.</li>
 <li><b>Sound.</b> Synthesised: sea swell, snapping shrimp, fish calls and a chord for the coral. As colour is lost the living sounds fall by up to 15 dB, as recorded on degraded reefs of the Great Barrier Reef (Gordon et al. 2018, Nature Communications).</li>
@@ -217,17 +234,18 @@ const CONFIG = {
 // ==================== END CONFIG ====================
 
 const WF="\"Space Mono\",monospace", WS="700";
-const THREATS = [["the heat", 275], ["the cities on the coast", 257], ["the ships", 257], ["what we put in their water", 257], ["the storms grow stronger", 256], ["our fins", 255], ["our anchors", 255], ["our touch", 255], ["the disease that follows", 255], ["where we vacation", 255], ["the starfish that eat them", 255], ["the acid in the sea", 254], ["the soil from our farms", 254], ["the nets", 247]];
-const ACTIONS = [["every emission we stop", 275, "IPCC \u00b7 answers the heat"], ["clean the water", 257, "Gove et al. 2023 \u00b7 answers disease & pollution"], ["build further back", 257, "answers coastal development"], ["protect the land", 254, "Gove et al. 2023 \u00b7 answers sediment runoff"], ["let the fish return", 247, "Gove et al. 2023 \u00b7 answers overfishing"], ["tread lightly", 255, "answers tourism & recreation"]];
+const THREATS = [["the heat", 872], ["the cities on the coast", 764], ["the vessels passing through", 763], ["the factories on shore", 763], ["the fins and touch", 762], ["the sewage", 761], ["the runoff from farms", 758]];
+const ACTIONS = [["the carbon we cut", 872, "answers the heat"], ["the shoreline we protect", 764, "answers coastal development"], ["the moorings we use", 763, "answers shipping impacts"], ["the discharge we clean", 763, "answers industrial pollution"], ["the distance we keep", 762, "answers recreation impacts"], ["the wastewater we treat", 761, "answers sewage"], ["the crops we cover", 758, "answers farm runoff"]];
 
 // Threat-to-action groupings: which threats merge into which action
 const THREAT_ACTION_GROUPS = [
-  { action: "every emission we stop", threats: ["the heat", "the storms grow stronger", "the acid in the sea"] },
-  { action: "clean the water", threats: ["what we put in their water", "the disease that follows"] },
-  { action: "build further back", threats: ["the cities on the coast", "the ships"] },
-  { action: "protect the land", threats: ["the soil from our farms"] },
-  { action: "let the fish return", threats: ["the nets", "the starfish that eat them"] },
-  { action: "tread lightly", threats: ["where we vacation", "our fins", "our anchors", "our touch"] }
+  { action: "the carbon we cut", threats: ["the heat"] },
+  { action: "the shoreline we protect", threats: ["the cities on the coast"] },
+  { action: "the moorings we use", threats: ["the vessels passing through"] },
+  { action: "the discharge we clean", threats: ["the factories on shore"] },
+  { action: "the distance we keep", threats: ["the fins and touch"] },
+  { action: "the wastewater we treat", threats: ["the sewage"] },
+  { action: "the crops we cover", threats: ["the runoff from farms"] }
 ];
 
 // Bleaching events with cumulative percentages (realistic values, not 100%)
@@ -600,7 +618,7 @@ let phase="intro",year=Y0,T=0,last=performance.now(),clock=0,said={},actionIdle=
 let currentBleachIndex=0, allThreatsRevealed=false, threatWords=[], flipGroupIndex=0, flipInProgress=false;
 function whisperOn(a,b,ms,style="white"){
   whisper.className=""; // Reset classes
-  if(style==="colorful"||style==="fade-to-white"){
+  if(style==="colorful"||style==="fade-to-white"||style==="attention"){
     // Wrap each word in a span for color animation
     const colorWords=w=>w.split(" ").map(word=>`<span>${esc(word)}</span>`).join(" ");
     whisper.innerHTML=colorWords(a)+(b?`<small>${colorWords(b)}</small>`:"");
@@ -675,7 +693,9 @@ function queueThreat(label,weight){
   const dots=s.pts.map(([ox,oy])=>({ox,oy,x:bx+ox,y:by+oy,arrived:false,ph:Math.random()*6.28}));
   // Longer words need proportionally fewer dots to form (so they appear faster)
   const dotsNeededRatio=Math.max(.4,CONFIG.THREAT_DOTS_NEEDED_RATIO*(12/Math.max(12,label.length)));
-  pendingThreats.push({label,weight,x:bx,y:by,w:s.w,h:s.h,dots,dotsNeeded:Math.ceil(dots.length*dotsNeededRatio),dotsArrived:0,revealed:false,age:0,size});
+  // Add index for staggered auto-forming
+  const idx=pendingThreats.length;
+  pendingThreats.push({label,weight,x:bx,y:by,w:s.w,h:s.h,dots,dotsNeeded:Math.ceil(dots.length*dotsNeededRatio),dotsArrived:0,revealed:false,age:0,size,idx,queuedAt:T});
 }
 let story=0;
 function bleachTo(f){ polypsTo(f); const order=pts.slice().sort((a,b)=>b.v-a.v), n=Math.round(f*pts.length); order.forEach((p,i)=>{ p.state=i<n?"white":"colour"; p.claimed=false; p.weed=i<n?Math.min(1,f*.6):0; }); }
@@ -982,12 +1002,15 @@ function step(dt,h){ const k=dt*60;
       }
     }
   }
-  // Age pending threats - only after wiping starts
+  // Age pending threats - only after wiping starts, staggered by index
   for(let i=pendingThreats.length-1;i>=0;i--){
     const t=pendingThreats[i];
-    if(wipingStarted) t.age+=dt; // Only age threats after wiping starts
-    // Auto-form after timeout if user doesn't interact enough - only after wiping started
-    if(wipingStarted&&!t.formed&&t.age>CONFIG.THREAT_AUTO_FORM_TIME){
+    // Stagger aging: each threat waits 2 seconds after the previous one
+    const staggerDelay=(t.idx||0)*2;
+    const timeSinceWipe=wipingStarted?(T-(t.queuedAt||0)):0;
+    if(wipingStarted&&timeSinceWipe>staggerDelay) t.age+=dt; // Only age after stagger delay
+    // Auto-form after timeout if user doesn't interact enough - only after wiping started and stagger delay
+    if(wipingStarted&&timeSinceWipe>staggerDelay&&!t.formed&&t.age>CONFIG.THREAT_AUTO_FORM_TIME){
       t.formed=true; t.formedAt=T;
       // Create gathering dots at target positions so the word is visible
       for(const d of t.dots){
@@ -1142,9 +1165,13 @@ function drawLens(lh,full){ const g=ctx; if(!full&&lensR<4) return; const tx_=tx
     for(const a of fleeingAlgae){ const [r,gg,b]=a.c; const alpha=Math.min(1,a.life)*0.85; g.fillStyle=`rgba(${r},${gg},${b},${alpha})`; g.beginPath(); g.arc(a.x,a.y,a.size,0,6.283); g.fill(); }
     // Gathering dots ARE the word - they flow from coral and settle into letter positions
     if(full){
-      // First draw faint ghost outlines for dots that haven't arrived yet - only if wiping started
+      // First draw faint ghost outlines for dots that haven't arrived yet - only if wiping started, staggered
       if(wipingStarted){
         for(const t of pendingThreats){
+          // Only show threats that have passed their stagger delay
+          const staggerDelay=(t.idx||0)*2;
+          const timeSinceWipe=T-(t.queuedAt||0);
+          if(timeSinceWipe<staggerDelay) continue;
           const progress=Math.min(1,t.dotsArrived/t.dotsNeeded);
           for(const d of t.dots){
             if(d.arrived) continue; // arrived dots are drawn as gathering dots
@@ -1240,9 +1267,13 @@ function draw(h){ const g=ctx, z=ez(zoom); shake=Math.max(0,shake-1/60); threatF
   if(caughtTot>0){ const r=14+Math.sqrt(caughtTot)*2.2, gl=g.createRadialGradient(tx,ty,0,tx,ty,r*2); gl.addColorStop(0,`rgba(238,244,242,${Math.min(.35,caughtTot/600)})`); gl.addColorStop(1,"rgba(238,244,242,0)"); g.globalCompositeOperation="lighter"; g.fillStyle=gl; g.beginPath(); g.arc(tx,ty,r*2,0,6.283); g.fill(); g.globalCompositeOperation="source-over"; }
   // Draw gathering dots and pending threat targets when zoomed out - only after wiping starts
   if(m<=0&&(gatheringDots.length>0||(pendingThreats.length>0&&wipingStarted))){ g.globalCompositeOperation="lighter";
-    // First draw faint ghost outlines for dots that haven't arrived yet - only if wiping started
+    // First draw faint ghost outlines for dots that haven't arrived yet - only if wiping started, staggered
     if(wipingStarted){
       for(const t of pendingThreats){
+        // Only show threats that have passed their stagger delay
+        const staggerDelay=(t.idx||0)*2;
+        const timeSinceWipe=T-(t.queuedAt||0);
+        if(timeSinceWipe<staggerDelay) continue;
         const progress=Math.min(1,t.dotsArrived/t.dotsNeeded);
         for(const d of t.dots){
           if(d.arrived) continue;
@@ -1445,7 +1476,7 @@ function startFlipSequence(){
   phase="flipping";
   flipGroupIndex=0;
   flipInProgress=false;
-  whisperOn("what can we do?","",CONFIG.WHISPER_MEDIUM);
+  whisperOn("what can we do?","",CONFIG.WHISPER_MEDIUM,"attention");
   setTimeout(()=>flipNextGroup(),1500);
 }
 
