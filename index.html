@@ -252,6 +252,8 @@ const CONFIG = {
   ACTION_NEXT_PAUSE: 0.8,         // Pause before the next action appears
   THREAT_DOT_ALPHA: 1,            // Threat word brightness (0-1). No glow.
 
+  LAST_SENTENCE_TIME: 20,         // "every tenth of a degree matters" stays this many seconds
+
   // --- WORD DISPLAY ---
   WORD_HOLD_DURATION: 1.2,        // Seconds word stays solid before dispersing
   WORD_FADE_DURATION: 0.6,        // Seconds for word to fade out
@@ -1446,7 +1448,7 @@ function flipNextGroup(){
   if(flipGroupIndex>=THREAT_ACTION_GROUPS.length){
     phase="ending";
     later(1000,()=>{ zoomWant=0; yearEl.textContent=""; whisperOn("the colour comes back","from the inside out",CONFIG.WHISPER_EXTRA,"colorful"); whisper.classList.add("plate"); });
-    later(9000,()=>{ whisperOn("every tenth of a degree matters","",CONFIG.WHISPER_EXTRA,"colorful"); whisper.classList.add("plate"); });
+    later(9000,()=>whisperOn("every tenth of a degree matters","",CONFIG.LAST_SENTENCE_TIME*1000,"colorful"));
     // no loop: the piece stays here until someone presses "reef night"
     return;
   }
