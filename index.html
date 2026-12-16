@@ -315,7 +315,7 @@ addEventListener("resize",layout);
 function health(){ let c=0; for(const p of pts) if(p.state==="colour") c++; return pts.length?c/pts.length:1; }
 
 // ---------- the torch ----------
-let holdT=0,caughtN=0,caughtTot=0,dropped=0,bRate=0,muteCrack=0,shake=0,threatFlash=0,lastPX=-1,lastPY=-1,tx=0,ty=0,ptx=-1,pty=-1,down=false,lastMove=-99,lens=0,lensWant=1,lensR=0,fullDive=0,zoom=0,zoomWant=0,fx=0,fy=0,circleEntering=false;
+let holdT=0,caughtN=0,caughtTot=0,dropped=0,bRate=0,muteCrack=0,shake=0,threatFlash=0,lastPX=-1,lastPY=-1,tx=0,ty=0,ptx=-1,pty=-1,down=false,lastMove=-99,lens=0,lensWant=1,lensR=0,fullDive=0,zoom=0,zoomWant=0,fx=0,fy=0,circleEntering=false,wipingStarted=false;
 const ez=z=>z*z*(3-2*z);
 cv.addEventListener("pointermove",e=>{ptx=e.clientX;pty=e.clientY;lastMove=T;});
 cv.addEventListener("pointerleave",()=>{ptx=-1;pty=-1;});
@@ -682,7 +682,7 @@ function bleachTo(f){ polypsTo(f); const order=pts.slice().sort((a,b)=>b.v-a.v),
 function cumFrac(ev){ let a=0; for(let k=0;k<ev;k++) a+=EVS[k].w; return a/EVW; }
 function jump(ch){ muteCrack=T+.5; story++; timers=[]; words=[]; actionQueue=[]; currentActionWord=null; fleeingAlgae=[]; gatheringDots=[]; pendingThreats=[]; said={}; clock=0; fx=W*.5; fy=floorY-H*.2; whisper.style.opacity=0; if(clickExplainEl)clickExplainEl.style.opacity=0; reelOff();
   // Reset new state vars
-  currentBleachIndex=0; allThreatsRevealed=false; threatWords=[]; flipGroupIndex=0; flipInProgress=false; currentBleachWord=null;
+  currentBleachIndex=0; allThreatsRevealed=false; threatWords=[]; flipGroupIndex=0; flipInProgress=false; currentBleachWord=null; wipingStarted=false;
   if(ch===0){ restart(); return; }
   if(ch===1){
     // Jump to bleaching phase at first event
@@ -713,50 +713,48 @@ let timers=[], speed=1, paused=false; const YR=.8;
 function later(ms,f){ timers.push({at:T+ms/1000,f,id:story}); }
 function restart(){ story++; polypsTo(0); for(const p of pts){p.state="colour";p.claimed=false;p.weed=0;p.flash=0;} for(const q of lensPolyps){ q.flash=0; q.white=false; q.load=0; for(const t of q.tent) for(const al of t.algae){ al.detached=false; al.gone=0; } } words=[]; actionQueue=[]; currentActionWord=null; fleeingAlgae=[]; gatheringDots=[]; pendingThreats=[]; year=Y0; clock=0; said={}; phase="healthy"; zoomWant=0; circleEntering=false; yearEl.textContent=""; reelOff();
   // Reset new state
-  currentBleachIndex=0; allThreatsRevealed=false; threatWords=[]; flipGroupIndex=0; flipInProgress=false; currentBleachWord=null;
+  currentBleachIndex=0; allThreatsRevealed=false; threatWords=[]; flipGroupIndex=0; flipInProgress=false; currentBleachWord=null; wipingStarted=false;
 
   // ACT 1: Fall in love with the reef (macro view) - COLORFUL
+  // Using setTimeout with story ID check to ensure reliable execution
+  const introStory = story;
   whisperOn("a reef at night","full of colour",CONFIG.WHISPER_EXTRA,"colorful");
-  later(CONFIG.INTRO_EXPLORE_GUIDE,()=>guideOn("explore with your light",CONFIG.GUIDE_DURATION));
+  setTimeout(()=>{ if(story===introStory) guideOn("explore with your light",CONFIG.GUIDE_DURATION); }, CONFIG.INTRO_EXPLORE_GUIDE);
 
   // ACT 2: Explain bleaching (after reef night message fully fades) - WHITE
   const bleachMsgTime = CONFIG.WHISPER_EXTRA + 1000;
-  later(bleachMsgTime,()=>{
-    whisperOn("four times the world has bleached","the coral turned white",CONFIG.WHISPER_MEDIUM,"white");
-  });
+  setTimeout(()=>{
+    if(story===introStory) whisperOn("four times the world has bleached","the coral turned white",CONFIG.WHISPER_MEDIUM,"white");
+  }, bleachMsgTime);
 
   // ACT 3: Third sentence - algae leaving (fades from color to white)
   const algaeMsgTime = bleachMsgTime + CONFIG.WHISPER_MEDIUM + 1000;
-  later(algaeMsgTime,()=>{
-    whisperOn("the algae start leaving","and the colour fades away",CONFIG.WHISPER_MEDIUM,"fade-to-white");
-  });
+  setTimeout(()=>{
+    if(story===introStory) whisperOn("the algae start leaving","and the colour fades away",CONFIG.WHISPER_MEDIUM,"fade-to-white");
+  }, algaeMsgTime);
 
   // ACT 4: Circle enters from side, moves to center, then expands
   const circleEnterTime = algaeMsgTime + CONFIG.WHISPER_MEDIUM + 2000;
 
   // Step 1: Circle appears from left side
-  later(circleEnterTime,()=>{
-    circleEntering=true;
-    fx=-100; fy=H/2;  // Start off-screen left
-    tx=-100; ty=H/2;  // Reset position to match
-  });
+  setTimeout(()=>{
+    if(story===introStory){ circleEntering=true; fx=-100; fy=H/2; tx=-100; ty=H/2; }
+  }, circleEnterTime);
 
   // Step 2: Move circle to center (after 200ms)
-  later(circleEnterTime + 200,()=>{
-    fx=W/2; fy=H/2;
-  });
+  setTimeout(()=>{
+    if(story===introStory){ fx=W/2; fy=H/2; }
+  }, circleEnterTime + 200);
 
   // Step 3: Start expansion after circle reaches center (1.5s to glide in)
-  later(circleEnterTime + 1700,()=>{
-    circleEntering=false;
-    zoomWant=1;
-  });
+  setTimeout(()=>{
+    if(story===introStory){ circleEntering=false; zoomWant=1; }
+  }, circleEnterTime + 1700);
 
   // ACT 5: Start bleaching after zoom expansion completes
-  later(circleEnterTime + 1700 + 3000,()=>{
-    phase="bleaching";
-    showBleachEvent(0);
-  });
+  setTimeout(()=>{
+    if(story===introStory){ phase="bleaching"; showBleachEvent(0); }
+  }, circleEnterTime + 1700 + 3000);
 }
 
 function frame(now){ requestAnimationFrame(frame); try{ tick(now); }catch(e){ console.error(e); } }
@@ -908,6 +906,8 @@ function step(dt,h){ const k=dt*60;
   const cursorSpeed=Math.hypot(svx,svy);
   let wipedAny=false;
   if(pendingThreats.length>0&&ptx>=0&&cursorSpeed>CONFIG.WIPE_SPEED_THRESHOLD){
+    // Mark that user has started wiping - threats can now appear
+    if(phase==="threats"&&!wipingStarted) wipingStarted=true;
     // Distribute dots across all pending threats, prioritizing those that need more dots
     const pickThreat=()=>{
       // Find threats that still need dots, prefer those with fewer arrived
@@ -982,11 +982,12 @@ function step(dt,h){ const k=dt*60;
       }
     }
   }
-  // Age pending threats
+  // Age pending threats - only after wiping starts
   for(let i=pendingThreats.length-1;i>=0;i--){
-    const t=pendingThreats[i]; t.age+=dt;
-    // Auto-form after timeout if user doesn't interact enough
-    if(!t.formed&&t.age>CONFIG.THREAT_AUTO_FORM_TIME){
+    const t=pendingThreats[i];
+    if(wipingStarted) t.age+=dt; // Only age threats after wiping starts
+    // Auto-form after timeout if user doesn't interact enough - only after wiping started
+    if(wipingStarted&&!t.formed&&t.age>CONFIG.THREAT_AUTO_FORM_TIME){
       t.formed=true; t.formedAt=T;
       // Create gathering dots at target positions so the word is visible
       for(const d of t.dots){
@@ -1141,15 +1142,17 @@ function drawLens(lh,full){ const g=ctx; if(!full&&lensR<4) return; const tx_=tx
     for(const a of fleeingAlgae){ const [r,gg,b]=a.c; const alpha=Math.min(1,a.life)*0.85; g.fillStyle=`rgba(${r},${gg},${b},${alpha})`; g.beginPath(); g.arc(a.x,a.y,a.size,0,6.283); g.fill(); }
     // Gathering dots ARE the word - they flow from coral and settle into letter positions
     if(full){
-      // First draw faint ghost outlines for dots that haven't arrived yet
-      for(const t of pendingThreats){
-        const progress=Math.min(1,t.dotsArrived/t.dotsNeeded);
-        for(const d of t.dots){
-          if(d.arrived) continue; // arrived dots are drawn as gathering dots
-          const tw=.5+.5*Math.sin(T*2+d.ph);
-          const a=.04+progress*.06;
-          g.fillStyle=`rgba(238,244,242,${a*tw})`;
-          g.beginPath(); g.arc(d.x,d.y,.7,0,6.283); g.fill();
+      // First draw faint ghost outlines for dots that haven't arrived yet - only if wiping started
+      if(wipingStarted){
+        for(const t of pendingThreats){
+          const progress=Math.min(1,t.dotsArrived/t.dotsNeeded);
+          for(const d of t.dots){
+            if(d.arrived) continue; // arrived dots are drawn as gathering dots
+            const tw=.5+.5*Math.sin(T*2+d.ph);
+            const a=.04+progress*.06;
+            g.fillStyle=`rgba(238,244,242,${a*tw})`;
+            g.beginPath(); g.arc(d.x,d.y,.7,0,6.283); g.fill();
+          }
         }
       }
       // Draw all gathering dots (moving and settled) - visible on dark background
@@ -1235,16 +1238,18 @@ function draw(h){ const g=ctx, z=ez(zoom); shake=Math.max(0,shake-1/60); threatF
     g.globalAlpha=1;
   }
   if(caughtTot>0){ const r=14+Math.sqrt(caughtTot)*2.2, gl=g.createRadialGradient(tx,ty,0,tx,ty,r*2); gl.addColorStop(0,`rgba(238,244,242,${Math.min(.35,caughtTot/600)})`); gl.addColorStop(1,"rgba(238,244,242,0)"); g.globalCompositeOperation="lighter"; g.fillStyle=gl; g.beginPath(); g.arc(tx,ty,r*2,0,6.283); g.fill(); g.globalCompositeOperation="source-over"; }
-  // Draw gathering dots and pending threat targets when zoomed out
-  if(m<=0&&(gatheringDots.length>0||pendingThreats.length>0)){ g.globalCompositeOperation="lighter";
-    // First draw faint ghost outlines for dots that haven't arrived yet
-    for(const t of pendingThreats){
-      const progress=Math.min(1,t.dotsArrived/t.dotsNeeded);
-      for(const d of t.dots){
-        if(d.arrived) continue;
-        const tw=.5+.5*Math.sin(T*2+d.ph);
-        const a=.03+progress*.05;
-        g.fillStyle=`rgba(238,244,242,${a*tw})`; g.beginPath(); g.arc(d.x,d.y,.6,0,6.283); g.fill();
+  // Draw gathering dots and pending threat targets when zoomed out - only after wiping starts
+  if(m<=0&&(gatheringDots.length>0||(pendingThreats.length>0&&wipingStarted))){ g.globalCompositeOperation="lighter";
+    // First draw faint ghost outlines for dots that haven't arrived yet - only if wiping started
+    if(wipingStarted){
+      for(const t of pendingThreats){
+        const progress=Math.min(1,t.dotsArrived/t.dotsNeeded);
+        for(const d of t.dots){
+          if(d.arrived) continue;
+          const tw=.5+.5*Math.sin(T*2+d.ph);
+          const a=.03+progress*.05;
+          g.fillStyle=`rgba(238,244,242,${a*tw})`; g.beginPath(); g.arc(d.x,d.y,.6,0,6.283); g.fill();
+        }
       }
     }
     // Gathering dots (moving and settled) ARE the word - visible on dark background
@@ -1407,6 +1412,7 @@ function startThreatsPhase(){
   allThreatsRevealed=false;
   threatWords=[];
   words=[]; pendingThreats=[]; gatheringDots=[];
+  wipingStarted=false; // Reset - threats only show after user starts wiping
 
   // Keep micro view - don't zoom out until ending phase
 
