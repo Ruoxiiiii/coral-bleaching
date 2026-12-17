@@ -102,6 +102,9 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #whisper.question{width:max-content;max-width:94vw;padding:34px 70px;background:radial-gradient(closest-side,rgba(1,5,10,.95) 55%,rgba(1,5,10,0))}
 #whisper.question small{margin-top:14px;opacity:1;text-transform:none;font-weight:400}
 #whisper.question small span{animation:none;color:#eef4f2;text-shadow:none}
+#whisper.plate{top:3%;width:max-content;max-width:100vw;padding:50px 80px;line-height:1.2;background:radial-gradient(closest-side,rgba(0,0,0,1) 0%,rgba(0,0,0,1) 74%,rgba(0,0,0,0) 100%)}
+#whisper.plate small{opacity:1;margin-top:14px}
+@media(max-width:600px){#whisper.plate{padding:40px 24px}}
 #whisper.clear{background:none;text-shadow:none}
 #whisper.clear small{opacity:1}
 #about{overflow:auto}
@@ -251,6 +254,8 @@ const CONFIG = {
   ACTION_SPREAD_TIME: 2.6,        // Its colour reaches the coral within this time
   ACTION_NEXT_PAUSE: 0.8,         // Pause before the next action appears
   THREAT_DOT_ALPHA: 1,            // Threat word brightness (0-1). No glow.
+
+  LAST_SENTENCE_TIME: 20,         // "every tenth of a degree matters" stays this many seconds, then fades
 
   // --- WORD DISPLAY ---
   WORD_HOLD_DURATION: 1.2,        // Seconds word stays solid before dispersing
@@ -1448,14 +1453,15 @@ function startFlipSequence(){
 }
 
 // One threat fades out and its action fades in, in the same row. Nothing is coloured until it is clicked.
-// The final image: it stays until another chapter is chosen
-function showLastSentence(){ whisperOn("every tenth of a degree matters","",0,"colorful"); whisper.classList.add("clear"); }
+// The last sentence: on the wide reef, then it fades and only the living reef remains
+function showLastSentence(){ whisperOn("every tenth of a degree matters","",CONFIG.LAST_SENTENCE_TIME*1000,"colorful"); whisper.classList.add("clear"); }
 function flipNextGroup(){
   if(flipGroupIndex>=THREAT_ACTION_GROUPS.length){
     phase="ending";
-    later(1000,()=>{ zoomWant=0; yearEl.textContent=""; });
-    later(3200,()=>{ whisperOn("the colour comes back","from the inside out",CONFIG.WHISPER_MEDIUM,"colorful"); whisper.classList.add("clear"); });
-    later(8900,showLastSentence);
+    // close up first: the colour returns inside the polyps; then the view pulls back for the last sentence
+    later(800,()=>{ yearEl.textContent=""; whisperOn("the colour comes back","from the inside out",CONFIG.WHISPER_LONG,"colorful"); whisper.classList.add("plate"); });
+    later(7600,()=>{ zoomWant=0; });
+    later(10000,showLastSentence);
     // no loop: the piece stays here until someone presses "reef night"
     return;
   }
